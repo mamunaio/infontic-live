@@ -17,3 +17,10 @@
 
 .foot{flex-wrap:wrap}
 .footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+
+.contact-form{max-width:570px}
+.contact-form label{display:block;font-weight:700;margin-bottom:4px}
+.contact-form input,.contact-form textarea{display:block;width:100%;margin-bottom:14px;padding:9px 10px;border:1px solid var(--muted);border-radius:5px;background:var(--paper);color:var(--ink);font:inherit}
+.contact-form textarea{resize:vertical}
+.contact-form button{border:0;font:inherit;font-weight:700;cursor:pointer}
+.contact-email{margin-top:14px}
