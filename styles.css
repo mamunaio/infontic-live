@@ -14,3 +14,6 @@
 .catalog-section{padding-bottom:32px}
 @media(max-width:850px){.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.card-grid{grid-template-columns:1fr}}
+
+.foot{flex-wrap:wrap}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
