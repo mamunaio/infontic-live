@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://infontic-live.vercel.app/sitemap.xml
+Sitemap: https://infontic.com/sitemap.xml
