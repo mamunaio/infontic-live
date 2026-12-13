@@ -1,0 +1,19 @@
+#rd-tool{background:#eef2ea;border:1px solid var(--line);padding:18px;border-radius:16px}
+#rd-tool fieldset{border:0;padding:0;min-width:0;margin:0 0 16px}
+#rd-tool legend,.rd-fields label{font-weight:700}
+#rd-tool fieldset input{position:absolute;opacity:0}
+#rd-tool fieldset label,#rd-reset{display:inline-block;cursor:pointer;font:inherit;font-weight:600;color:var(--green);background:white;border:1px solid var(--green);border-radius:8px;padding:8px 12px;margin:4px 3px 0 0}
+#rd-tool fieldset input:checked+label{background:var(--green);color:white}
+#rd-tool :focus-visible,#rd-tool fieldset input:focus-visible+label{outline:3px solid #a46732;outline-offset:2px}
+.rd-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:18px}
+.rd-fields input{display:block;width:100%;font:16px Arial,sans-serif;border:1px solid #819185;border-radius:7px;padding:9px;margin:3px 0 8px;background:white}
+.rd-fields input[aria-invalid=true]{border:2px solid #922f14}
+.rd-colors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
+.rd-colors input{cursor:pointer;height:42px;padding:2px;margin-bottom:0}
+.rd-colors span{font:14px monospace}
+.rd-display{text-align:center;align-self:center}
+.rd-display svg{display:block;width:100%;max-width:320px;margin:0 auto 10px}
+#rd-status{background:white;margin-top:16px;border-left:4px solid var(--green);padding:11px;border-radius:6px;font-weight:600}
+#rd-status.warn,#rd-note{color:#923315;border-color:#923315}
+#rd-tool p{font-size:.94rem}
+#sheet-preview svg{display:block;background:white;width:100%;max-width:530px;margin:15px auto;border:1px solid #acb9ae}
