@@ -1,0 +1,37 @@
+.directory-head{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:50px 0 36px}
+.directory-head h1{font-size:clamp(3.2rem,6.7vw,5.6rem);margin:0}
+.directory-head em{color:var(--green)}
+.directory-head p{margin:0;max-width:44ch}
+.finder:not([hidden]){display:flex;align-items:center;gap:14px 22px;margin-bottom:26px;flex-wrap:wrap;padding:14px;background:var(--mint);border-radius:12px}
+.query{display:flex;align-items:center;gap:10px;flex:1 1 320px;max-width:500px;background:white;border:1px solid #91a793;border-radius:7px;padding:8px 12px}
+.query input{background:none;border:0;font:inherit;width:100%;min-width:0;color:var(--ink);outline:none}
+.query:focus-within,.finder button:focus-visible{outline:3px solid #a46732;outline-offset:2px}
+.csv{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600}
+.csv input{width:19px;height:19px;margin:0;accent-color:var(--green)}
+.finder button{border:none;background:none;color:var(--green);font:inherit;text-decoration:underline;cursor:pointer}
+#total{margin-left:auto;font-weight:600;color:var(--green)}
+.maker-card[hidden]{display:none}
+.picture{position:relative;width:100%;margin-bottom:14px}
+.picture svg{margin:0}
+.csv-tag{position:absolute;bottom:7px;right:7px;background:var(--green);font-size:.75rem;line-height:1.5;color:white;border-radius:5px;padding:2px 8px;font-weight:600}
+.info strong{color:var(--green);font-size:.88rem}
+.info h2{font-size:1.8rem;margin:4px 0 8px}
+.info p{margin:0 0 10px;font-weight:600}
+.maker-card .detail{margin-bottom:20px}
+#tools{margin-bottom:40px}
+.tips{border-top:1px solid var(--line);padding:32px 0;display:grid;gap:24px;grid-template-columns:1fr 1fr}
+.tips h2{grid-column:1/-1;margin:0}
+@media(max-width:800px){.directory-head{grid-template-columns:1fr;gap:12px;padding:30px 0 24px}}
+@media(max-width:540px){
+.finder:not([hidden]){gap:10px;font-size:.92rem;padding:10px}
+.query input{font-size:16px}
+.query{padding:7px;max-width:100%}
+.maker-card{grid-template-columns:33% minmax(0,1fr);gap:10px}
+.picture{margin:0}
+.picture svg{grid-row:auto}
+.csv-tag{position:static;display:block;margin-top:4px;text-align:center;font-size:.7rem;padding:2px}
+.info h2{font-size:1.45rem}
+.info p{margin:0}
+.maker-card .detail{grid-column:1/-1;margin:0;font-size:.92rem}
+.tips{grid-template-columns:1fr}
+}

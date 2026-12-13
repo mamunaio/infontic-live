@@ -20,3 +20,5 @@
 @media(max-width:640px){.hero figure{display:none}}
 @media(min-width:641px){.hero{padding:44px 0;gap:4vw}.hero img{width:min(100%,250px)}}
 @media(min-width:1200px){.hero{gap:48px}}
+
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar .nav nav{font-size:.94rem}}
