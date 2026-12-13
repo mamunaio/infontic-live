@@ -1,0 +1,19 @@
+#ab-tool{padding:18px;border:1px solid var(--line);border-radius:14px;background:#eef2ea}
+.ab-types{padding:0;border:0;margin:0 0 16px;min-width:0}
+.ab-types legend,.ab-fields label{font-weight:700}
+.ab-types input{position:absolute;opacity:0}
+.ab-types label,.ab-actions button{display:inline-block;background:white;border:1px solid var(--green);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:600;color:var(--green);margin:4px 2px 0 0}
+.ab-types input:checked+label,#ab-sample{background:var(--green);color:white}
+.ab-types input:focus-visible+label,.ab-fields :focus-visible{outline:3px solid #a46732;outline-offset:2px}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px}
+.ab-fields input{display:block;width:100%;border:1px solid #78867a;border-radius:6px;font:16px Arial,sans-serif;padding:9px;margin:3px 0 9px}
+.ab-fields input[aria-invalid=true]{border:2px solid #a53516}
+.ab-caption{margin:13px 0 5px;font-size:.94rem}
+.ab-grid svg,#sheet-preview svg{display:block;width:100%;background:white;border:1px solid #9faf9f;border-radius:5px}
+#ab-copy,#ab-other{font-family:Arial,sans-serif;white-space:pre}
+.ab-card{background:white;padding:15px;margin-top:18px;border-radius:9px;border-left:4px solid var(--green)}
+.ab-card h3{margin:0 0 5px}
+.ab-card.warn{border-color:#a53516;color:#913419}
+#ab-tool p{margin:14px 0 0;font-size:.92rem}
+#sheet-preview svg{max-width:555px;margin:auto}
+#ab-note{font-weight:600}
