@@ -1,0 +1,14 @@
+.ra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.ra-tool{padding:18px;background:#eef2ea;border:1px solid var(--line);border-radius:14px}
+.ra-tool p{margin:16px 0 0;font-size:.92rem}
+.ra-fields label{display:block;font-weight:700}
+.ra-fields input{display:block;width:100%;font:16px Arial,sans-serif;padding:10px;margin:3px 0 10px;border:1px solid #77887d;border-radius:6px;color:var(--ink)}
+.ra-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ra-actions button{cursor:pointer;font:inherit;font-weight:600;padding:7px 13px;border-radius:7px;background:white;border:1px solid var(--green);color:var(--green)}
+#ra-sample{background:var(--green);color:white}
+.ra-tool :focus-visible{outline:3px solid #a46732;outline-offset:2px}
+.ra-result{align-self:center}
+.ra-grid svg,#sheet-preview svg{display:block;width:100%;background:white;border:1px solid #a2b1a7;border-radius:6px;margin:10px 0}
+#ra-status{font-weight:600;color:#214d39}
+#ra-status.warn{color:#932e16}
+#sheet-preview svg{max-width:530px;margin:18px auto;border-radius:0}
