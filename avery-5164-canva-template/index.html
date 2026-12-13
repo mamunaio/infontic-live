@@ -3,10 +3,48 @@
 <title>Free Avery 5164 Canva Template for 6 Shipping and Product Labels | Paper &amp; Batch</title><meta name="description" content="Free Avery 5164 Canva Template for 6 Shipping and Product Labels. Includes US Letter print settings and a plain-paper alignment test for the 6-label layout.">
 <link rel="canonical" href="https://infontic.com/avery-5164-canva-template/"><meta property="og:type" content="article"><meta property="og:title" content="Free Avery 5164 Canva Template for 6 Shipping and Product Labels">
 <meta property="og:description" content="Free Avery 5164 Canva Template for 6 Shipping and Product Labels. Includes US Letter print settings and a plain-paper alignment test for the 6-label layout."><meta property="og:url" content="https://infontic.com/avery-5164-canva-template/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Free Avery 5164 Canva Template for 6 Shipping and Product Labels", "description": "Free Avery 5164 Canva Template for 6 Shipping and Product Labels. Includes US Letter print settings and a plain-paper alignment test for the 6-label layout.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/avery-5164-canva-template/", "publisher": {"@type": "Organization", "name": "Paper & Batch"}}</script><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Free Avery 5164 Canva Template for 6 Shipping and Product Labels", "description": "Free Avery 5164 Canva Template for 6 Shipping and Product Labels. Includes US Letter print settings and a plain-paper alignment test for the 6-label layout.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/avery-5164-canva-template/", "publisher": {"@type": "Organization", "name": "Paper & Batch"}}</script><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5164-canva-template/bulk.css"><script defer src="/avery-5164-canva-template/bulk.js"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
-<main class="wrap"><article class="post"><a href="/templates/">All templates</a><h1>Free Avery 5164 Canva Template for 6 Shipping and Product Labels</h1><p class="intro">Use the two-column sheet for wide recipient addresses or product information. The rows touch, so keep color and lettering away from the top and bottom edges.</p>
-<div class="panel" id="downloads"><h2>Download files for Avery 5164</h2><div class="downloads"><a class="button" href="/downloads/avery-5164-canva.pptx" download>Canva import (.pptx)</a> <a class="button" href="/downloads/avery-5164-print.pdf" download>Print-ready PDF</a> <a class="button" href="/downloads/avery-5164-alignment.pdf" download>Alignment test PDF</a></div><p style="margin:14px 0 0">The print-ready file contains sample designs. Use the Canva file to replace sample text before making custom labels.</p></div>
+<main class="wrap"><article class="post"><a href="/templates/">All templates</a><h1>Free Avery 5164 Canva Template for 6 Shipping and Product Labels</h1><p class="intro"><a href="#bulk-maker">Create a custom PDF</a> for mailing addresses or products. Import a CSV or enter the details below. The rows touch, so keep color and lettering away from the top and bottom edges.</p>
+<section id="bulk-maker"><h2>Avery 5164 mailing and product label maker</h2>
+<p>Repeat one label up to six times or enter up to six different records. Each PDF uses a single layout on US Letter. Your browser processes your entries and CSV locally.</p>
+<noscript>Enable JavaScript to make a custom PDF or use the editable Canva template below.</noscript>
+<div id="bulk-tool" hidden>
+<fieldset id="kinds"><legend>Label type</legend>
+<input type="radio" name="kind" id="mail" checked><label for="mail">Mailing address</label>
+<input type="radio" name="kind" id="product"><label for="product">Product</label>
+</fieldset>
+<fieldset id="methods"><legend>Enter label details</legend>
+<input type="radio" name="method" id="one" checked><label for="one">One design</label>
+<input type="radio" name="method" id="many"><label for="many">Multiple designs</label>
+<input type="radio" name="method" id="csv"><label for="csv">CSV import</label>
+</fieldset>
+<div id="import-tools" hidden>
+<p id="mail-help"><a download href="/downloads/avery-5164-mailing.csv">Download mailing CSV</a>. Include Name, Street, City, State and ZIP. Company and Department are optional. Put the apartment or suite in Street.</p>
+<p id="product-help" hidden><a download href="/downloads/avery-5164-products.csv">Download product CSV</a>. Include Product, Variant, Size and SKU. Only Product needs a value in every row. Enter the code without the SKU prefix.</p>
+<p>Save as UTF-8 CSV with one row per label. Format ZIP and SKU as text in Excel to keep leading zeros. Review the imported details before downloading.</p>
+<label for="file">Choose a CSV file (1–6 rows plus headers)</label>
+<input id="file" type="file" accept=".csv,text/csv">
+<div id="file-info" role="status"></div></div>
+<div class="bulk-grid"><div>
+<div id="entries"></div>
+<div id="quantity"><label for="copies">Number of labels (1–6)</label>
+<input id="copies" type="number" inputmode="numeric" min="1" max="6" step="1" required value="6"></div>
+<div class="bulk-actions"><button id="add" hidden type="button">Add label</button><button id="sample" type="button">Use sample</button><button type="button" id="clear">Clear this type</button></div>
+</div>
+<div><strong id="current">Label preview</strong>
+<canvas width="2304" height="1920" id="label-preview" aria-label="Enlarged label"></canvas>
+<div id="feedback" role="status"></div>
+<button type="button" id="save-pdf">Download PDF</button>
+<a href="#bulk-sheet">Check full sheet ↓</a>
+</div></div></div>
+<div id="bulk-sheet" hidden><h3>6-label sheet preview</h3>
+<p>Labels fill each row from left to right. Five labels fill the first two rows and the left spot in the third row. The outlines appear only in this preview.</p>
+<canvas id="paper" width="1224" height="1584" aria-label="US Letter sheet with two columns of three labels"></canvas>
+<a href="#bulk-maker">Back to the label editor</a></div>
+<p>The custom PDF is a flat image-based file. Check each label before printing and choose US Letter, Portrait and Actual Size (100%). The fit check measures text width and does not validate postal addresses. This is a digital preview without a physical print test.</p>
+</section>
+<div class="panel" id="downloads"><h2>Download files for Avery 5164</h2><div class="downloads"><a class="button" href="/downloads/avery-5164-canva.pptx" download>Canva import (.pptx)</a> <a class="button" href="/downloads/avery-5164-print.pdf" download>Print-ready PDF</a> <a class="button" href="/downloads/avery-5164-alignment.pdf" download>Alignment test PDF</a></div><p style="margin:14px 0 0">The print-ready file contains sample designs. Use Canva for custom artwork or the label maker above for text-only labels.</p></div>
 <nav aria-label="Article contents"><a href="#layout">Sheet layout</a><a href="#canva">Edit in Canva</a><a href="#layout-examples">Mailing and product examples</a><a href="#print">Print settings</a></nav>
 <section id="layout"><h2>Avery 5164 sheet size and layout</h2>
 <table><tbody><tr><th scope="row">Page size</th><td>US Letter, 8.5 × 11 inches</td></tr><tr><th scope="row">Label size</th><td>4 × 3⅓ inches</td></tr><tr><th scope="row">Labels per sheet</th><td>6, 2 across and 3 down</td></tr></tbody></table>
