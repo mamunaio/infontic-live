@@ -12,3 +12,12 @@
 #ra-status{font-weight:600;color:#214d39}
 #ra-status.warn{color:#932e16}
 #sheet-preview svg{max-width:530px;margin:18px auto;border-radius:0}
+.ra-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid #b9c7bc;margin-top:18px;padding-top:16px}
+.ra-export label{font-weight:700}
+.ra-export input,.ra-export button{font:inherit;border:1px solid var(--green);border-radius:8px;padding:8px 12px;background:white;color:var(--green)}
+.ra-export input{width:85px;color:var(--ink)}
+.ra-export button{cursor:pointer;font-weight:700}
+#ra-download{background:var(--green);color:white}
+#ra-download:disabled{background:#54665b;cursor:not-allowed}
+#ra-message{color:#922f16;font-weight:600;margin-top:8px}
+.ra-tool input[aria-invalid=true]{border:2px solid #922f16}

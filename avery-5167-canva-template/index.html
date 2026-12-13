@@ -7,7 +7,7 @@
 <meta property="og:description" content="Edit and print 80 small return address labels on US Letter with two Canva layouts and a fillable PDF.">
 <meta property="og:url" content="https://infontic.com/avery-5167-canva-template/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free Avery 5167 Canva Template for 80 Return Address Labels","description":"Download editable Avery 5167 Canva layouts, an 80-field print-ready PDF, and a plain-paper alignment test.","inLanguage":"en-US","mainEntityOfPage":"https://infontic.com/avery-5167-canva-template/","publisher":{"@type":"Organization","name":"Paper & Batch"}}</script>
-<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5167-canva-template/preview.css"><script src="/avery-5167-canva-template/preview.js" defer></script></head>
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5167-canva-template/preview.css?v=2"><script src="/avery-5167-canva-template/preview.js?v=2" defer></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post">
 <a href="/templates/">All templates</a><h1>Free Avery 5167 Canva Template for 80 Return Address Labels</h1>
@@ -17,10 +17,10 @@
 <a class="button" href="/downloads/avery-5167-print.pdf" download>Fillable print-ready PDF</a>
 <a class="button" href="/downloads/avery-5167-alignment.pdf" download>Alignment test PDF</a>
 </div><p style="margin:14px 0 0">The import file includes a traditional three-line layout and a compact two-line layout for short business or PO Box addresses. Each page has 80 editable positions.</p></div>
-<nav aria-label="Article contents"><a href="#address-preview">Try an address</a><a href="#sheet-preview">Full sheet</a><a href="#compare-5195">5167 vs. 5195</a><a href="#size">Label size</a><a href="#canva">Edit in Canva</a><a href="#pdf">Fill the PDF</a><a href="#print">Print and align</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Article contents"><a href="#address-preview">Custom PDF</a><a href="#sheet-preview">Full sheet</a><a href="#compare-5195">5167 vs. 5195</a><a href="#size">Label size</a><a href="#canva">Edit in Canva</a><a href="#pdf">Fill the PDF</a><a href="#print">Print and align</a><a href="#faq">FAQ</a></nav>
 
-<section id="address-preview"><h2>Live address preview</h2>
-<p>Try your longest address in the three-line Canva layout. The green dashed box marks the writing area. If a line runs past it, the preview clips that line and tells you which field to edit.</p>
+<section id="address-preview"><h2>Preview and download 1–80 return labels</h2>
+<p>Replace the fictional sample with your return address and choose how many copies you need. The green dashed box marks the writing area. If a line runs past it, the preview clips that line and tells you which field to edit.</p>
 <noscript>Enable JavaScript for the live preview and width check. You can still use the downloads above.</noscript>
 <div class="ra-tool" hidden>
 <div class="ra-grid">
@@ -43,12 +43,20 @@
 <div id="ra-status" role="status" aria-live="polite"></div>
 <small>8 pt Arial · 114 pt text width</small>
 </div></div>
-<p>Your entries stay in this tab. This tool sends no address data to a server and does not save your entries or change the downloads.</p>
+<div class="ra-export">
+<label for="ra-count">Number of labels (1–80)</label>
+<input id="ra-count" type="number" inputmode="numeric" min="1" max="80" step="1" required value="80" aria-describedby="ra-message">
+<button type="button" id="ra-download">Download PDF</button>
+<button type="button" id="ra-reset">Reset</button>
+</div>
+<div id="ra-message" role="status"></div>
+<p><a href="#sheet-preview">Check the sheet</a> before printing. The PDF fills rows from the top left. Choose US Letter, Portrait and Actual Size (100%). The outlines and guides do not print.</p>
+<p>Your browser makes a flat, image-based PDF locally. The tool sends no address data to a server. Use the original <a href="#downloads">fillable PDF</a> for different addresses on one sheet.</p>
 </div>
 <p>For a tight street line, try “123 Example St Apt 4B” in place of “123 Example Street Apartment 4B.” Keep the apartment number and full ZIP. This digital check estimates line width only. Font substitution can change the fit, so check your exported PDF too.</p>
 <div id="sheet-preview" hidden>
 <h3>80-label sheet preview</h3>
-<p>All four columns and 20 rows repeat your entry. The outlines show label edges. To make copies in the editable file, follow the <a href="#canva">Canva instructions</a>. The fillable PDF has 80 independent fields.</p>
+<p><strong id="ra-total"></strong> Choose five copies to fill the first row and the first spot in the next row. The outlines show label edges. To make copies in the editable file, follow the <a href="#canva">Canva instructions</a>. The fillable PDF has 80 independent fields.</p>
 <svg viewBox="0 0 612 792" role="img" aria-label="US Letter sheet with the same address in four columns and twenty rows"></svg>
 </div></section>
 <section id="compare-5195"><h2>Avery 5167 vs. 5195 at the same scale</h2>
@@ -96,6 +104,6 @@
 <section id="faq"><h2>Frequently asked questions</h2>
 <h3>Is Avery 5167 the same size as Avery 5160?</h3><p>Avery 5167 has 80 compact 1¾ × ½-inch labels. The <a href="/avery-5160-canva-template/">5160 template</a> uses 30 larger 2⅝ × 1-inch labels.</p>
 <h3>Can I use this template on Avery 8167?</h3><p>Yes. Both use the same 80-position layout. Follow the printer instructions on the package for the stock you bought.</p>
-<h3>Can I print fewer than 80 labels?</h3><p>Yes. Fill only the positions you need in the PDF or remove sample text from unused Canva positions. Check the printer and label package instructions before feeding a partially used sheet.</p></section>
+<h3>Can I print fewer than 80 labels?</h3><p>Yes. Choose 1–80 copies in the <a href="#address-preview">custom PDF tool</a> for one repeated address. Fill only the positions you need in the PDF or remove sample text from unused Canva positions. Check the printer and label package instructions before feeding a partially used sheet.</p></section>
 </article></main><footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
 </body></html>
