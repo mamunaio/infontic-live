@@ -7,7 +7,7 @@
 <meta property="og:description" content="Edit and print two sets of Avery 22807 round labels for pantry jars and small-batch products.">
 <meta property="og:url" content="https://infontic.com/avery-22807-canva-template/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free 2-Inch Round Canva Label Template for Avery 22807","description":"Download editable pantry and product stickers, a print-ready PDF, and a plain-paper alignment test.","inLanguage":"en-US","mainEntityOfPage":"https://infontic.com/avery-22807-canva-template/","publisher":{"@type":"Organization","name":"Paper & Batch"}}</script>
-<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-22807-canva-template/round.css"><script defer src="/avery-22807-canva-template/round.js"></script></head>
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-22807-canva-template/round.css?v=2"><script defer src="/avery-22807-canva-template/round.js?v=2"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post">
 <a href="/templates/">All templates</a><h1>Free 2-Inch Round Canva Label Template for Avery 22807</h1>
@@ -17,10 +17,10 @@
 <a class="button" href="/downloads/avery-22807-pantry-product-labels.pdf" download>Print-ready label PDF</a>
 <a class="button" href="/downloads/avery-22807-alignment.pdf" download>Alignment test PDF</a>
 </div><p style="margin:14px 0 0">The color PDF has 24 designs across two pages. The separate test sheet shows the full 2-inch cut circles for checking your printer on plain paper.</p></div>
-<nav aria-label="Article contents"><a href="#round-designer">Try the designer</a><a href="#sheet-preview">12-label sheet</a><a href="#round-sizes">Compare sizes</a><a href="#designs">Label designs</a><a href="#size">Sheet size</a><a href="#canva">Edit in Canva</a><a href="#print">Print settings</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Article contents"><a href="#round-designer">Custom PDF</a><a href="#sheet-preview">12-label sheet</a><a href="#round-sizes">Compare sizes</a><a href="#designs">Label designs</a><a href="#size">Sheet size</a><a href="#canva">Edit in Canva</a><a href="#print">Print settings</a><a href="#faq">FAQ</a></nav>
 
-<section id="round-designer"><h2>Live round label designer</h2>
-<p>Choose a design, then replace the sample words and pick your colors. Try “All-Purpose Flour” on one line, then move “Flour” to the second line to see how the fit changes.</p>
+<section id="round-designer"><h2>Design and download 1–12 round labels</h2>
+<p>Choose a design, replace the sample words and pick your colors. Download your design as a one-page US Letter PDF. Try “All-Purpose Flour” on one line, then move “Flour” to the second line to see how the fit changes.</p>
 <noscript>Enable JavaScript to try the designer. The printable files and size comparison are available without it.</noscript>
 <div id="rd-tool" hidden>
 <fieldset><legend>Choose a design</legend>
@@ -57,14 +57,20 @@
 </div></div>
 <div id="rd-status" role="status" aria-live="polite"></div>
 <p>The dashed circle sits ⅙ inch inside the cut edge. This is our conservative text guide for the preview. The check uses the corners of each line’s bounding box, so it can flag text before it touches the edge.</p>
-<a href="#sheet-preview">See all 12 copies ↓</a>
+<div class="rd-export">
+<label for="rd-count">Number of labels (1–12)</label>
+<input type="number" id="rd-count" min="1" max="12" step="1" inputmode="numeric" required value="12" aria-describedby="rd-status">
+<button type="button" id="rd-download">Download PDF</button>
 </div>
-<p>The colored disk leaves a white rim of about 1⁄12 inch, as in the Canva import. To use your design, copy the words and hex colors into Canva. This browser preview leaves the download files unchanged.</p>
+<div id="rd-message" role="status"></div>
+<p><a href="#sheet-preview">Check your sheet</a> before you print. Copies fill each row from left to right, starting at the top. Choose four to fill the first row and the left spot on the next row.</p>
+</div>
+<p>The colored disk leaves a white rim of about 1⁄12 inch. The browser creates a flat color PDF locally. For editable artwork or different names on one sheet, use the Canva import file. Print the custom PDF on US Letter in portrait orientation at Actual Size (100%).</p>
 </section>
 <section id="sheet-preview" hidden><h2>12-label sheet preview</h2>
-<p>All three columns and four rows repeat your current design. The thin outlines show the 2-inch cuts on US Letter. The dashed guide stays off the sheet.</p>
+<p>Every selected spot repeats the current design. The thin outlines mark the 2-inch cuts. Neither the outlines nor the dashed safe zone will print.</p>
 <p id="rd-note"></p>
-<svg viewBox="0 0 612 792" role="img" aria-label="Twelve copies of the current design in a three by four grid"></svg>
+<svg viewBox="0 0 612 792" role="img" aria-label="Selected copies of the current design in a three by four grid"></svg>
 <a href="#round-designer">Back to the designer</a></section>
 <section id="round-sizes"><h2>2-inch vs. 2½-inch round labels</h2>
 <p>Compare the same candle name at the same type size. The larger circle gives you an extra ¼ inch on each side of a centered design. That leaves room for a longer name or a wider border.</p>

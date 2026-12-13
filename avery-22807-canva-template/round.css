@@ -14,6 +14,16 @@
 .rd-display{text-align:center;align-self:center}
 .rd-display svg{display:block;width:100%;max-width:320px;margin:0 auto 10px}
 #rd-status{background:white;margin-top:16px;border-left:4px solid var(--green);padding:11px;border-radius:6px;font-weight:600}
-#rd-status.warn,#rd-note{color:#923315;border-color:#923315}
+#rd-status.warn,#rd-note.warn,#rd-message{color:#923315;border-color:#923315}
 #rd-tool p{font-size:.94rem}
 #sheet-preview svg{display:block;background:white;width:100%;max-width:530px;margin:15px auto;border:1px solid #acb9ae}
+
+.rd-export{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rd-export label{font-weight:700}
+#rd-count,#rd-download{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--green)}
+#rd-count{width:84px}
+#rd-count[aria-invalid=true]{border:2px solid #923315}
+#rd-download{background:var(--green);color:white;cursor:pointer;font-weight:700}
+#rd-download:disabled{background:#54665b;cursor:not-allowed}
+#rd-message:not(:empty){margin-top:10px}
+#rd-note{font-weight:600}
