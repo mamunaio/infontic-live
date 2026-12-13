@@ -11,6 +11,18 @@
 <p>Repeat one label up to six times or enter up to six different records. Each PDF uses a single layout on US Letter. Your browser processes your entries and CSV locally.</p>
 <noscript>Enable JavaScript to make a custom PDF or use the editable Canva template below.</noscript>
 <div id="bulk-tool" hidden>
+<details id="position-picker">
+<summary>Start From Any Label Position<span id="start-status"></span></summary>
+<div class="position-layout">
+<div id="positions" role="group" aria-label="Choose the first label, numbered left to right"></div>
+<div>
+<strong id="position-detail"></strong>
+<p>Choose the first label for your PDF. Gray positions stay blank. Green marks the start. Addresses fill each row from left to right.</p>
+<p>Start at 2 to leave the first space blank. Three mailing or product CSV rows fill labels 2 through 4.</p>
+<button id="reset-start" type="button">Start at 1</button>
+</div></div>
+</details>
+<p class="sheet-note">Use a fresh sheet. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery advises against printing twice on a label sheet</a> because it can jam or damage the adhesive.</p>
 <fieldset id="kinds"><legend>Label type</legend>
 <input type="radio" name="kind" id="mail" checked><label for="mail">Mailing address</label>
 <input type="radio" name="kind" id="product"><label for="product">Product</label>
@@ -29,7 +41,7 @@
 <div id="file-info" role="status"></div></div>
 <div class="bulk-grid"><div>
 <div id="entries"></div>
-<div id="quantity"><label for="copies">Number of labels (1–6)</label>
+<div id="quantity"><label for="copies">Number of labels (1–<span id="capacity">6</span>)</label>
 <input id="copies" type="number" inputmode="numeric" min="1" max="6" step="1" required value="6"></div>
 <div class="bulk-actions"><button id="add" hidden type="button">Add label</button><button id="sample" type="button">Use sample</button><button type="button" id="clear">Clear this type</button></div>
 </div>
@@ -40,7 +52,7 @@
 <a href="#bulk-sheet">Check full sheet ↓</a>
 </div></div></div>
 <div id="bulk-sheet" hidden><h3>6-label sheet preview</h3>
-<p>Labels fill each row from left to right. Five labels fill the first two rows and the left spot in the third row. The outlines appear only in this preview.</p>
+<p>Labels fill each row from left to right. Gray spaces stay blank in the PDF. Shading and outlines appear only in this preview.</p>
 <canvas id="paper" width="1224" height="1584" aria-label="US Letter sheet with two columns of three labels"></canvas>
 <a href="#bulk-maker">Back to the label editor</a></div>
 <p>The custom PDF is a flat image-based file. Check each label before printing and choose US Letter, Portrait and Actual Size (100%). The fit check measures text width and does not validate postal addresses. This is a digital preview without a physical print test.</p>

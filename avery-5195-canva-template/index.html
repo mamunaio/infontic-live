@@ -11,6 +11,18 @@
 <p>Make one US Letter sheet for Avery 5195. Choose 1–60 copies of a single address or enter up to 60 different addresses. For a long street address, put “Apt 4B” in the optional Unit field above the street. Your browser processes the addresses and CSV locally.</p>
 <noscript>Enable JavaScript for the label maker or use the fillable PDF below.</noscript>
 <div id="bulk-tool" hidden>
+<details id="position-picker">
+<summary>Start From Any Label Position<span id="start-status"></span></summary>
+<div class="position-layout">
+<div id="positions" role="group" aria-label="Choose the first label, numbered left to right"></div>
+<div>
+<strong id="position-detail"></strong>
+<p>Choose the first label for your PDF. Gray positions stay blank. Green marks the start. Addresses fill each row from left to right.</p>
+<p>Start at 12 to leave eleven blank spaces. Five CSV rows fill labels 12 through 16.</p>
+<button id="reset-start" type="button">Start at 1</button>
+</div></div>
+</details>
+<p class="sheet-note">Use a fresh sheet. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery advises against printing twice on a label sheet</a> because it can jam or damage the adhesive.</p>
 <fieldset><legend>Choose how to enter addresses</legend>
 <input type="radio" name="method" id="one" checked><label for="one">Single address</label>
 <input type="radio" name="method" id="many"><label for="many">Multiple addresses</label>
@@ -23,7 +35,7 @@
 <div id="file-info" role="status"></div></div>
 <div class="bulk-grid"><div>
 <div id="entries"></div>
-<div id="quantity"><label for="copies">Number of labels (1–60)</label>
+<div id="quantity"><label for="copies">Number of labels (1–<span id="capacity">60</span>)</label>
 <input id="copies" type="number" inputmode="numeric" min="1" max="60" step="1" required value="60"></div>
 <div class="bulk-actions"><button id="add" hidden type="button">Add address</button><button id="sample" type="button">Use sample</button><button type="button" id="clear">Clear all</button></div>
 </div>
@@ -34,7 +46,7 @@
 <a href="#bulk-sheet">Check full sheet ↓</a>
 </div></div></div>
 <div id="bulk-sheet" hidden><h3>60-label sheet preview</h3>
-<p>Labels fill each row from left to right. Five addresses fill the first row and the first spot on the next row. The outlines appear only in this preview.</p>
+<p>Labels fill each row from left to right. Gray spaces stay blank in the PDF. Shading and outlines appear only in this preview.</p>
 <canvas id="paper" width="1224" height="1584" aria-label="US Letter sheet with four columns of fifteen labels"></canvas>
 <a href="#bulk-maker">Back to the address editor</a></div>
 <p>The custom PDF is a flat image-based file. Check each address before printing and choose US Letter, Portrait and Actual Size (100%). The tool reduces long lines from 8 pt to as small as 7 pt. If a line still overflows, shorten it before downloading. The fit check measures text width and does not validate postal addresses. This is a digital preview without a physical print test.</p>

@@ -9,6 +9,31 @@
   temp.width=1008; temp.height=380;
   let mode='one', active=0, busy=false, importId=0, importError='';
   const position=i=>[21.6+147.6*(i%4),39.6+47.52*Math.floor(i/4)];
+  let offset=0, requestedCopies=60;
+  const slots=[];
+  function chooseStart(index){
+    offset=index;
+    const available=60-offset;
+    $('start-status').textContent='Label '+(index+1)+' · '+available+(available===1?' position available':' positions available');
+    $('position-detail').textContent='Row '+(Math.floor(index/4)+1)+' · Column '+(index%4+1);
+    $('copies').max=available;
+    $('capacity').textContent=available;
+    if(Number.isInteger(requestedCopies)&&requestedCopies>=1&&requestedCopies<=60)
+      $('copies').value=Math.min(requestedCopies,available);
+    slots.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===index));
+      button.classList.toggle('skipped',i<index);
+    });
+    render();
+  }
+  for(let i=0;i<60;i++){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=i+1;
+    button.setAttribute('aria-label','Start at label '+(i+1));
+    button.onclick=()=>chooseStart(i);
+    slots.push(button);$('positions').append(button);
+  }
+  $('reset-start').onclick=()=>chooseStart(0);
 
   // Quoted commas, double quotes, embedded newlines, BOM and CRLF.
   function parse(text){
@@ -55,7 +80,6 @@
     $('quantity').hidden=$('sample').hidden=mode!=='one';
     $('import-tools').hidden=mode!=='csv';
     $('add').hidden=mode==='one'||(mode==='csv'&&!rows.length);
-    $('add').disabled=rows.length>=60;
     $('entries').replaceChildren();
     rows.forEach((row,i)=>{
       const item=document.createElement('div');
@@ -111,9 +135,11 @@
     const n=mode==='one'?(qty.validity.valid?qty.valueAsNumber:0):rows.length;
     const ctx=paper.getContext('2d');
     ctx.fillStyle='white';ctx.fillRect(0,0,1224,1584);
-    const errors=[];
+    const errors=[], available=60-offset;
+    $('add').disabled=rows.length>=available;
+    if(n>available)errors.push('Only '+available+' of '+n+' labels fit. Start at position '+(61-n)+' or earlier, or shorten the list.');
     qty.setAttribute('aria-invalid',String(mode==='one'&&!n));
-    if(!n)errors.push(mode==='one'?'Enter a whole number from 1 to 60.':importError||'Choose a CSV file to begin.');
+    if(!n)errors.push(mode==='one'?'Enter a whole number from 1 to '+available+'.':importError||'Choose a CSV file to begin.');
     if(!rows.length)preview.getContext('2d').clearRect(0,0,1008,380);
     rows.forEach((row,i)=>{
       const canvas=i===active?preview:temp;
@@ -122,18 +148,19 @@
       $('entries').children[i].querySelectorAll('input').forEach((input,j)=>{
         input.setAttribute('aria-invalid',String(issues.some(e=>e.index===j)));
       });
-      for(let k=i;k<n;k+=rows.length){
-        const [x,y]=position(k);
+      for(let k=i;k<Math.min(n,available);k+=rows.length){
+        const [x,y]=position(offset+k);
         ctx.drawImage(canvas,x*2,y*2,252,95.04);
       }
     });
     ctx.strokeStyle='#abbcad';
     for(let i=0;i<60;i++){
       const [x,y]=position(i);
+      if(i<offset){ctx.fillStyle='#e4e7e6';ctx.fillRect(x*2,y*2,252,95.04)}
       ctx.strokeRect(x*2,y*2,252,95.04);
     }
     $('current').textContent=rows.length?'Address '+(active+1)+' preview':'Label preview';
-    $('feedback').textContent=errors[0]||n+(n===1?' label':' labels')+' ready on one US Letter sheet.';
+    $('feedback').textContent=errors[0]||n+(n===1?' label':' labels')+' ready from position '+(offset+1)+' on one US Letter sheet.';
     $('feedback').classList.toggle('warn',!!errors.length);
     save.disabled=busy||!!errors.length;
     return n;
@@ -141,17 +168,17 @@
   document.querySelectorAll('#bulk-tool fieldset input').forEach(r=>r.onchange=()=>{
     mode=r.id;active=0;editor();
   });
-  $('copies').oninput=render;
+  $('copies').oninput=()=>{requestedCopies=$('copies').valueAsNumber;render()};
   $('sample').onclick=()=>{data.one=[sample.slice()];editor()};
   $('add').onclick=()=>{
-    if(data[mode].length>=60)return;
+    if(data[mode].length>=60-offset)return;
     active=data[mode].push(blank())-1;
     editor();$('entries').lastElementChild.querySelector('input').focus();
   };
   $('clear').onclick=()=>{
     importId++;importError='';$('file').value='';$('file-info').textContent='';
     data.one=[blank()];data.many=[blank()];data.csv=[];active=0;
-    $('copies').value='60';editor();
+    requestedCopies=60;editor();chooseStart(0);
   };
   $('file').onchange=async()=>{
     const file=$('file').files[0];
@@ -171,7 +198,7 @@
     }
     if(mode==='csv'){active=0;editor()}
   };
-  async function buildPDF(rows,n){
+  async function buildPDF(rows,n,first){
     const chunks=[], offsets=[0], encoder=new TextEncoder();
     let length=0;
     function write(value){
@@ -206,7 +233,7 @@
       object('/Type /XObject /Subtype /Image /Width 1008 /Height 380 /ColorSpace /DeviceGray /BitsPerComponent 8 '+filter+'/Length '+gray.length,gray);
     }
     const commands=Array.from({length:n},(_,i)=>{
-      const [x,y]=position(i);
+      const [x,y]=position(first+i);
       return 'q 126 0 0 47.52 '+x.toFixed(2)+' '+(744.48-y).toFixed(2)+' cm /L'+(i%rows.length)+' Do Q';
     }).join('\n');
     object('/Length '+commands.length,commands);
@@ -222,7 +249,7 @@
     busy=true;save.disabled=true;save.textContent='Preparing PDF…';
     let failed=false;
     try{
-      const pdf=await buildPDF(data[mode].map(row=>row.slice()),n);
+      const pdf=await buildPDF(data[mode].map(row=>row.slice()),n,offset);
       const link=document.createElement('a');
       link.href=URL.createObjectURL(pdf);
       link.download='avery-5195-'+n+(n===1?'-label.pdf':'-labels.pdf');
@@ -238,4 +265,5 @@
   $('bulk-sheet').hidden=false;
   mode=document.querySelector('#bulk-tool input:checked').id;
   editor();
+  chooseStart(0);
 })();
