@@ -27,3 +27,11 @@
 #rd-download:disabled{background:#54665b;cursor:not-allowed}
 #rd-message:not(:empty){margin-top:10px}
 #rd-note{font-weight:600}
+
+#rd-tool #batch-controls{padding:0;margin-top:0;border:0}
+#rd-tool #positions button{border-radius:50%;aspect-ratio:1;width:100%;min-height:0}
+#rd-tool [hidden]{display:none}
+#rd-row{display:block;width:100%;padding:9px;border:1px solid var(--green);border-radius:7px;font:inherit;color:var(--green);background:white}
+#rd-choose{margin-top:10px}
+#csv-panel h3{margin:18px 0 8px}
+#rd-status,#rd-note{overflow-wrap:anywhere}
