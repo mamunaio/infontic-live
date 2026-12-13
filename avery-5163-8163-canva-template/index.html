@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://infontic.com/avery-5163-8163-canva-template/">
 <meta property="og:type" content="article"><meta property="og:title" content="Avery 5163 &amp; 8163 Shipping Label Maker | Free PDF &amp; Canva"><meta property="og:description" content="Preview a 2 × 4-inch shipping label, check printer compatibility and download a PDF with 1–10 copies. Includes a Canva template for Avery 5163 and 8163."><meta property="og:url" content="https://infontic.com/avery-5163-8163-canva-template/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free 2 × 4-Inch Canva Label Template for Avery 5163 and 8163","description":"Preview a 2 × 4-inch shipping label, check printer compatibility and download a PDF with 1–10 copies. Includes a Canva template for Avery 5163 and 8163.","inLanguage":"en-US","mainEntityOfPage":"https://infontic.com/avery-5163-8163-canva-template/","publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"@id":"https://infontic.com/avery-5163-8163-canva-template/#article","url":"https://infontic.com/avery-5163-8163-canva-template/","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"image":"https://infontic.com/previews/avery-5163-8163-canva-template.png","datePublished":"2026-12-06","dateModified":"2026-12-13"}</script>
-<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5163-8163-canva-template/shipping.css?v=2"><script defer src="/avery-5163-8163-canva-template/shipping.js?v=2"></script><meta property="og:image" content="https://infontic.com/previews/avery-5163-8163-canva-template.png"></head>
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5163-8163-canva-template/shipping.css?v=2"><link rel="stylesheet" href="/address-list.css"><script defer src="/address-list.js"></script><script defer src="/avery-5163-8163-canva-template/shipping.js?v=3"></script><meta property="og:image" content="https://infontic.com/previews/avery-5163-8163-canva-template.png"></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post">
 <a href="/templates/">All templates</a> · <a href="/label-maker/">Free Label Maker</a><h1>Free 2 × 4-Inch Canva Label Template for Avery 5163 and 8163</h1>
@@ -24,6 +24,36 @@
 <section id="shipping-preview"><h2>Preview and download 1–10 shipping labels</h2>
 <p>Use Standard Mailing for a home address, Business for a separate organization line or Package Label for a carton ID. Try changing BOX 01 to BOX 02 for a second package.</p>
 <noscript>Enable JavaScript for the designer and printer checker. The downloads and comparison work without it.</noscript>
+<div id="batch-controls" hidden style="--columns:2">
+<details id="position-picker">
+<summary>Start From Any Label Position<span id="start-status"></span></summary>
+<div class="position-layout">
+<div id="positions" role="group" aria-label="Choose the first label, numbered left to right"></div>
+<div>
+<strong id="position-detail"></strong>
+<p>Choose the first label for your PDF. Gray positions stay blank. Green marks the start. Addresses fill each row from left to right.</p>
+<p>Start at 4 to leave the first 3 positions blank. Three CSV rows fill labels 4 through 6.</p>
+<button id="reset-start" type="button">Start at 1</button>
+</div></div>
+</details>
+<p class="sheet-note">Use a fresh sheet. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery advises against printing twice on a label sheet</a> because it can jam or damage the adhesive.</p>
+<div class="batch-options" role="group" aria-label="Address source">
+<button type="button" id="single-mode" aria-pressed="true">Single address</button>
+<button type="button" id="csv-mode" aria-pressed="false">CSV Import</button>
+</div>
+<div id="csv-panel" hidden>
+<h3>One label per CSV row</h3>
+<p><a download href="/downloads/avery-5163-example.csv">Download a sample CSV</a>. Replace the examples with up to 10 addresses. Save as UTF-8 CSV with <strong>Name, Street, City, State, ZIP</strong>. Optional columns: Company and Carton. Format ZIP as text to keep leading zeros.</p>
+<label for="csv-file">Choose a CSV file</label>
+<input id="csv-file" type="file" accept=".csv,text/csv">
+<div id="csv-sender"><strong>Return address for every label (optional)</strong>
+<label>Sender<input autocomplete="off"></label><label>Street and unit<input autocomplete="off"></label><label>City, state and ZIP<input autocomplete="off"></label></div>
+<p id="csv-status" role="status"></p>
+<button type="button" id="csv-save" disabled>Download PDF</button>
+<button type="button" id="csv-clear">Clear list and reset</button>
+<p>Addresses stay in this browser tab. Check the preview, then print on US Letter at Actual Size (100%). Gray spaces and outlines do not print.</p>
+<canvas id="csv-paper" width="1224" height="1584" aria-label="CSV sheet preview for Avery 5163"></canvas>
+</div></div>
 <div id="ab-tool" hidden>
 <fieldset class="ab-types"><legend>Layout</legend>
 <input type="radio" id="layout0" name="layout" value="0" checked><label for="layout0">Standard Mailing</label>
@@ -45,17 +75,17 @@
 <g id="ab-lines"></g></g></svg>
 <div class="ab-card" id="ab-status" role="status"></div>
 <div class="ab-export ab-actions">
-<label for="ab-quantity">Number of labels (1–10)</label>
+<label for="ab-quantity">Number of labels (1–<span id="capacity">10</span>)</label>
 <input type="number" id="ab-quantity" min="1" max="10" step="1" required inputmode="numeric" value="10" aria-describedby="ab-status">
 <button type="button" id="ab-download">Download PDF</button>
 <button type="button" id="ab-reset">Reset</button>
 </div>
 <div id="ab-message" role="status"></div>
-<p><a href="#sheet-preview">Preview your sheet</a> before printing. Copies fill each row from left to right, starting at the top. Three copies fill the first row and the left spot in the second row. The cut outlines do not print.</p>
+<p><a href="#sheet-preview">Preview your sheet</a> before printing. Labels fill rows from left to right from your selected position. Gray spaces stay blank. The cut outlines do not print.</p>
 <p>Replace the fictional addresses first. Your browser creates a flat, image-based PDF locally without sending your entries to a server. Select US Letter, Portrait and Actual Size (100%). The tool does not verify addresses or generate postage or carrier barcodes.</p></div>
 <p>Switching to Package Label reserves part of the sender area for a carton ID. This reduces the sender line from 252 to 162 points. If it overflows, try a shorter street suffix or put the carton ID on a separate sticker. Keep the unit number and ZIP intact.</p></section>
 <section id="sheet-preview" hidden><h2>10-label sheet preview</h2>
-<p>Each copy uses the same address and carton ID. For different box numbers, create a separate PDF for each one. For ten different recipients, use the separate fields in the <a href="#pdf">fillable PDF</a>.</p>
+<p>Single address repeats one layout. CSV Import supports a different recipient and carton ID on each label.</p>
 <p id="ab-note"></p>
 <svg viewBox="0 0 612 792" role="img" aria-label="Selected copies on a ten-position US Letter sheet"></svg>
 <a href="#shipping-preview">Edit address</a></section>

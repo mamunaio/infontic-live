@@ -7,7 +7,7 @@
 <meta property="og:description" content="Preview a business address on a 4 × 1-inch label, compare 5161 with 5162 and download a PDF with 1–20 copies. Includes a free Canva template.">
 <meta property="og:url" content="https://infontic.com/avery-5161-canva-template/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free Avery 5161 Canva Template for 20 Address Labels per Sheet","description":"Preview a business address on a 4 × 1-inch label, compare 5161 with 5162 and download a PDF with 1–20 copies. Includes a free Canva template.","inLanguage":"en-US","mainEntityOfPage":"https://infontic.com/avery-5161-canva-template/","publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"@id":"https://infontic.com/avery-5161-canva-template/#article","url":"https://infontic.com/avery-5161-canva-template/","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"image":"https://infontic.com/previews/avery-5161-canva-template.png","datePublished":"2026-12-06","dateModified":"2026-12-13"}</script>
-<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5161-canva-template/address.css?v=2"><script defer src="/avery-5161-canva-template/address.js?v=2"></script><meta property="og:image" content="https://infontic.com/previews/avery-5161-canva-template.png"></head>
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png" sizes="64x64"><link rel="stylesheet" href="/avery-5161-canva-template/address.css?v=2"><link rel="stylesheet" href="/address-list.css"><script defer src="/address-list.js"></script><script defer src="/avery-5161-canva-template/address.js?v=3"></script><meta property="og:image" content="https://infontic.com/previews/avery-5161-canva-template.png"></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post">
 <a href="/templates/">All templates</a> · <a href="/label-maker/">Free Label Maker</a><h1>Free Avery 5161 Canva Template for 20 Address Labels per Sheet</h1>
@@ -21,8 +21,37 @@
 <nav aria-label="Article contents"><a href="#address-preview">Custom PDF</a><a href="#compare-5162">5161 vs. 5162</a><a href="#sheet-preview">Full sheet</a><a href="#size">Label size</a><a href="#canva">Edit in Canva</a><a href="#pdf">Fill the PDF</a><a href="#print">Print settings</a><a href="#faq">FAQ</a></nav>
 
 <section id="address-preview"><h2>Preview and download 1–20 Avery 5161 labels</h2>
-<p>Choose Personal, Business or PO Box and replace the fictional example. Download up to 20 copies of one address on a single US Letter page.</p>
+<p>Choose Personal, Business or PO Box and replace the fictional example. Repeat one address or import up to 20 CSV rows on a single US Letter page.</p>
 <noscript>Enable JavaScript to use the address preview. The 5161 template and PDF downloads work without it.</noscript>
+<div id="batch-controls" hidden style="--columns:2">
+<details id="position-picker">
+<summary>Start From Any Label Position<span id="start-status"></span></summary>
+<div class="position-layout">
+<div id="positions" role="group" aria-label="Choose the first label, numbered left to right"></div>
+<div>
+<strong id="position-detail"></strong>
+<p>Choose the first label for your PDF. Gray positions stay blank. Green marks the start. Addresses fill each row from left to right.</p>
+<p>Start at 4 to leave the first 3 positions blank. Three CSV rows fill labels 4 through 6.</p>
+<button id="reset-start" type="button">Start at 1</button>
+</div></div>
+</details>
+<p class="sheet-note">Use a fresh sheet. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery advises against printing twice on a label sheet</a> because it can jam or damage the adhesive.</p>
+<div class="batch-options" role="group" aria-label="Address source">
+<button type="button" id="single-mode" aria-pressed="true">Single address</button>
+<button type="button" id="csv-mode" aria-pressed="false">CSV Import</button>
+</div>
+<div id="csv-panel" hidden>
+<h3>One label per CSV row</h3>
+<p><a download href="/downloads/avery-5161-example.csv">Download a sample CSV</a>. Replace the examples with up to 20 addresses. Save as UTF-8 CSV with <strong>Name, Street, City, State, ZIP</strong>. Add Company for a fourth line. Format ZIP as text to keep leading zeros.</p>
+<label for="csv-file">Choose a CSV file</label>
+<input id="csv-file" type="file" accept=".csv,text/csv">
+
+<p id="csv-status" role="status"></p>
+<button type="button" id="csv-save" disabled>Download PDF</button>
+<button type="button" id="csv-clear">Clear list and reset</button>
+<p>Addresses stay in this browser tab. Check the preview, then print on US Letter at Actual Size (100%). Gray spaces and outlines do not print.</p>
+<canvas id="csv-paper" width="1224" height="1584" aria-label="CSV sheet preview for Avery 5161"></canvas>
+</div></div>
 <div id="ab-tool" hidden>
 <fieldset class="ab-types"><legend>Address type</legend>
 <input type="radio" name="ab-type" id="ab-personal" value="personal"><label for="ab-personal">Personal</label>
@@ -53,13 +82,13 @@
 <div class="ab-card"><h3>Which label fits my address?</h3>
 <div id="ab-answer" role="status" aria-live="polite"></div></div>
 <div class="ab-export ab-actions">
-<label for="ab-quantity">Number of labels (1–20)</label>
+<label for="ab-quantity">Number of labels (1–<span id="capacity">20</span>)</label>
 <input type="number" id="ab-quantity" inputmode="numeric" step="1" min="1" max="20" required value="20" aria-describedby="ab-message">
 <button type="button" id="ab-download">Download PDF</button>
 <button type="button" id="ab-reset">Reset</button>
 </div>
 <div id="ab-message" role="status"></div>
-<p><a href="#sheet-preview">Check the sheet</a> before printing. Copies start at the top left and fill each row from left to right. For three labels, both spots in row one and the left spot in row two will print. The outlines stay off the PDF.</p>
+<p><a href="#sheet-preview">Check the sheet</a> before printing. Labels fill rows from left to right from your selected position. Gray spaces stay blank. The outlines stay off the PDF.</p>
 <p>The custom PDF is a flat image of your 5161 layout. Choose US Letter, Portrait and Actual Size (100%). For different addresses on one sheet, use the <a href="#pdf">fillable PDF</a>.</p>
 <p>Each mode keeps its own entries while this page is open. Clear all empties all three modes. The tool processes your text in this tab and sends no addresses to a server.</p>
 </div>

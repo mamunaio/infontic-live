@@ -24,6 +24,7 @@
     }
   }
   const copies = [...sheet.querySelectorAll('use')];
+  const batch=setupAddressList({id:5167,positions,sheet,quantity:count,render,tool:tool});
   function render() {
     const errors = [];
     fields.forEach((field, i) => {
@@ -36,11 +37,11 @@
       if (over) errors.push(fields[i].labels[0].textContent);
     });
     const n = count.validity.valid ? count.valueAsNumber : 0;
-    copies.forEach((copy,i) => copy.style.display = i<n ? '' : 'none');
+    copies.forEach((copy,i) => copy.style.display = i>=batch.offset && i<batch.offset+n ? '' : 'none');
     document.getElementById('ra-total').textContent = n && lines.some(line=>line.textContent)
       ? n + ' of 80 positions selected.' : 'No labels to show.';
     const missing = fields.filter(field=>!field.value.trim());
-    const issue = !n ? 'Enter a whole number from 1 to 80.' :
+    const issue = !n ? 'Enter a whole number from 1 to '+count.max+'.' :
       errors.length ? 'Shorten the highlighted lines before downloading.' :
       missing.length ? 'Complete all three address lines before downloading.' : '';
     message.textContent = issue;
@@ -51,7 +52,7 @@
       : lines.some(line => line.textContent) ? 'All entered lines fit the preview width.' : 'Enter an address to check the fit.';
   }
   document.getElementById('ra-reset').onclick = () => {
-    count.value = count.defaultValue;
+    batch.reset();
     fields.forEach(field=>field.value='');
     render();
     fields[0].focus();
@@ -61,8 +62,9 @@
     if (download.disabled) return;
     try {
       const n = count.valueAsNumber;
+      const selected=positions.slice(batch.offset,batch.offset+n);
       const image = drawAddress(lines.map(line=>line.textContent));
-      const url = URL.createObjectURL(makePDF(image, positions.slice(0,n)));
+      const url = URL.createObjectURL(makePDF(image, selected));
       const link = document.createElement('a');
       link.href = url;
       link.download = 'avery-5167-' + n + (n===1 ? '-label.pdf' : '-labels.pdf');
@@ -146,4 +148,5 @@
   }
   window.addEventListener('pageshow', render);
   render();
+  batch.reset();
 })();

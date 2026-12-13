@@ -17,6 +17,7 @@
     copies.append(svg('use',{href:'#ab-copy',x,y}));
   }
   sheet.append(copies);
+  const batch=setupAddressList({id:5163,positions,sheet,quantity:quantity,render,tool:get('tool')});
   function render(){
     const business=document.getElementById('layout1').checked;
     const carton=document.getElementById('layout2').checked;
@@ -52,9 +53,9 @@
     line('city',36,business?122:118,11,234);
     const problems=[];
     const n=quantity.validity.valid ? quantity.valueAsNumber : 0;
-    if(!n) problems.push('Enter a whole number from 1 to 10.');
+    if(!n) problems.push('Enter a whole number from 1 to '+quantity.max+'.');
     quantity.setAttribute('aria-invalid',String(!n));
-    [...copies.children].forEach((node,i)=>node.style.display=i<n?'':'none');
+    [...copies.children].forEach((node,i)=>node.style.display=i>=batch.offset && i<batch.offset+n?'':'none');
     get('message').textContent='';
     if(warnings.length)problems.push('Text overflow. Shorten '+warnings.join(', ')+'.');
     if(missing.length)problems.push('Complete '+missing.join(', ')+'.');
@@ -66,7 +67,7 @@
     get('note').textContent=problems.length?'Sheet paused to avoid incomplete copies. '+problems.join(' '):'Showing '+n+(n===1?' copy.':' copies.');
   }
   get('reset').onclick=()=>{
-    quantity.value=quantity.defaultValue;
+    batch.reset();
     document.getElementById('layout0').checked=true;
     get('clear').click();
     get('sender').focus();
@@ -104,6 +105,7 @@
     render();
     if(download.disabled) return;
     const n=quantity.valueAsNumber;
+      const selected=positions.slice(batch.offset,batch.offset+n);
     try {
       let image=drawAddress();
       let filter='';
@@ -113,7 +115,7 @@
         filter='/Filter /FlateDecode ';
       }
       const link=document.createElement('a');
-      const url=URL.createObjectURL(makePDF(image,positions.slice(0,n),filter));
+      const url=URL.createObjectURL(makePDF(image,selected,filter));
       link.href=url;
       link.download='avery-5163-8163-'+n+(n===1?'-label.pdf':'-labels.pdf');
       document.body.append(link);
@@ -176,4 +178,5 @@
   get('printer').onchange=advise;
   advise();
   render();
+  batch.reset();
 })();

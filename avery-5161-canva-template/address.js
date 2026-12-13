@@ -36,6 +36,7 @@
     });
   }
   let mode;
+  const batch=setupAddressList({id:5161,positions,sheet,quantity:quantity,render,tool:get('tool')});
   function render() {
     const lines=[];
     const missing=[];
@@ -68,7 +69,7 @@
     const n=quantity.validity.valid ? quantity.valueAsNumber : 0;
     const show=ready && count<=4 && n>0;
     quantity.setAttribute('aria-invalid',String(!n));
-    [...copies.children].forEach((copy,i)=>copy.style.display=i<n?'':'none');
+    [...copies.children].forEach((copy,i)=>copy.style.display=i>=batch.offset && i<batch.offset+n?'':'none');
     download.disabled=!show;
     copies.style.display=show ? '' : 'none';
     const result=get('answer');
@@ -78,7 +79,7 @@
     else if (count===5) result.textContent='Choose 5162 for all five lines. The compact 5161 preview shows only the first four and omits the city line.';
     else if (count===4) result.textContent='Both fit. Choose 5162 for more space between four lines or 5161 for 20 compact labels per sheet.';
     else result.textContent='Choose 5161. All '+count+' lines fit and you get 20 labels per sheet.';
-    const warning=!n ? 'Enter a whole number from 1 to 20.' :
+    const warning=!n ? 'Enter a whole number from 1 to '+quantity.max+'.' :
       !ready ? 'Complete the address and resolve any width warnings above.' :
       count>4 ? 'The 5161 PDF allows four lines. Combine two short lines or use the 5162 template.' : '';
     get('message').textContent=warning;
@@ -107,7 +108,7 @@
   };
   quantity.addEventListener('input',render);
   get('reset').onclick=()=>{
-    quantity.value=quantity.defaultValue;
+    batch.reset();
     get('clear').click();
   };
 
@@ -142,6 +143,7 @@
     render();
     if(download.disabled) return;
     const n=quantity.valueAsNumber;
+      const selected=positions.slice(batch.offset,batch.offset+n);
     try {
       let image=drawAddress();
       let filter='';
@@ -151,7 +153,7 @@
         filter='/Filter /FlateDecode ';
       }
       const link=document.createElement('a');
-      const url=URL.createObjectURL(makePDF(image,positions.slice(0,n),filter));
+      const url=URL.createObjectURL(makePDF(image,selected,filter));
       link.href=url;
       link.download='avery-5161-'+n+(n===1?'-label.pdf':'-labels.pdf');
       document.body.append(link);
@@ -200,4 +202,5 @@
   get('tool').hidden=false;
   document.getElementById('sheet-preview').hidden=false;
   select(document.querySelector('.ab-types input:checked').value);
+  batch.reset();
 })();
