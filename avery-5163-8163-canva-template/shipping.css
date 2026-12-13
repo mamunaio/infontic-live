@@ -22,4 +22,14 @@
 #ab-view{max-width:560px;margin:18px auto}
 #ab-printer{display:block;font:inherit;border:1px solid #77887d;padding:8px;border-radius:6px;margin-top:6px}
 #ab-advice{border:1px solid #b6c8ba;border-left:4px solid var(--green)}
-#ab-note{color:#913419}
+#ab-note.warn{color:#913419}
+
+.ab-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.ab-export label{font-weight:700}
+.ab-export input{width:80px;font:inherit;border:1px solid #78867a;padding:8px;border-radius:8px}
+.ab-export button{margin:0}
+#ab-download{background:var(--green);color:white}
+#ab-download:disabled{background:#54665b;cursor:not-allowed}
+#ab-message{font-weight:600;margin-top:8px;color:#913419}
+#ab-quantity[aria-invalid=true]{border:2px solid #913419}
+.ab-export :focus-visible{outline:3px solid #a46732;outline-offset:2px}
