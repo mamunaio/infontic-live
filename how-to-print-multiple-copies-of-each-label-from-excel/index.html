@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Multiple Copies of Each Label from Excel | Avery 5160 Guide</title>
+<meta name="description" content="Repeat each Excel address 2, 3 or 5 times. Download a sample workbook and CSV, calculate sheet counts and compare PDFs before printing.">
+<link rel="canonical" href="https://infontic.com/how-to-print-multiple-copies-of-each-label-from-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-print-multiple-copies-of-each-label-from-excel/">
+<meta property="og:title" content="How to Print Multiple Copies of Each Label from Excel">
+<meta property="og:description" content="Repeat each Excel address 2, 3 or 5 times. Download a sample workbook and CSV, calculate sheet counts and compare PDFs before printing.">
+<meta property="og:image" content="https://infontic.com/downloads/label-copies.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Print Multiple Copies of Each Label from Excel","description":"Repeat each Excel address 2, 3 or 5 times. Download a sample workbook and CSV, calculate sheet counts and compare PDFs before printing.","mainEntityOfPage":"https://infontic.com/how-to-print-multiple-copies-of-each-label-from-excel/","image":"https://infontic.com/downloads/label-copies.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#estimate label{display:block;font-weight:600}#estimate input,#estimate select{font:inherit;background:white;color:var(--ink);padding:6px;border:1px solid #738473;border-radius:6px;width:100%;display:block}
+#estimate output{display:block;margin-top:14px;font-weight:700;color:var(--green)}
+#estimate>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a>
+<h1>How to Print Multiple Copies of Each Label from Excel</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-15">Dec 15, 2026</time></small>
+<p class="intro">To print two copies of each label together, repeat each address twice in Excel, export the repeated rows as a CSV and print the resulting PDF once. For three recipients, the print order becomes Jordan, Jordan, Alex, Alex, Taylor, Taylor.</p>
+<div class="downloads"><a class="button" href="/downloads/label-copies.xlsx" download>Download Excel workbook</a><a class="button" href="/avery-5160-canva-template/#bulk-maker">Open Avery 5160 maker</a></div>
+<p>To try the finished example, <a href="/downloads/label-copies.csv" download>download the six-label CSV</a> and go straight to <a href="#preview">the PDF comparison</a>. All three addresses are fictional.</p>
+<section><h2>Do you need copies of each label or copies of the sheet?</h2>
+<table><thead><tr><th>What you need</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Two labels together for each customer</td><td>Repeat each Excel row twice and print one copy of the PDF.</td></tr>
+<tr><td>One complete set for each of two teams</td><td>Keep one row per person. Print two copies of the original sheet on separate sheets.</td></tr>
+<tr><td>30 labels for one sender</td><td>Choose Single address in the 5160 maker and set the quantity to 30.</td></tr></tbody></table>
+<p>Setting both the spreadsheet and the printer to two copies produces four labels per person. Check the print dialog before loading your label stock.</p></section>
+<section><h2>1. Choose 2, 3 or 5 copies in the sample workbook</h2>
+<ol><li>Open <strong>Addresses</strong>. Replace the three sample records in rows 2–4. Keep the five headers in row 1. The ZIP cells use Text format to preserve codes such as 01234.</li>
+<li>Choose <strong>Copies2</strong> for six labels, <strong>Copies3</strong> for nine or <strong>Copies5</strong> for fifteen. These tabs read from Addresses. Make any corrections there.</li>
+<li>With the desired output tab active, save a copy as <strong>CSV UTF-8 (Comma delimited)</strong>. Keep the .xlsx file for future changes. The maker reads the CSV.</li></ol>
+<p>This workbook is sized for exactly three source records. If you have fewer, copy only the complete output rows with the header to a clean worksheet before exporting. For a longer list, use the formula below.</p></section>
+<section><h2>2. Repeat rows in your own Excel list</h2>
+<p>Suppose you have 12 recipients and need two copies each. Put the 12 addresses on a sheet named <strong>Addresses</strong>, in rows 2 through 13. On a blank sheet, copy the headers Name, Street, City, State and ZIP into A1:E1. Enter this formula in A2.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5ef;padding:1em"><code>=INDEX(Addresses!A$2:A$13,INT((ROW()-2)/2)+1)</code></pre>
+<p>Fill right through E2, then fill A2:E2 down through row 25. The first two output rows read the first address. The next two read the second. The <a href="https://support.microsoft.com/en-gb/excel/functions/index-function">INDEX function</a> picks the matching value from each column, keeping the street and ZIP with the name.</p>
+<ul><li>For three copies, change <code>/2</code> to <code>/3</code> and fill through row 37. For five, use <code>/5</code> and fill through row 61. Leave <code>ROW()-2</code> unchanged when your first output cell is A2.</li>
+<li>For a different list length, replace <code>$13</code> with the last source row. Stop after one header row plus the number of labels. Extra formulas can return errors.</li></ul>
+<p><strong>Different quantities for each name?</strong> For two Jordan labels, three Alex labels and five Taylor labels, copy the complete five-cell rows into rows 2–3, 4–6 and 7–11 respectively. That makes ten labels. A quantity column alone will not repeat rows in the 5160 maker.</p></section>
+<section><h2>3. Calculate the number of labels and sheets</h2>
+<p>Use this calculator for equal quantities per recipient. It assumes consecutive positions, with any skipped spaces on the first sheet only.</p>
+<div class="panel" id="estimate" hidden><div>
+<label>Recipients<input id="people" type="number" min="1" max="10000" required value="3"></label>
+<label>Copies per recipient<input id="copies" type="number" min="1" max="100" required value="2"></label>
+<label>Label layout<select id="capacity"><option value="30">5160 · 30 per sheet</option><option value="80">5167 · 80 per sheet</option><option value="10">5163/8163 · 10 per sheet</option></select></label>
+<label>First position<select id="first"></select></label></div>
+<output for="people copies capacity first" aria-live="polite"></output></div>
+<script>
+(()=>{
+ const box=document.querySelector('#estimate'),[people,copies,layout,first]=box.querySelectorAll('input,select'),out=box.querySelector('output');
+ function update(){
+  const cap=Number(layout.value);
+  if(first.length!==cap){
+   first.replaceChildren();
+   for(let i=1;i<=cap;i++)first.add(new Option(String(i),String(i)));
+  }
+  if(!people.validity.valid||!copies.validity.valid){out.textContent='Enter whole numbers from 1 to 10,000 for recipients and 1 to 100 for copies.';return}
+  const total=people.valueAsNumber*copies.valueAsNumber,used=total+first.selectedIndex,sheets=Math.ceil(used/cap),batch=Math.min(total,cap-first.selectedIndex);
+  out.textContent=total+(total===1?' label':' labels')+' on '+sheets+(sheets===1?' sheet.':' sheets.')+' Last Excel row '+(total+1)+'. First PDF uses '+batch+' '+(batch===1?'label':'labels')+'. '+(sheets*cap-used)+' spaces left after the last label.';
+ }
+ box.oninput=update;update();box.hidden=false;
+})();
+</script>
+<p>Eleven customers × three copies gives 33 labels. On Avery 5160 starting at position 1, export rows 2–31 for the first PDF and rows 32–34 for the second. Include row 1 in both CSV files. Each import makes one sheet. If a group crosses a sheet boundary, keep the two sheets in order.</p></section>
+<section id="preview"><h2>4. Compare the original and repeated PDFs</h2>
+<p>Open the <a href="/avery-5160-canva-template/#bulk-maker">5160 Label Maker</a>, select <strong>CSV import</strong> and start at position 1. Import the six-label CSV, check for six addresses and choose <strong>Download PDF</strong>.</p>
+<figure><a href="/downloads/avery-5160-excel-example.png"><img src="/downloads/avery-5160-excel-example.png" width="1224" height="186" alt="Jordan, Alex and Taylor appear once each in the first row."></a><figcaption>Original list. Three addresses fill one row. <a href="/downloads/avery-5160-example.csv" download>Get the original CSV</a>.</figcaption></figure>
+<figure><a href="/downloads/label-copies.png"><img src="/downloads/label-copies.png" width="1224" height="330" alt="Jordan, Jordan and Alex in row one. Alex, Taylor and Taylor in row two."></a><figcaption>Two copies each. Alex’s labels occupy positions 3 and 4, across the row break. Both images are crops of generated PDFs. Open either image to enlarge it.</figcaption></figure>
+<p>Use the full PDF for printing. Choose US Letter, portrait, one page per sheet, Actual Size (100%) and one copy. Check a plain-paper proof against an unused label sheet. If the rows drift, check <a href="/avery-labels-not-lining-up/">scale and alignment</a>.</p></section>
+<section><h2>Which label maker should I use?</h2>
+<p>For envelopes, follow the <a href="/how-to-print-address-labels-from-excel/">Avery 5160 mailing guide</a>. For small sender labels, use the <a href="/avery-5167-canva-template/#address-preview">5167 return address maker</a>. For boxes, the <a href="/avery-5163-8163-canva-template/#shipping-preview">5163/8163 shipping maker</a> accepts optional carton IDs. Give each box its own ID when needed. Never duplicate a carrier’s paid tracking label for a second package.</p></section>
+
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
