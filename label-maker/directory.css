@@ -28,9 +28,7 @@
 .finder:not([hidden]){gap:10px;font-size:.92rem;padding:10px}
 .query input{font-size:16px}
 .query{padding:7px;max-width:100%;min-width:0;flex-basis:100%}
-.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.categories button{grid-column:span 2}
-.categories button:nth-last-child(-n+2){grid-column:span 3}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .categories button{font-size:.87rem;padding:7px 10px}
 .maker-card{grid-template-columns:33% minmax(0,1fr);gap:10px}
 .picture{margin:0}
