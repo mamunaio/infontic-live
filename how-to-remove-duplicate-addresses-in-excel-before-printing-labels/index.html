@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Remove Duplicate Addresses in Excel Before Printing Labels</title>
+<meta name="description" content="Find duplicate addresses in Excel or a CSV, review shared addresses and apartment numbers, then copy or download a cleaned list for mailing labels.">
+<link rel="canonical" href="https://infontic.com/how-to-remove-duplicate-addresses-in-excel-before-printing-labels/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-remove-duplicate-addresses-in-excel-before-printing-labels/">
+<meta property="og:title" content="How to Remove Duplicate Addresses in Excel Before Printing Labels">
+<meta property="og:description" content="Find duplicate addresses in Excel or a CSV, review shared addresses and apartment numbers, then copy or download a cleaned list for mailing labels.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Remove Duplicate Addresses in Excel Before Printing Labels","description":"Find duplicate addresses in Excel or a CSV, review shared addresses and apartment numbers, then copy or download a cleaned list for mailing labels.","mainEntityOfPage":"https://infontic.com/how-to-remove-duplicate-addresses-in-excel-before-printing-labels/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#remover label{display:block;font-weight:600}
+#upload,#list{display:block;max-width:100%;margin:6px 0 14px;font-size:1rem}
+#list{width:100%;line-height:1.55;color:var(--ink);background:white;border:1px solid #8a998d;border-radius:6px;padding:10px;resize:vertical}
+#remover button{cursor:pointer;font:inherit;font-weight:600;padding:8px 13px;border:1px solid var(--green);border-radius:6px}
+#remover button:not(.button){background:var(--paper);color:var(--green)}
+#remover .hint{font-size:.92rem;color:var(--muted);margin:14px 0}
+#message,#notice{font-weight:600;margin:12px 0;overflow-wrap:anywhere}
+.totals,.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.totals div{background:var(--green);color:white;border-radius:8px;text-align:center;padding:10px 3px;font-size:.9rem}
+.totals b{display:block;font:2rem/1.1 Georgia,serif}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare ul{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;border-radius:8px;background:white}
+.compare li{font-size:.94rem;padding:12px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+.compare li+li{margin:0}.compare strong{display:block;color:#874219;font-size:.85rem;margin-top:4px}
+.compare label{color:var(--green);padding-top:8px;cursor:pointer}
+.compare input{width:17px;height:17px;vertical-align:middle;accent-color:var(--green)}
+.post pre{white-space:pre-wrap;background:var(--mint);padding:14px;overflow-wrap:anywhere}
+@media(max-width:680px){.compare{grid-template-columns:1fr}#remover{padding:13px}.totals{gap:5px}.totals div{font-size:.8rem}.post h1{font-size:clamp(2.25rem,9.5vw,3rem)}}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a>
+<h1>How to Remove Duplicate Addresses in Excel Before Printing Labels</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">Save a copy of your mailing list. In Excel, select the full table, choose <strong>Data → Remove Duplicates</strong> and include both the recipient’s name and the complete address in the comparison. Include the apartment or unit number so neighbors in the same building keep their labels.</p>
+<section id="remover" class="panel">
+<h2>Duplicate Address Remover</h2>
+<p>Paste Excel rows with headers or import a UTF-8 CSV. Include Name, Street, City, State and ZIP. You can add an Apartment or Unit column. Use one line per recipient and up to 1,000 US addresses per batch.</p>
+<label for="upload">Import CSV</label>
+<input type="file" id="upload" accept=".csv,text/csv">
+<label for="list">Mailing list</label>
+<textarea id="list" autocomplete="off" spellcheck="false" rows="7" wrap="off">Name,Street,Apartment,City,State,ZIP
+Jordan Lee,123 Example St,Apt 4B,Sample City,MA,01234
+Jordan Lee,123 Example St,Apt 4B,Sample City,MA,01234
+Alex Morgan,123 Example St,Apt 4B,Sample City,MA,01234
+Jordan Lee,123 Example St,Apt 4C,Sample City,MA,01234
+Taylor Reed,PO Box 204,,Example Town,NY,10001</textarea>
+<div class="downloads"><button class="button" id="run">Check duplicates</button><button id="example">Use example</button><button id="clear">Clear</button></div>
+<p class="hint">The check runs in this browser. Your source file stays unchanged. Editing the input or running the check again resets your choices.</p>
+<p id="message" role="status"></p>
+<div id="report" hidden>
+<div class="totals" aria-live="polite"><div><b id="total"></b>Original</div><div><b id="remaining"></b>Cleaned</div><div><b id="saved"></b>Labels saved</div></div>
+<div class="compare">
+<div><h3>Original list</h3><ul id="before" tabindex="0" aria-label="Original list and repeat options"></ul></div>
+<div><h3>Cleaned list</h3><ul id="after" tabindex="0" aria-label="Retained addresses"></ul></div>
+</div>
+<p class="hint">Row numbers refer to your input, including the header. Select “Keep this repeat” for any extra copy you need. Savings assume one label per row.</p>
+<div class="downloads"><button id="download" class="button">Download cleaned CSV</button><button id="copy">Copy to Excel</button></div>
+<p id="notice" role="status"></p>
+</div>
+<noscript>Enable JavaScript to use this tool or follow the Excel instructions below.</noscript>
+</section>
+<section><h2>Why five sample rows become four labels</h2>
+<p>In the example above, row 3 repeats row 2. The first record stays in the cleaned list. The other two records at 123 Example St show why checking only the street can cost you a delivery.</p>
+<table><thead><tr><th>Input row</th><th>What happens</th></tr></thead><tbody>
+<tr><td>3 · Jordan Lee, Apt 4B</td><td>Excluded as a repeat. Keep this row if Jordan needs a second envelope.</td></tr>
+<tr><td>4 · Alex Morgan, Apt 4B</td><td>Kept with a shared-address warning. Two recipients live at the same address.</td></tr>
+<tr><td>5 · Jordan Lee, Apt 4C</td><td>Kept because the apartment differs. Check whether Jordan moved before deciding which address to use.</td></tr></tbody></table>
+<p>The tool ignores capitalization and extra spaces when comparing rows. It preserves punctuation, street wording and ZIP+4 extensions. “Oak St” and “Oak Street” stay separate. It cannot tell whether two spellings refer to the same person or which address is current.</p></section>
+<section><h2>How to remove duplicates in Excel</h2>
+<ol><li><strong>Make a working copy.</strong> Keep the original list with any order numbers, notes and contact history. Excel removes matching rows from the selected data.</li>
+<li><strong>Choose who receives a label.</strong> For individual invitations, compare Name, Street, Apartment, City, State and ZIP. For one flyer per household, review the shared addresses first and decide how to address each household.</li>
+<li><strong>Decide which entry to keep.</strong> Excel keeps the first occurrence. If the newest entry should win, sort the entire table by date with the newest first. A changed address will still require a manual decision.</li>
+<li><strong>Select the whole table.</strong> Go to Data → Remove Duplicates. Confirm that your data has headers. Check the columns that define a match. Leave a unique order ID unchecked if you want one envelope per recipient at each address.</li>
+<li><strong>Check the count.</strong> Compare Excel’s summary with the expected mailing size. Use Undo immediately if any intended recipients disappeared. See <a href="https://support.microsoft.com/en-us/excel/find-and-remove-duplicates">Microsoft’s instructions for finding and removing duplicates</a>.</li></ol>
+<h3>Preview matches with a formula first</h3>
+<p>For a five-column sheet with Name in A, Street including unit in B, City in C, State in D and ZIP in E, enter this in F2 and fill down.</p>
+<pre><code>=COUNTIFS(A$2:A2,A2,B$2:B2,B2,C$2:C2,C2,D$2:D2,D2,E$2:E2,E2)</code></pre>
+<p>A 1 marks the first occurrence. A 2 or higher marks a later match. If your unit is in a separate column, include that column as another range and criterion. Review matches before removing any rows. Leave the helper column out of the file you import.</p></section>
+<section><h2>Prepare the cleaned list for printing</h2>
+<p>If your addresses are all in one column, start with the <a href="/how-to-split-a-full-address-into-separate-columns-in-excel/#splitter">Address Splitter</a>. Its six-column CSV works here. For separate unit fields, include the designator, such as Apt 4B or Suite 12. The cleaned file joins that field to Street and exports five columns in the original row order.</p>
+<p>For Excel, format column E as Text before pasting into A1. If you download a CSV, import ZIP as Text to <a href="/how-to-keep-leading-zeros-in-zip-codes-in-excel/">preserve leading zeros</a>. Check any ZIP warnings against the original address.</p>
+<p>Open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a> and choose CSV import. The sample should produce four labels. For a larger mailing, use the <a href="/how-to-print-address-labels-from-excel/#estimate">sheet calculator</a> to divide the cleaned rows into batches.</p>
+<p>Removing one repeat from 31 addresses takes a mailing from two fresh 30-label sheets to one. Removing one from 29 saves a label but still uses one sheet. If you need <a href="/how-to-print-multiple-copies-of-each-label-from-excel/">multiple copies per recipient</a>, clean your list before repeating the rows.</p></section>
+
+<script src="./clean.js" defer></script>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
