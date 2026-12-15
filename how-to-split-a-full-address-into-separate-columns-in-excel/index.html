@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Split a Full Address into Separate Columns in Excel</title>
+<meta name="description" content="Split US addresses into street, apartment, city, state and ZIP. Try the free address splitter, copy columns to Excel or download a CSV for mailing labels.">
+<link rel="canonical" href="https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-excel/">
+<meta property="og:title" content="How to Split a Full Address into Separate Columns in Excel">
+<meta property="og:description" content="Split US addresses into street, apartment, city, state and ZIP. Try the free address splitter, copy columns to Excel or download a CSV for mailing labels.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Split a Full Address into Separate Columns in Excel","description":"Split US addresses into street, apartment, city, state and ZIP. Try the free address splitter, copy columns to Excel or download a CSV for mailing labels.","mainEntityOfPage":"https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-excel/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#splitter label{display:block;font-weight:600}
+#splitter input,#addresses{display:block;width:100%;min-width:0;font:1rem/1.5 system-ui;color:var(--ink);background:white;border:1px solid #8a998d;border-radius:6px;padding:7px 9px;margin-top:4px}
+#addresses{margin-bottom:14px;resize:vertical}
+#splitter button{cursor:pointer;font:inherit;font-weight:600;padding:8px 13px;border:1px solid var(--green);border-radius:6px}
+#splitter button:not(.button){background:var(--paper);color:var(--green)}
+#splitter button:disabled{cursor:not-allowed;opacity:.55}
+#splitter .note,fieldset p{font-size:.92rem;color:var(--muted);margin:12px 0 0}
+#results{max-height:580px;overflow:auto;margin-top:16px}
+#results fieldset{min-width:0;padding:8px 15px 15px;background:#fafbf7;border:1px solid #b3c2b4;border-radius:10px;margin:0 0 12px}
+#results .issue{border-color:#a94b27}.warning{color:#8d3614;font-weight:600}.warning:not(:empty){margin-top:8px}
+#results legend{padding:2px 10px;background:var(--green);color:white;border-radius:5px;font-weight:600;font-size:.86rem}
+#results p{margin:0 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.fields{display:grid;grid-template-columns:1.1fr 1.5fr 1fr;gap:9px 12px;font-size:.88rem}
+#summary{font-weight:600;margin:10px 0}
+.post pre{white-space:pre-wrap;background:var(--mint);padding:14px}.post code{overflow-wrap:anywhere}.post .formulas th:first-child{width:26%}
+@media(max-width:680px){.fields{grid-template-columns:1fr 1fr}#splitter{padding:14px}.post h1{font-size:clamp(2.25rem,9.5vw,3rem)}}
+@media(max-width:470px){.fields{grid-template-columns:1fr}#results fieldset{padding:10px}.post .formulas th:first-child{width:32%}}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a>
+<h1>How to Split a Full Address into Separate Columns in Excel</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">For a list with consistent commas, use Excel’s TEXTSPLIT function to separate the address parts. When some rows include an apartment and others don’t, split the city, state and ZIP from the right. That keeps the city in the same column on every row.</p>
+<section class="panel" id="splitter">
+<h2>Address Splitter</h2>
+<p>Paste one US address per line, up to 200 lines. Use commas between the street, optional apartment, city and state. Include a two-letter state and ZIP. You can also paste two Excel columns together, with the name first and the full address second. Leave out the headers.</p>
+<label for="addresses">Full addresses</label>
+<textarea id="addresses" rows="4" autocomplete="off" spellcheck="false">123 Main St, Apt 4B, Boston, MA 02108
+42 Sample Ave, Example Town, NY 10001</textarea>
+<div class="downloads"><button class="button" id="split">Split addresses</button><button id="sample">Use example</button><button id="clear">Clear</button></div>
+<p class="note">Review each result before exporting. Editing the original list resets your corrections below. Processing happens in your browser. This tool checks structure and cannot verify delivery.</p>
+<div id="results"></div>
+<p role="status" id="summary"></p>
+<div class="downloads"><button class="button" id="copy" disabled>Copy to Excel</button><button id="csv" disabled>Download CSV</button><button id="labels" disabled>5160 CSV</button></div>
+<p class="note">Copy and CSV include six columns. For a 5160 sheet, add a name to every row and use up to 30 rows. The 5160 CSV combines the street and apartment.</p>
+<noscript>Enable JavaScript for the splitter or use the Excel formulas below.</noscript>
+</section>
+<section><h2>What happens to an apartment number?</h2>
+<p>Consider <strong>123 Main St, Apt 4B, Boston, MA 02108</strong>. A simple split at every comma yields four parts. Remove Apt 4B and the same split yields three. That difference can move Boston into the apartment column.</p>
+<table><thead><tr><th>Column</th><th>First sample address</th></tr></thead><tbody>
+<tr><td>Street</td><td>123 Main St</td></tr>
+<tr><td>Apartment</td><td>Apt 4B</td></tr>
+<tr><td>City</td><td>Boston</td></tr>
+<tr><td>State</td><td>MA</td></tr>
+<tr><td>ZIP</td><td>02108</td></tr>
+</tbody></table>
+<p>The splitter leaves Apartment blank when the address has no unit. It recognizes common markers such as Apt, Suite, Unit and #. If a line contains extra commas or a missing ZIP, compare it with the original shown above its fields. Fill in the correct values before exporting. Names are optional for the six-column file.</p>
+<p>Try the <a href="/downloads/address-splitter-example.txt" download>three-row practice list</a>. Copy the entire file into the splitter. Each line has a fictional name followed by a tab and an address. Check that the first ZIP remains 01234 and the last street reads PO Box 204.</p></section>
+<section><h2>Method 1. Split a consistent list with TEXTSPLIT</h2>
+<p>In Excel for Microsoft 365 or Excel 2024, put <strong>42 Sample Ave, Example Town, NY 10001</strong> in A2. Leave B2 through D2 empty, then enter this formula in B2.</p>
+<pre><code>=TRIM(TEXTSPLIT(A2,","))</code></pre>
+<p>The result fills B2 with the street, C2 with the city and D2 with NY 10001. To separate the last two fields, enter <code>=TEXTBEFORE(D2," ")</code> in E2 and <code>=TEXTAFTER(D2," ")</code> in F2. Keep D2 in place while those formulas depend on it.</p>
+<p>If Excel shows <code>#SPILL!</code>, check for existing data in the output cells and move the formula to an empty area. If your version lacks <a href="https://support.microsoft.com/en-us/excel/functions/textsplit-function">TEXTSPLIT</a>, try <strong>Data → Text to Columns → Delimited → Comma</strong> on a copy. Pick an empty destination and inspect the preview before finishing.</p></section>
+<section><h2>Method 2. Keep mixed address rows aligned</h2>
+<p>Use this layout when an apartment, if present, has its own comma-separated part. Put the full address in A2 with no recipient name. The last two parts must be City and State ZIP. Enter the formulas below on a fresh sheet containing your addresses in column A.</p>
+<table class="formulas"><thead><tr><th>Cell</th><th>Excel formula</th></tr></thead><tbody>
+<tr><td>B2 · Street</td><td><code>=TRIM(TEXTBEFORE(A2,","))</code></td></tr>
+<tr><td>C2 · Apartment</td><td><code>=IFERROR(TRIM(TEXTAFTER(TEXTBEFORE(A2,",",-2),",")),"")</code></td></tr>
+<tr><td>D2 · City</td><td><code>=TRIM(TEXTBEFORE(TEXTAFTER(A2,",",-2),","))</code></td></tr>
+<tr><td>E2 · State</td><td><code>=TEXTBEFORE(TRIM(TEXTAFTER(A2,",",-1))," ")</code></td></tr>
+<tr><td>F2 · ZIP</td><td><code>=TEXTAFTER(TRIM(TEXTAFTER(A2,",",-1))," ")</code></td></tr>
+</tbody></table>
+<p>The negative numbers count commas from the right. The second-to-last comma always precedes the city in this layout. Fill B2:F2 down the list and compare a row with an apartment against one without. If the unit shares the street line, it stays in B. Review any row with a missing delimiter or an unexpected blank before printing.</p></section>
+<section><h2>Move the results into Excel or onto labels</h2>
+<ul><li><strong>For Excel</strong>, format column F as Text in a blank worksheet. Choose Copy to Excel and paste into A1. The first column holds names, even when you leave them blank.</li>
+<li><strong>For a saved list</strong>, choose Download CSV. Use Data → From Text/CSV and set ZIP to Text during import. See <a href="/how-to-keep-leading-zeros-in-zip-codes-in-excel/">how to keep leading zeros</a> if 02108 becomes 2108.</li>
+<li><strong>For mailing labels</strong>, choose 5160 CSV and import it in the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a>. For the practice list, compare the five columns with the <a href="/downloads/avery-5160-example.xlsx" download>finished Excel example</a>.</li></ul>
+<p>For more than 30 recipients, use the <a href="/how-to-print-address-labels-from-excel/#estimate">sheet calculator</a> to divide the list into batches. Check that the first and last recipients match your source before printing.</p></section>
+
+<script src="./split.js" defer></script>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
