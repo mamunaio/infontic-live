@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Address Labels from Excel | Avery 5160 Guide</title>
+<meta name="description" content="Print address labels from Excel without Word. Download a sample workbook, preserve ZIP codes and split your mailing list into Avery 5160 sheets of 30.">
+<link rel="canonical" href="https://infontic.com/how-to-print-address-labels-from-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-print-address-labels-from-excel/">
+<meta property="og:title" content="How to Print Address Labels from Excel">
+<meta property="og:description" content="Print address labels from Excel without Word. Download a sample workbook, preserve ZIP codes and split your mailing list into Avery 5160 sheets of 30.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Print Address Labels from Excel","description":"Print address labels from Excel without Word. Download a sample workbook, preserve ZIP codes and split your mailing list into Avery 5160 sheets of 30.","mainEntityOfPage":"https://infontic.com/how-to-print-address-labels-from-excel/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#estimate label{display:block;font-weight:600}#estimate input,#estimate select{font:inherit;background:white;color:var(--ink);padding:6px;border:1px solid #738473;border-radius:6px;width:100%;display:block}
+#estimate output{display:block;margin-top:14px;font-weight:700;color:var(--green)}
+#estimate>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a>
+<h1>How to Print Address Labels from Excel</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-15">Dec 15, 2026</time></small>
+<p class="intro">To print address labels from Excel without Word, save your mailing list as a CSV, import it into the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a> and print the downloaded PDF at Actual Size. Each spreadsheet row becomes one address label. A full US Letter sheet holds 30 labels in three columns.</p>
+<div class="downloads"><a class="button" href="/downloads/avery-5160-example.xlsx" download>Download Excel sample</a><a class="button" href="/avery-5160-canva-template/#bulk-maker">Open 5160 Label Maker</a></div>
+<p>Want to try the layout first? <a href="/downloads/avery-5160-example.csv" download>Download the matching CSV</a> and jump to <a href="#import">the import step</a>. Both files contain the same three fictional addresses.</p>
+<section><h2>1. Put one complete address on each Excel row</h2>
+<p>Start with a copy of your list. Use the five headers below in row 1, starting in A1. Leave out extra columns such as email, order number and phone. The first recipient goes in row 2.</p>
+<table><thead><tr><th>Excel header</th><th>First recipient</th></tr></thead><tbody>
+<tr><td>A — Name</td><td>Jordan Lee</td></tr>
+<tr><td>B — Street</td><td>123 Example St, Apt 4B</td></tr>
+<tr><td>C — City</td><td>Sample City</td></tr>
+<tr><td>D — State</td><td>MA</td></tr>
+<tr><td>E — ZIP</td><td>01234</td></tr></tbody></table>
+<h3>Keep the apartment number with the street</h3>
+<p>If your original sheet has a street in B2 and a unit in C2, enter <code>=TRIM(B2&amp;" "&amp;C2)</code> in a spare column. Fill down, then copy the results and use <strong>Paste Special → Values</strong> in the new Street column. This also works when a house has no unit. For a PO box, enter the entire box number in Street, as in <strong>PO Box 204</strong>.</p>
+<h3>Protect leading zeros in ZIP codes</h3>
+<p>Before typing addresses, select column E and choose <strong>Text</strong> in the number format menu. If Excel already changed 01234 to 1234, changing the format to Text alone won’t restore the zero. Check the source address and retype the ZIP in the formatted cell. The sample workbook stores ZIP codes as text.</p></section>
+<section><h2>2. Plan the CSV files for your mailing</h2>
+<p>The 5160 maker creates <strong>one sheet per PDF</strong>. On a full sheet, positions 1 through 3 run left to right across the top. Position 4 starts the second row. If you leave positions 1 through 7 blank, position 8 starts in the middle of row 3 and you have room for 23 addresses.</p>
+<div class="panel" id="estimate" hidden><h3>Address label sheet calculator</h3><div>
+<label>Number of addresses<input id="people" type="number" min="1" max="10000" required value="47"></label>
+<label>First position<select id="first"></select></label></div>
+<output for="people first" aria-live="polite" style="white-space:pre-line"></output></div>
+<script>
+(()=>{
+ const box=document.querySelector('#estimate'),count=box.querySelector('input'),start=box.querySelector('select');
+ for(let i=1;i<=30;i++)start.add(new Option(String(i),String(i)));
+ start.value='8';
+ function calculate(){
+   const n=count.valueAsNumber,out=box.querySelector('output');
+   if(!count.validity.valid){out.textContent='Enter a whole number from 1 to 10,000.';return}
+   const sheets=Math.ceil((n+start.selectedIndex)/30),lines=[sheets+(sheets===1?' sheet':' sheets')+' needed. Include row 1 in every CSV.'];
+   for(let i=1,row=2;i<=sheets;i++){
+     const first=i===1?Number(start.value):1,size=Math.min(31-first,n+2-row);
+     if(i<=3||i===sheets)lines.push('File '+i+' — Excel '+(size===1?'row '+row:'rows '+row+'–'+(row+size-1))+', start at '+first);
+     else if(i===4)lines.push('Each intervening file takes the next 30 rows.');
+     row+=size;
+   }
+   out.textContent=lines.join('\n');
+ }
+ box.oninput=calculate;calculate();box.hidden=false;
+})();
+</script>
+<p>For 47 addresses starting at position 8, copy rows 2–24 into your first file and rows 25–48 into your second. Put the header row above each group. That gives you 23 labels on the first sheet and 24 on the second. Reset the second sheet to position 1.</p>
+<p>These row numbers assume a continuous list with no blank or hidden rows. Copy the recipients you want into a clean worksheet first. If you sort by ZIP, sort the full table so names stay with their addresses.</p></section>
+<section><h2>3. Save a CSV copy from Excel</h2>
+<ol><li>Keep the original workbook as an .xlsx file. Select the worksheet containing the batch you want to print.</li>
+<li>Choose <strong>File → Save As</strong> or <strong>Save a Copy</strong>. Choose <strong>CSV UTF-8 (Comma delimited)</strong> and use a distinct name such as <code>mailing-01.csv</code>.</li>
+<li>Open the CSV in a plain text editor to check the first two lines. The sample looks like this.</li></ol>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5ef;padding:1em">Name,Street,City,State,ZIP
+Jordan Lee,"123 Example St, Apt 4B",Sample City,MA,01234</pre>
+<p>The quotation marks keep the comma before Apt 4B inside the Street field. Leave them in the file. If you see semicolons between fields, <a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">export again with a comma delimiter</a>. Reopening and saving the CSV in Excel may remove leading zeros, so make corrections in the workbook and export again.</p></section>
+<section id="import"><h2>4. Import the addresses and check the PDF</h2>
+<ol><li>Open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a>. Under <strong>Start From Any Label Position</strong>, choose 1 for the sample or the position in your plan.</li>
+<li>Choose <strong>CSV import</strong> and select the .csv file. The file picker accepts CSV only. The Excel workbook is for editing.</li>
+<li>Check the address count and the sheet preview. Compare the first and last names with the corresponding Excel rows, then choose <strong>Download PDF</strong>.</li></ol>
+<figure><a href="/downloads/avery-5160-excel-example.png"><img src="/downloads/avery-5160-excel-example.png" width="1224" height="186" style="width:100%;height:auto" alt="First row with Jordan Lee at left, Alex Morgan in the middle and Taylor Reed at right."></a>
+<figcaption>First row of the PDF generated from the sample CSV at position 1. Jordan’s ZIP still reads 01234 and Apt 4B fits on the street line. Open the image for a closer look.</figcaption></figure>
+<p>If the preview repeats one name across the sheet, check that you selected CSV import. If a long street line overflows, remove redundant wording while preserving the unit number. Review the revised address before printing.</p></section>
+<section><h2>5. Print a plain-paper proof at 100%</h2>
+<p>Open the PDF and choose <strong>US Letter (8.5 × 11 inches)</strong>, portrait, one page per sheet and <strong>Actual Size or 100%</strong>. Turn off Fit to Page. Print one copy on plain paper and hold it behind an unused label sheet against a light.</p>
+<p>For the three-address sample, only the top row has text. Use the <a href="/downloads/avery-address-labels-alignment.pdf" download>full-sheet alignment PDF</a> to check the lower rows too. If the offset grows down the page, see <a href="/avery-labels-not-lining-up/">how to diagnose scaling and alignment problems</a> before printing on labels.</p>
+<p>Use a fresh sheet for each pass. A blank starting position controls where the PDF places text. Check the manufacturer’s feeding instructions before using label stock in your printer.</p>
+<a class="button" href="/avery-5160-canva-template/#bulk-maker">Make address labels →</a></section>
+
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
