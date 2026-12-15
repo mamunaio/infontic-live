@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Merge First and Last Names in Excel for Mailing Labels</title>
+<meta name="description" content="Combine first, middle and last names in Excel. Choose a name format, copy the results or download a mailing CSV with the free Name Combiner.">
+<link rel="canonical" href="https://infontic.com/how-to-merge-first-and-last-names-in-excel-for-mailing-labels/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-merge-first-and-last-names-in-excel-for-mailing-labels/">
+<meta property="og:title" content="How to Merge First and Last Names in Excel for Mailing Labels">
+<meta property="og:description" content="Combine first, middle and last names in Excel. Choose a name format, copy the results or download a mailing CSV with the free Name Combiner.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Merge First and Last Names in Excel for Mailing Labels","description":"Combine first, middle and last names in Excel. Choose a name format, copy the results or download a mailing CSV with the free Name Combiner.","mainEntityOfPage":"https://infontic.com/how-to-merge-first-and-last-names-in-excel-for-mailing-labels/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#combiner label{display:block;font-weight:600}
+#upload,#list,#format{display:block;max-width:100%;margin:6px 0 14px;font-size:1rem}
+#list,#format{width:100%;line-height:1.55;color:var(--ink);background:white;border:1px solid #8a998d;border-radius:6px;padding:10px;resize:vertical}
+#combiner button{cursor:pointer;font:inherit;font-weight:600;padding:8px 13px;border:1px solid var(--green);border-radius:6px}
+#combiner button:not(.button){background:var(--paper);color:var(--green)}
+#combiner .hint{font-size:.92rem;color:var(--muted);margin:14px 0}
+#message,#notice{font-weight:600;margin:12px 0;overflow-wrap:anywhere}
+#names{max-height:260px;overflow:auto;padding:8px 12px 8px 54px;background:white;border-radius:8px}
+#names li{padding:7px;overflow-wrap:anywhere;margin:0}#names li+li{border-top:1px solid var(--line)}
+.post pre{white-space:pre-wrap;background:var(--mint);padding:14px}.post code{overflow-wrap:anywhere}
+@media(max-width:680px){#combiner{padding:13px}.post h1{font-size:clamp(2.25rem,9.5vw,3rem)}}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a>
+<h1>How to Merge First and Last Names in Excel for Mailing Labels</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">If A2 contains the first name and B2 contains the last name, type <code>=TRIM(A2&amp;" "&amp;B2)</code> in C2 and fill down. The space between the quotes keeps the names apart. For an optional middle name in B and a surname in C, use <code>=TRIM(TEXTJOIN(" ",TRUE,A2:C2))</code> in D2.</p>
+<section id="combiner" class="panel">
+<h2>Name Combiner</h2>
+<p>Paste two or three Excel columns with headers, or choose a UTF-8 CSV. Use First Name, optional Middle Name and Last Name. To keep US mailing addresses with the names, include Street, City, State and ZIP together.</p>
+<label for="upload">Import CSV</label><input id="upload" type="file" accept=".csv,text/csv">
+<label for="list">Names from Excel or CSV</label>
+<textarea id="list" rows="5" wrap="off" autocomplete="off" spellcheck="false">First Name,Middle Name,Last Name
+Jordan,Marie,Lee
+Alex,,Morgan
+Ana María,L.,de la Cruz</textarea>
+<label for="format">Name format</label>
+<select id="format">
+<option value="full">First Middle Last</option>
+<option value="short">First Last</option>
+<option value="initial">First M. Last</option>
+<option value="reverse">Last, First Middle</option>
+</select>
+<div class="downloads"><button class="button" id="run">Combine names</button><button id="example">Use example</button><button id="clear">Clear</button></div>
+<p class="hint">Up to 1,000 rows per batch, one person per line. The tool processes your list in this browser. It trims extra spaces and preserves the spelling and capitalization you supply.</p>
+<p id="message" role="status"></p>
+<div id="report" hidden>
+<h3>Combined names</h3><ol id="names" tabindex="0"></ol>
+<div class="downloads"><button id="copy" class="button">Copy to Excel</button><button id="download">Download CSV</button></div>
+<p id="notice" role="status"></p>
+<p class="hint">Copy places names only on the clipboard. The CSV includes headers and any mailing columns you supplied.</p>
+</div>
+<noscript>Enable JavaScript to use the combiner or follow the Excel steps below.</noscript>
+</section>
+<section><h2>Choose a format for your labels</h2>
+<table><thead><tr><th>Format</th><th>Example</th></tr></thead><tbody>
+<tr><td>First Middle Last</td><td>Jordan Marie Lee</td></tr>
+<tr><td>First Last</td><td>Jordan Lee</td></tr>
+<tr><td>First M. Last</td><td>Jordan M. Lee</td></tr>
+<tr><td>Last, First Middle</td><td>Lee, Jordan Marie</td></tr></tbody></table>
+<p>For a narrow label, try the middle initial first. It saves space while helping distinguish two people with the same first and last names. For a pickup desk sorted by surname, try the last-name-first layout. Change the selector above to compare results without reordering the rows.</p>
+<p>Keep a compound surname like <strong>de la Cruz</strong> in one Last Name cell. If the recipient uses two given names, keep both in First Name. The initial option uses only the first letter of the Middle Name field. Check the preferred spelling before shortening any name.</p></section>
+<section><h2>Combine names directly in Excel</h2>
+<ol><li>Make a working copy. Insert an empty column after the name fields so the formula has room without overwriting the street address. Label the new column <strong>Name</strong>.</li>
+<li>For First Name in A and Last Name in B, enter <code>=TRIM(A2&amp;" "&amp;B2)</code> in C2. Drag the fill handle down to the last recipient.</li>
+<li>If you have three name columns, put the following formula in D2 instead. The TRUE argument tells <a href="https://support.microsoft.com/en-us/excel/functions/textjoin-function">TEXTJOIN</a> to skip empty cells.</li></ol>
+<pre><code>=TRIM(TEXTJOIN(" ",TRUE,A2:C2))</code></pre>
+<p>For Alex in A2, a blank B2 and Morgan in C2, the result is Alex Morgan. If your version of Excel lacks TEXTJOIN, try <code>=TRIM(A2&amp;" "&amp;B2&amp;" "&amp;C2)</code>.</p>
+<h3>Show only a middle initial</h3>
+<pre><code>=TRIM(A2&amp;" "&amp;IF(TRIM(B2)="","",LEFT(TRIM(B2),1)&amp;". ")&amp;C2)</code></pre>
+<p>With Marie or M. in B2, the formula gives Jordan M. Lee. An empty middle cell produces no period. If copied web data still has unusual spaces, use <code>=TRIM(SUBSTITUTE(A2,CHAR(160)," "))</code> in a spare cell to replace nonbreaking spaces.</p>
+<h3>Keep names attached to the right street</h3>
+<p>Copy the completed Name column and choose <strong>Paste Special → Values</strong> on a new sheet. Copy Street, City, State and ZIP in the same row order. Check the first and last records against the original. If you sort, select the whole table so the addresses move with the names.</p></section>
+<section><h2>Test the list on an Avery 5160 sheet</h2>
+<p>Try the three fictional recipients below. Copy the entire example, including the header, into the combiner above. Choose First Last, then Combine names.</p>
+<pre><code>First Name,Last Name,Street,City,State,ZIP
+Jordan,Lee,"123 Example St, Apt 4B",Sample City,MA,01234
+Alex,Morgan,42 Sample Ave,Example Town,NY,10001
+Taylor,Reed,PO Box 204,Sample City,CA,90210</code></pre>
+<p>Choose <strong>Download CSV</strong>. The five columns should be Name, Street, City, State and ZIP. Open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a>, choose CSV import and select the file. Start at position 1. Your first row should match this digital PDF preview.</p>
+<figure><a href="/downloads/avery-5160-excel-example.png"><img src="/downloads/avery-5160-excel-example.png" width="1224" height="186" alt="Three mailing labels for Jordan Lee, Alex Morgan and Taylor Reed in spreadsheet order."></a><figcaption>Jordan Lee’s street retains Apt 4B and the ZIP starts with zero. Open the image to enlarge it.</figcaption></figure>
+<p>For a larger list, use the <a href="/how-to-print-address-labels-from-excel/#estimate">sheet calculator</a> to plan batches of 30. If your workbook uses one address column, use the <a href="/how-to-split-a-full-address-into-separate-columns-in-excel/#splitter">Address Splitter</a> with the combined names. For event badges, paste the names under Name in the <a href="/how-to-print-name-tags-from-excel/">Excel name tag workbook</a>.</p></section>
+
+<script src="./combine.js" defer></script>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
