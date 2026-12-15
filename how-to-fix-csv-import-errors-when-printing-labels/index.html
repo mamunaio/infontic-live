@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix CSV Import Errors When Printing Labels</title>
+<meta name="description" content="Fix label CSV headers, separators and apartment fields. Check row errors, preview a corrected list and download a CSV for each Avery label sheet.">
+<link rel="canonical" href="https://infontic.com/how-to-fix-csv-import-errors-when-printing-labels/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-fix-csv-import-errors-when-printing-labels/">
+<meta property="og:title" content="How to Fix CSV Import Errors When Printing Labels">
+<meta property="og:description" content="Fix label CSV headers, separators and apartment fields. Check row errors, preview a corrected list and download a CSV for each Avery label sheet.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Fix CSV Import Errors When Printing Labels","description":"Fix label CSV headers, separators and apartment fields. Check row errors, preview a corrected list and download a CSV for each Avery label sheet.","mainEntityOfPage":"https://infontic.com/how-to-fix-csv-import-errors-when-printing-labels/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+#fixer label{display:block;font-weight:600}
+#fixer input,#fixer textarea,#fixer select{display:block;max-width:100%;margin:6px 0 14px;font-size:1rem}
+#fixer textarea,#fixer select{width:100%;line-height:1.55;color:var(--ink);background:white;border:1px solid #8a998d;border-radius:6px;padding:10px;resize:vertical}
+#fixer button{cursor:pointer;font:inherit;font-weight:600;padding:8px 13px;border:1px solid var(--green);border-radius:6px}
+#fixer button:not(.button){background:var(--paper);color:var(--green)}
+#fixer .hint{font-size:.92rem;color:var(--muted);margin:14px 0}
+#fixer p{overflow-wrap:anywhere}#status,#copyStatus{font-weight:600;margin:12px 0}
+#status:not(:empty){background:white;padding:10px 12px;border-left:4px solid var(--green)}
+#fixer:has(#report[hidden]) #status{border-color:#93461a}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.post pre{white-space:pre-wrap;background:var(--mint);padding:14px}.post code{overflow-wrap:anywhere}
+@media(max-width:680px){#fixer{padding:13px}.options{grid-template-columns:1fr;gap:0}.post h1{font-size:clamp(2.25rem,9.5vw,3rem)}}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a>
+<h1>How to Fix CSV Import Errors When Printing Labels</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">If your label maker rejects a CSV, check the header first. If only one row fails, look for a comma in a street or name, a missing field or an unmatched quote. Use the checker below to find the row and turn your list into one CSV per label sheet.</p>
+<section id="fixer" class="panel">
+<h2>CSV Import Error Fixer</h2>
+<p>Choose a layout and paste your list with headers, or load a UTF-8 CSV. You can also paste columns from Excel. The example uses semicolons, a separate apartment column and three alternate headers.</p>
+<div class="options"><label>Label layout<select id="layout"><option value="5160" data-capacity="30">5160 · 30 labels</option><option value="5161" data-capacity="20">5161 · 20 labels</option><option value="5167" data-capacity="80">5167 · 80 labels</option><option value="5163" data-capacity="10">5163/8163 · 10 labels</option></select></label>
+<label>First position<select id="first"></select></label></div>
+<label for="upload">Choose a CSV file</label><input id="upload" type="file" accept=".csv,text/csv">
+<label for="raw">Original list</label>
+<textarea id="raw" rows="5" autocomplete="off" spellcheck="false" wrap="off">Full Name;Street Address;Apartment;City;State;ZIP Code
+Jordan Lee;123 Example St;Apt 4B;Sample City;MA;01234
+Alex Morgan;42 Sample Ave;;Example Town;NY;10001
+Taylor Reed;PO Box 204;;Sample City;CA;90210</textarea>
+<div class="downloads"><button class="button" id="run">Check CSV</button><button id="sample">Use example</button><button id="clear">Clear</button></div>
+<p class="hint">US addresses only. Include Name, Street, City, State and ZIP. Use one line per address, up to 1,000 addresses and 1 MB. The file stays in this browser.</p>
+<p id="status" role="status"></p>
+<div id="report" hidden>
+<p id="changes"></p>
+<label>Choose a sheet<select id="batch"></select></label>
+<label>Corrected CSV preview<textarea id="preview" readonly rows="5" wrap="off"></textarea></label>
+<div class="downloads"><button id="download" class="button">Download this CSV</button><button id="copy">Copy to Excel</button></div>
+<p id="copyStatus" role="status"></p>
+<p class="hint">Download each sheet separately. Match its starting position in the maker. The check covers file structure and ZIP format. Verify address accuracy and text fit in the label preview.</p>
+</div>
+<noscript>Enable JavaScript for the checker or use the examples below to repair your CSV.</noscript>
+</section>
+<section><h2>Find the cause of an import error</h2>
+<table><thead><tr><th>What you see</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Unrecognized column</td><td>Use one header per field. The fixer maps Full Name to Name, Street Address to Street and ZIP Code to ZIP. It joins Apartment or Unit to Street.</td></tr>
+<tr><td>Duplicate header</td><td>ZIP and Postal Code both map to ZIP. Compare the columns and keep the correct one in a working copy.</td></tr>
+<tr><td>Wrong column count</td><td>Look for an extra comma in a field, a missing separator or an empty last column. Match the number of fields to the header.</td></tr>
+<tr><td>Unclosed quote</td><td>Close the quoted field on the same line. If a name contains quotation marks, double each one inside the quoted field.</td></tr>
+<tr><td>ZIP lost a zero</td><td>Check the original address. Use the <a href="/how-to-keep-leading-zeros-in-zip-codes-in-excel/#formatter">ZIP Code Formatter</a> after confirming which zeros are missing.</td></tr>
+<tr><td>Too many addresses</td><td>Check the layout and starting position. Import each downloaded file separately.</td></tr>
+</tbody></table>
+<p>The checker reports the first blocking issue. Edit the original list above and select Check CSV again. Blank lines are skipped. Keep apartment numbers and other address details on the same line as the recipient.</p></section>
+<section><h2>Fix a comma inside a street address</h2>
+<p>The header below has five columns, but Jordan’s row has six fields because a comma separates Apt 4B from the street. Paste these lines into the checker to see the warning for row 2.</p>
+<pre><code>Name,Street,City,State,ZIP
+Jordan Lee,123 Example St, Apt 4B,Sample City,MA,01234</code></pre>
+<p>Put double quotes around the entire street value so the comma stays inside one field.</p>
+<pre><code>Name,Street,City,State,ZIP
+Jordan Lee,"123 Example St, Apt 4B",Sample City,MA,01234</code></pre>
+<p>In an Excel worksheet, enter the street and apartment in the same cell. If the source already has a separate Apartment column, leave it in place for the fixer. Keep the designator, such as Apt or Suite, with the number. The preview shows what will print.</p></section>
+<section><h2>Choose the right headers for your sheet</h2>
+<p>All four layouts accept Name, Street, City, State and ZIP in any order. The fixer exports those five fields first. An unsupported column stops the export so you can decide what to keep. Work on a copy of your original list.</p>
+<ul><li><a href="/avery-5160-canva-template/#bulk-maker">5160 mailing labels</a> and <a href="/avery-5167-canva-template/#address-preview">5167 return labels</a> use the five standard fields.</li>
+<li><a href="/avery-5161-canva-template/#address-preview">5161 business labels</a> also accept Company.</li>
+<li><a href="/avery-5163-8163-canva-template/#shipping-preview">5163/8163 shipping labels</a> also accept Company and Carton. Keep one row per box.</li></ul>
+<p>If your list has First Name and Last Name, use the <a href="/how-to-merge-first-and-last-names-in-excel-for-mailing-labels/#combiner">Name Combiner</a> first. If the whole address occupies one cell, use the <a href="/how-to-split-a-full-address-into-separate-columns-in-excel/#splitter">Address Splitter</a>.</p></section>
+<section><h2>Test the corrected file before printing</h2>
+<p>Choose Use example and download the corrected CSV. Open the 5160 maker, select CSV import and choose the downloaded file. Starting at position 1, you should see three labels in the first row. Check Jordan’s apartment and ZIP against this digital PDF preview.</p>
+<figure><a href="/downloads/avery-5160-excel-example.png"><img src="/downloads/avery-5160-excel-example.png" width="1224" height="186" alt="Jordan Lee in Apt 4B with ZIP 01234, followed by Alex Morgan and Taylor Reed."></a><figcaption>All three recipients stay in their original order.</figcaption></figure>
+<p>Now try position 29 in the checker. Only two labels fit on the first sheet. Download both files from the sheet selector. In the maker, start the first at 29 and reset to 1 for the second. Taylor Reed should appear at the top left of the second sheet.</p>
+<p>If you need to edit a downloaded list in Excel, import the CSV with ZIP set to Text. For a spreadsheet copy, format column E as Text before pasting the copied rows into A1. See the <a href="/how-to-print-address-labels-from-excel/">Excel mailing label guide</a> for print settings.</p></section>
+
+<script src="./fix.js" defer></script>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
