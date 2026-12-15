@@ -62,7 +62,10 @@
     if(quoted) throw Error('An opening quote has no closing quote.');
     if(rows.length<2) throw Error('Include a header and at least one address.');
     const headers=rows.shift().map(h=>h.toLowerCase());
-    const order=['name','street','city','state','zip'].map(h=>headers.indexOf(h));
+    const columns=['name','street','city','state','zip'];
+    if(headers.some(h=>!columns.includes(h)))
+      throw Error('Unrecognized CSV column. Include apartment or unit numbers in Street and use only Name, Street, City, State, ZIP.');
+    const order=columns.map(h=>headers.indexOf(h));
     if(order.includes(-1)||new Set(headers).size!==headers.length)
       throw Error('Use the sample headers Name, Street, City, State, ZIP without duplicates.');
     return rows.map((r,i)=>{
@@ -75,6 +78,9 @@
 
   function editor(){
     const rows=data[mode];
+    if(mode==='csv') $('file-info').textContent=rows.length
+      ? rows.length+(rows.length===1?' address':' addresses')+' in this list. Review or edit below.'
+      : '';
     active=Math.max(0,Math.min(active,rows.length-1));
     $('quantity').hidden=$('sample').hidden=mode!=='one';
     $('import-tools').hidden=mode!=='csv';
@@ -183,7 +189,6 @@
       const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
       if(id!==importId)return;
       data.csv=parse(text);importError='';
-      $('file-info').textContent='Imported '+data.csv.length+' addresses. Review or edit them below.';
     }catch(e){
       if(id!==importId)return;
       importError=e instanceof TypeError?'Save the file as UTF-8 CSV and try again.':e.message;

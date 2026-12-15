@@ -76,6 +76,9 @@
 
   function editor(){
     const rows=data[mode];
+    if(mode==='csv') $('file-info').textContent=rows.length
+      ? rows.length+(rows.length===1?' address':' addresses')+' in this list. Review or edit below.'
+      : '';
     active=Math.max(0,Math.min(active,rows.length-1));
     $('quantity').hidden=$('sample').hidden=mode!=='one';
     $('import-tools').hidden=mode!=='csv';
@@ -191,7 +194,6 @@
       const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
       if(id!==importId)return;
       data.csv=parse(text);importError='';
-      $('file-info').textContent='Imported '+data.csv.length+' addresses. Review or edit them below.';
     }catch(e){
       if(id!==importId)return;
       importError=e instanceof TypeError?'Save the file as UTF-8 CSV and try again.':e.message;

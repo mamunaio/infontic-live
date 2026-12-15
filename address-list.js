@@ -33,10 +33,12 @@ function setupAddressList({id, positions, sheet, quantity, render, tool}){
   }
   $('reset-start').onclick=()=>start(0);
   quantity.addEventListener('input',()=>wanted=quantity.valueAsNumber);
+  const sheetLinks=document.querySelectorAll('a[href="#sheet-preview"]');
   function switchMode(csv){
     single.setAttribute('aria-pressed',String(!csv));list.setAttribute('aria-pressed',String(csv));
     tool.hidden=$('sheet-preview').hidden=csv;
     $('csv-panel').hidden=!csv;
+    sheetLinks.forEach(link=>link.setAttribute('href',csv?'#csv-paper':'#sheet-preview'));
     if(csv)refresh();else render();
   }
   single.onclick=()=>switchMode(false);
