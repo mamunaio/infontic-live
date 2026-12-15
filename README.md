@@ -1,20 +1,14 @@
 # Paper & Batch
 
-## Deploy to Vercel
+## Production deployment
 
-Extract the ZIP and commit its contents to a Git repository. In Vercel, import the repository and choose **Other**. Keep the Build Command blank and the Output Directory at the project root. Deploy. The project uses plain HTML and CSS.
+Push reviewed static site changes to main. The cPanel job polls the public main branch every five minutes. It publishes supported site files, leaves hosting configuration alone and stops on conflicting manual edits. Keep the public site in Git and use lowercase file extensions. Removed or renamed files need separate cleanup on the server.
+
+Check paper-sync.log in the private hosting home for the last run and paper-deploy/live.json for the deployed revision. To roll back a change, revert the commit on main and verify the next deployment.
 
 ## Add another post
 
 1. Copy `avery-5160-canva-template/index.html` to `your-post-slug/index.html`.
 2. Replace the title, description, Open Graph tags, BlogPosting JSON-LD, heading, article text, and download links.
 3. Put new downloads in `downloads/` and add a new article card to `index.html`.
-4. Commit and push. If you connect the repository in Vercel, pushes to the production branch trigger deployments.
-
-Once a production domain is chosen, add self-referencing canonical URLs and generate a sitemap with absolute URLs.
-
-## Downloads
-
-The PPTX contains 30 independently editable text boxes on a US Letter slide. Import it through Canva’s desktop website. To offer a native Canva template link, verify the import in your Canva account, create a template link if your plan supports it, and add it beside the file download. Print the alignment PDF on plain paper before using label stock.
-
-Sources for settings and compatibility are linked in the article.
+4. Commit, push and verify the live page after deployment.
