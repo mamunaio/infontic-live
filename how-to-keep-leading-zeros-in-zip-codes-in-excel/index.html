@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Keep Leading Zeros in ZIP Codes in Excel</title>
+<meta name="description" content="Keep ZIP codes intact in Excel and CSV files. Try a free ZIP Code Formatter, preserve ZIP+4 and repair missing zeros before printing address labels.">
+<link rel="canonical" href="https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-excel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-excel/">
+<meta property="og:title" content="How to Keep Leading Zeros in ZIP Codes in Excel">
+<meta property="og:description" content="Keep ZIP codes intact in Excel and CSV files. Try a free ZIP Code Formatter, preserve ZIP+4 and repair missing zeros before printing address labels.">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Keep Leading Zeros in ZIP Codes in Excel","description":"Keep ZIP codes intact in Excel and CSV files. Try a free ZIP Code Formatter, preserve ZIP+4 and repair missing zeros before printing address labels.","mainEntityOfPage":"https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-excel/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+</script>
+<style>
+.post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
+.post figure{margin:22px 0}.post img{display:block;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
+.zipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zipgrid label{font-weight:700}.zipgrid textarea{display:block;width:100%;font:1rem/1.6 monospace;margin-top:6px;padding:10px;border:1px solid #7a897c;border-radius:6px;color:var(--ink);resize:vertical;background:#fff}
+#result{background:#f8fbf5;color:var(--green)}
+#formatter button{font:inherit;font-weight:600;border:1px solid var(--green);padding:9px 14px;border-radius:6px;cursor:pointer}
+#formatter button:not(.button){color:var(--green);background:var(--paper)}
+#formatter button:disabled{background:#52665b;cursor:not-allowed}
+.confirm{display:flex;gap:10px;margin:16px 0;align-items:flex-start}.confirm input{margin:5px 0;width:18px;height:18px;flex:none;accent-color:var(--green)}
+#status{font-weight:600}.note{font-size:.92rem;margin:14px 0 0}.post pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mint);padding:16px}.post code{overflow-wrap:anywhere}
+@media(max-width:560px){.zipgrid{grid-template-columns:1fr}#formatter{padding:15px}.post h1{font-size:clamp(2.4rem,10vw,3rem)}}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
+@media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a>
+<h1>How to Keep Leading Zeros in ZIP Codes in Excel</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">Set the ZIP column to <strong>Text before entering or importing addresses</strong>. If Excel has already turned 01234 into 1234, check the original address first. Once you know the missing digit was a leading zero, use <code>=TEXT(E2,"00000")</code> to rebuild a five-digit ZIP as text.</p>
+<section id="formatter" class="panel">
+<h2>ZIP Code Formatter</h2>
+<p>Paste one US ZIP per line, without a header. Keep the rows in the same order as your address list. The examples below show a missing zero, a five-digit ZIP and a ZIP+4.</p>
+<div class="zipgrid">
+<label>Original ZIP codes<textarea id="raw" spellcheck="false" autocomplete="off" rows="5" wrap="off">1234
+02108
+012345678</textarea></label>
+<label>Formatted column<textarea id="result" readonly rows="5" wrap="off" spellcheck="false"></textarea></label>
+</div>
+<label class="confirm"><input type="checkbox" id="pad"><span>I checked the source. Short entries are five-digit ZIP codes missing only leading zeros.</span></label>
+<p id="status" role="status"></p>
+<div class="downloads"><button class="button" id="copy" disabled>Copy column</button><button id="sample">Use example</button><button id="clear">Clear</button></div>
+<p class="note">Set the destination column in Excel to Text before pasting. The formatter runs in your browser and checks the format only. It cannot confirm that a ZIP belongs to an address.</p>
+<noscript>Enable JavaScript to use the formatter, or follow the Excel steps below.</noscript>
+</section>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id),raw=by('raw'),result=by('result'),pad=by('pad'),status=by('status'),copy=by('copy');
+ function update(){
+   copy.disabled=true;
+   result.value='';
+   const input=raw.value.replace(/\n$/,'');
+   if(!input.trim()){status.textContent='Enter a ZIP code to start.';return}
+   const issues=[],rows=input.split('\n'),out=rows.map((line,i)=>{
+     const z=line.trim();
+     if(/^\d{5}(-\d{4})?$/.test(z))return z;
+     if(/^\d{9}$/.test(z))return z.slice(0,5)+'-'+z.slice(5);
+     if(/^\d{1,4}$/.test(z)&&pad.checked)return z.padStart(5,'0');
+     const why=!z?'empty':/^\d{1,4}$/.test(z)?'check missing zeros':'check format';
+     issues.push((i+1)+' ('+why+')');
+     return 'Check row '+(i+1);
+   });
+   result.value=out.join('\n');
+   status.textContent=issues.length?'Review '+issues.length+' '+(issues.length===1?'row':'rows')+' before copying. Check line '+issues.slice(0,3).join(', ')+(issues.length>3?' and more.':'.'):out.length+(out.length===1?' row ready.':' rows ready.');
+   copy.disabled=issues.length>0;
+ }
+ raw.oninput=()=>{pad.checked=false;update()};pad.onchange=update;
+ by('sample').onclick=()=>{raw.value=raw.defaultValue;raw.oninput()};
+ by('clear').onclick=()=>{raw.value='';raw.oninput();raw.focus()};
+ copy.onclick=async()=>{
+   const value=result.value;
+   try{await navigator.clipboard.writeText(value);if(value===result.value)status.textContent='Copied. Paste into a column formatted as Text.'}
+   catch{if(value===result.value){result.focus();result.select();status.textContent='Use your device’s Copy command on the selected column.'}}
+ };
+ update();
+})();
+</script>
+<section><h2>Which fix do you need?</h2>
+<table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td>01234 becomes 1234 as you type</td><td>Format the destination as Text, then re-enter the original ZIP.</td></tr>
+<tr><td>The CSV contains 01234 but Excel shows 1234</td><td>Import the original CSV again and set ZIP to Text during import.</td></tr>
+<tr><td>The saved file already contains 1234</td><td>Verify the original ZIP before adding a zero. Formatting alone cannot recover the missing information.</td></tr>
+<tr><td>012345678</td><td>For a confirmed nine-digit ZIP+4, use 01234-5678. Check a shortened eight-digit value against the source.</td></tr>
+</tbody></table></section>
+<section><h2>1. Keep zeros when typing a new list</h2>
+<p>In Excel, select the empty ZIP cells. On the Home tab, open the Number Format menu and choose <strong>Text</strong>. Type 01234 and check the formula bar. For a single entry, you can also type <code>'01234</code>. Excel uses the apostrophe to treat the digits as text.</p>
+<p>Try the <a href="/downloads/avery-5160-example.xlsx" download>sample address workbook</a>. In the Addresses sheet, Jordan Lee’s ZIP is in E2. The example below shows how that value appears on the first label in the generated PDF.</p>
+<figure><a href="/downloads/avery-5160-excel-example.png"><img src="/downloads/avery-5160-excel-example.png" width="1224" height="186" alt="Digital PDF preview with Jordan Lee’s first label ending in MA 01234."></a><figcaption>The first label retains the zero in 01234. Open the digital preview to enlarge it.</figcaption></figure></section>
+<section><h2>2. Import a CSV without losing the first digit</h2>
+<ol><li>Open a blank workbook. In desktop Excel with Power Query, choose <strong>Data → From Text/CSV</strong> and select the original file.</li>
+<li>Choose <strong>Transform Data</strong>. Select the ZIP column and set its data type to <strong>Text</strong>. Choose <strong>Replace Current</strong> if prompted.</li>
+<li>Check the preview before choosing <strong>Close &amp; Load</strong>. If the zero is already missing, look for an earlier Changed Type step that converted ZIP to a number. Edit that conversion so ZIP stays text from the start.</li></ol>
+<p>To see what the CSV actually contains, open it in a plain text editor. If the zero is present there, keep that copy intact. See <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Microsoft’s guide to leading zeros</a> for version-specific options.</p></section>
+<section><h2>3. Repair a verified five-digit ZIP with a formula</h2>
+<p>Suppose column E contains only verified numeric ZIPs of up to five digits. In a spare column, enter this formula in F2 and fill down.</p>
+<pre><code>=IF(E2="","",TEXT(E2,"00000"))</code></pre>
+<p>1234 becomes 01234, 501 becomes 00501 and 10001 stays 10001. The IF check leaves blank cells empty. Review blanks before printing. For mixed lists with ZIP+4 entries, use the formatter above and check any flagged rows.</p>
+<p>Copy the results and use <strong>Paste Special → Values</strong> in the ZIP column of a working copy. Remove the helper column before exporting. A custom number format of <code>00000</code> can make a numeric cell look correct while its underlying value remains 1234. TEXT gives you a string you can copy.</p></section>
+<section><h2>4. Check one label before printing the batch</h2>
+<p>Save the active sheet as CSV UTF-8 and check the first ZIP in a text editor. Keep the five headers Name, Street, City, State and ZIP. Import the file into the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a>. Compare the ZIP on the first label with the corresponding Excel row, including any leading zeros.</p>
+<p>For smaller sender labels, use the <a href="/avery-5167-canva-template/#address-preview">5167 return address maker</a>. For packages, use the <a href="/avery-5163-8163-canva-template/#shipping-preview">5163/8163 shipping maker</a>. The <a href="/how-to-print-address-labels-from-excel/">Excel address label guide</a> explains how to split a longer list across sheets.</p></section>
+
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
