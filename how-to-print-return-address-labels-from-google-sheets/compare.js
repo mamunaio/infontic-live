@@ -16,7 +16,7 @@
     if(rows[0].length!==order.length)throw Error('Copy five or six cells across from Sheets. Keep each field on one line.');
     const [name,street,unit,city,state,zip]=names.map(k=>rows[0][order.indexOf(k)]||'');
     if(!name||!street||!city)throw Error('Fill in the sender, street and city.');
-    if(!/^[a-z]{2}$/i.test(state))throw Error('Use a two-letter state code.');
+    if(!isPostalState(state))throw Error('Enter a valid State code for the sender, such as MA, DC or PR.');
     if(!/^\d{5}(-\d{4})?$/.test(zip))throw Error('Check the ZIP for missing leading zeros. Use five digits or ZIP+4.');
     return [name,unit,street,city+', '+state.toUpperCase()+' '+zip];
   }

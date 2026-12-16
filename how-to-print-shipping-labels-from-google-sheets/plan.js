@@ -29,9 +29,9 @@
       const get=key=>v[headers.indexOf(key)]||'';
       const missing=required.find(k=>!get(k));
       if(missing)return stop(row+'fill in '+missing.toUpperCase()+'.');
-      if(!/^[a-z]{2}$/i.test(get('state')))return stop(row+'use a two-letter state code.');
+      if(!isPostalState(get('state')))return stop(row+'enter a valid State code, such as MA, DC or PR.');
       if(!/^\d{5}(-\d{4})?$/.test(get('zip')))return stop(row+'check for missing leading zeros. Use five digits or ZIP+4.');
-      items.push([get('name'),get('company'),get(extra),get('street'),get('city')+', '+get('state')+' '+get('zip')].filter(Boolean));
+      items.push([get('name'),get('company'),get(extra),get('street'),get('city')+', '+get('state').toUpperCase()+' '+get('zip')].filter(Boolean));
     }
     sheet.classList.toggle('large',large);
     for(let i=1;i<=max;i++){

@@ -28,7 +28,7 @@
       const missing=values.indexOf('');
       if(missing!==-1)return warn(row+'fill in '+headers[missing].toUpperCase()+'.');
       const [name,street,city,state,zip]=values;
-      if(!/^[a-z]{2}$/i.test(state))return warn(row+'use a two-letter state code.');
+      if(!isPostalState(state))return warn(row+'enter a valid State code, such as MA, DC or PR.');
       if(!/^\d{5}(-\d{4})?$/.test(zip))return warn(row+'check the ZIP for missing leading zeros. Use 5 digits or ZIP+4.');
       addresses.push([name,street,city+', '+state.toUpperCase()+' '+zip]);
     }

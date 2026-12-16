@@ -8,7 +8,8 @@
 <meta property="og:url" content="https://infontic.com/how-to-print-shipping-labels-from-google-sheets/"><meta property="og:description" content="Paste delivery addresses from Google Sheets, choose Avery 5163, 8163 or 5164 and download a PDF. Try four sample packages and preview the starting position.">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="plan.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Shipping Labels from Google Sheets", "description": "Paste delivery addresses from Google Sheets, choose Avery 5163, 8163 or 5164 and download a PDF. Try four sample packages and preview the starting position.", "url": "https://infontic.com/how-to-print-shipping-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-shipping-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
-<script defer src="plan.js"></script></head>
+<script defer src="/postal-states.js"></script>
+<script defer src="plan.js?v=2"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
 <h1>How to Print Shipping Labels from Google Sheets</h1>
@@ -24,6 +25,7 @@
 <h2 id="plan-title">Shipping label sheet planner</h2>
 <label for="orders">Paste the header and one row per package</label>
 <textarea id="orders" autocomplete="off" spellcheck="false" rows="5" wrap="off" aria-describedby="notice"></textarea>
+<p><small>Use a two-letter <a href="https://pe.usps.com/text/pub28/28apb.htm">USPS State code</a>. Lowercase is fine. This checks the code only. Verify the city and ZIP separately.</small></p>
 <button type="button" id="demo">Load sample</button> <button type="button" id="clear">Clear</button>
 <div class="controls"><label>Label pack<select id="stock"><option value="5163">5163 / 8163 · 10 per sheet</option><option value="5164">5164 · 6 per sheet</option></select></label><label>Start position<input type="number" id="start" min="1" max="10" value="3" required></label></div>
 <p id="notice" role="status"></p><div id="sheet" role="group" aria-label="Package positions"></div>
@@ -35,7 +37,8 @@
 <p>Both layouts are four inches wide and two labels across. The difference is how much vertical space you get and which extra fields you can print.</p>
 <ul><li><a href="/avery-5163-8163-canva-template/#shipping-preview">Avery 5163 / 8163 Shipping Label Maker</a> uses 4 × 2-inch labels, five rows per sheet. Add an optional <strong>Carton</strong> column for box numbers. In CSV mode you can also enter a shared return address. Fill all three sender lines or leave them all empty.</li>
 <li><a href="/avery-5164-canva-template/#bulk-maker">Avery 5164 Mailing Label Maker</a> uses 4 × 3⅓-inch labels, three rows per sheet. Add an optional <strong>Department</strong> column for internal routing, such as “Receiving” or “Lab 2”. The planner opens the mailing layout.</li></ul>
-<p>Try the sample with the start set to <strong>3</strong>. The first row stays blank and the four packages fill positions 3 through 6. Switch from 5163 to 5164. The same four addresses now fill all the remaining spaces. Only use a partial sheet if the printer and label instructions allow it.</p>
+<p>Try the sample with the start set to <strong>3</strong>. The first row stays blank and the four packages fill positions 3 through 6. Switch from 5163 to 5164. The same four addresses now fill all the remaining spaces.</p>
+<p>Use a fresh label sheet for each page. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery recommends a single pass</a> to avoid jams and adhesive damage.</p>
 <h3>Compare two finished PDFs</h3>
 <p>These digital examples use the four sample addresses starting at position 3. The <a href="/downloads/google-sheets-shipping-5163.pdf" download>5163/8163 sample PDF</a> adds a carton number to each package. The <a href="/downloads/google-sheets-shipping-5164.pdf" download>5164 sample PDF</a> adds “Lab 2” as the department. The shared CSV leaves both optional fields out so it works with either pack.</p>
 <h3>One order, two cartons</h3>

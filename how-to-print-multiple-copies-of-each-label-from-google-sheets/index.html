@@ -8,7 +8,8 @@
 <meta property="og:url" content="https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/"><meta property="og:description" content="Choose different quantities for each address in Google Sheets. Preview repeated labels, download a CSV per sheet or open the Avery 5160 maker for a free PDF.">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="quantity.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Multiple Copies of Each Label from Google Sheets", "description": "Choose different quantities for each address in Google Sheets. Preview repeated labels, download a CSV per sheet or open the Avery 5160 maker for a free PDF.", "url": "https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
-<script defer src="quantity.js"></script></head>
+<script defer src="/postal-states.js"></script>
+<script defer src="quantity.js?v=2"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
 <h1>How to Print Multiple Copies of Each Label from Google Sheets</h1>
@@ -25,6 +26,7 @@
 <h2 id="tool-title">Label Quantity Generator</h2>
 <label for="source">Paste Google Sheets cells with the header row</label>
 <textarea id="source" rows="4" autocomplete="off" spellcheck="false" wrap="off" aria-describedby="summary"></textarea>
+<p><small>Use a two-letter <a href="https://pe.usps.com/text/pub28/28apb.htm">USPS State code</a>. Lowercase is fine. This checks the code only. Verify the city and ZIP separately.</small></p>
 <button type="button" id="reset">Load sample</button> <button type="button" id="clear">Clear</button>
 <div class="controls">
 <label>Quantity method<select id="method"><option value="custom">Use Copies column</option><option value="same">Same for everyone</option></select></label>
@@ -45,12 +47,13 @@
 <p>In the sample, positions 1–2 belong to Maya, 3–5 to Eli and 6 to Zoe. Change Eli’s 3 to 0 to skip him for this run without deleting his spreadsheet row. The total drops to three labels. A blank quantity triggers a warning so you can check whether you missed a value.</p>
 <p>Switch to <strong>Same for everyone</strong> and enter 2. This overrides the Copies column, including zeros. The total is six again, but positions 5 and 6 now both belong to Zoe. Compare the names and counts as well as the total.</p>
 <p>You can paste up to 500 address rows and generate up to 3,000 labels per run. Per-row quantities accept whole numbers from 0 to 100. A shared quantity must be between 1 and 100.</p>
-<h2>3. Split a run across a partly used sheet</h2>
+<h2>3. Split six labels across two fresh sheets</h2>
 <p>Choose <strong>Load sample</strong> and change Start position to <strong>27</strong>. An <a href="https://www.avery.com/templates/5160">Avery 5160 sheet</a> has three columns and ten rows. Counting left to right, position 27 is the last label in row nine. Four spaces remain, including position 27.</p>
 <ul><li><strong>Sheet 1</strong> uses positions 27–30. Maya gets 27 and 28. Eli gets 29 and 30.</li>
 <li><strong>Sheet 2</strong> starts at 1. Eli gets his third copy, then Zoe gets hers at position 2.</li></ul>
 <p>Compare the two digital examples before printing. <a href="/downloads/google-sheets-copies-page-1.pdf" download>Sheet 1 PDF</a> starts near the bottom right, so scroll down to see the four addresses. <a href="/downloads/google-sheets-copies-page-2.pdf" download>Sheet 2 PDF</a> starts at the top left with Eli’s final copy.</p>
-<p>Use the sheet selector to inspect both pages. The copy counter continues across the break. Only feed a partial sheet if the instructions for your printer and label stock allow it. Otherwise start at position 1 on a fresh sheet.</p>
+<p>Use the sheet selector to inspect both pages. The copy counter continues across the break.</p>
+<p>Use a fresh label sheet for each page. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery recommends a single pass</a> to avoid jams and adhesive damage.</p>
 <h2>4. Save a CSV or make a PDF for each sheet</h2>
 <p>For a multi-sheet job, select each sheet in turn and download its CSV before leaving this page. The filename includes the sheet number and starting position. The CSV contains one row per printed label and leaves out the Copies column. The start position is in the filename, not in the CSV rows.</p>
 <p>For a direct PDF, select a sheet and choose <strong>Open sheet in 5160 Maker</strong>. It opens in CSV mode with the start position set. Check the full addresses, any fit warnings and the number of labels. Choose <strong>Download PDF</strong>. Return to the generator for the next sheet, or open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 maker</a> and import a saved sheet CSV. When importing manually, set the starting position shown in its filename.</p>

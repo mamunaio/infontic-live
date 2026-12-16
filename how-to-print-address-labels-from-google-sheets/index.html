@@ -8,7 +8,8 @@
 <meta property="og:url" content="https://infontic.com/how-to-print-address-labels-from-google-sheets/"><meta property="og:description" content="Paste Google Sheets rows to preview address labels, then download a free Avery 5160 PDF. Includes a sample CSV, ZIP code checks and steps for printing without add-ons.">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="preview.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Address Labels from Google Sheets", "description": "Paste Google Sheets rows to preview address labels, then download a free Avery 5160 PDF. Includes a sample CSV, ZIP code checks and steps for printing without add-ons.", "url": "https://infontic.com/how-to-print-address-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-address-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
-<script defer src="preview.js"></script></head>
+<script defer src="/postal-states.js"></script>
+<script defer src="preview.js?v=2"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
 <h1>How to Print Address Labels from Google Sheets</h1>
@@ -23,6 +24,7 @@
 <h2 id="tooltitle">Address label preview</h2>
 <label for="cells">Paste up to 30 addresses from Google Sheets</label>
 <textarea id="cells" rows="5" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="review"></textarea>
+<p><small>Use a two-letter <a href="https://pe.usps.com/text/pub28/28apb.htm">USPS State code</a>. Lowercase is fine. This checks the code only. Verify the city and ZIP separately.</small></p>
 <button type="button" id="demo">Load 10 examples</button><button type="button" id="erase">Clear</button>
 <p id="review" role="status"></p><div id="labels" tabindex="0" role="region" aria-label="Address previews"></div>
 <button type="button" id="transfer" disabled>Open in Avery 5160 Label Maker →</button>
@@ -32,7 +34,8 @@
 <h2>2. Check the address lines and starting position</h2>
 <p>Look at Maya’s second line. The comma in <strong>18 Sample St, Apt 4B</strong> stays inside the street because copied cells are separated by tabs. The third line combines three cells into <strong>Boston, MA 02108</strong>. Check the first and last recipients against your sheet before continuing.</p>
 <p>Choose <strong>Open in Avery 5160 Label Maker</strong>. The list opens in CSV import mode with editable addresses. Review any fit warnings there. For example, shortening “Apartment” to “Apt” can make room for a unit number without dropping it.</p>
-<p>On a fresh sheet, start at label 1. If the first row has already been used and your printer accepts partially used sheets, expand <strong>Start From Any Label Position</strong> and select 4. Ten addresses then occupy positions 4 through 13, leaving 17 unused positions at the end.</p>
+<p>Start at 1 to use the first label. To leave the top row blank on a fresh sheet, expand <strong>Start From Any Label Position</strong> and select 4. Ten addresses occupy positions 4–13, leaving 17 spaces at the end.</p>
+<p>Use a fresh label sheet for each page. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery recommends a single pass</a> to avoid jams and adhesive damage.</p>
 <h3>What if you have 47 addresses?</h3>
 <p>With a header in row 1 and two fresh sheets, copy <strong>A2:E31</strong> for the first 30. Download that PDF. Return here and replace the entire box with <strong>A32:E48</strong> for the remaining 17. Start the second sheet at position 1. Check that the first name on the second PDF matches row 32.</p>
 <h2>3. Download the PDF and print at actual size</h2>

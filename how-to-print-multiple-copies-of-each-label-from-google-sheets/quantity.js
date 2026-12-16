@@ -53,7 +53,7 @@
       const missing=values.indexOf('');
       if(missing>=0)return stop(error+'fill in '+keys[missing]+'.');
       if(values.some(v=>/^[=+@-]/.test(v)))return stop(error+'remove formula prefixes and use plain text.');
-      if(!/^[a-z]{2}$/i.test(values[3]))return stop(error+'use a two-letter state code.');
+      if(!isPostalState(values[3]))return stop(error+'enter a valid State code, such as MA, DC or PR.');
       if(!/^\d{5}(-\d{4})?$/.test(values[4]))return stop(error+'verify leading zeros. Use five ZIP digits or ZIP+4.');
       values[3]=values[3].toUpperCase();
       if(labels.length+total>3000)return stop('Split the list into runs of up to 3,000 labels.');

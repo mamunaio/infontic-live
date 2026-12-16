@@ -8,7 +8,8 @@
 <meta property="og:url" content="https://infontic.com/how-to-print-return-address-labels-from-google-sheets/"><meta property="og:description" content="Copy one sender row from Google Sheets, compare Avery 5167 and 5195 layouts, choose a starting position and download a free PDF of repeated return labels.">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="compare.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Return Address Labels from Google Sheets", "description": "Copy one sender row from Google Sheets, compare Avery 5167 and 5195 layouts, choose a starting position and download a free PDF of repeated return labels.", "url": "https://infontic.com/how-to-print-return-address-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-return-address-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
-<script defer src="compare.js"></script></head>
+<script defer src="/postal-states.js"></script>
+<script defer src="compare.js?v=2"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
 <h1>How to Print Return Address Labels from Google Sheets</h1>
@@ -24,6 +25,7 @@
 <h2 id="compare-title">Return address label planner</h2>
 <label for="sender">Paste one row from Google Sheets</label>
 <textarea id="sender" rows="2" autocomplete="off" spellcheck="false" wrap="off" aria-describedby="notice"></textarea>
+<p><small>Use a two-letter <a href="https://pe.usps.com/text/pub28/28apb.htm">USPS State code</a>. Lowercase is fine. This checks the code only. Verify the city and ZIP separately.</small></p>
 <button type="button" id="resetDemo">Load sample</button> <button type="button" id="wipe">Clear</button>
 <div class="counts"><label>Copies<input id="qty" type="number" required min="1" max="80" value="24"></label><label>Start position<input id="first" type="number" required min="1" max="80" value="5"></label></div>
 <p role="status" id="notice"></p>
@@ -40,7 +42,8 @@
 <li><a href="/avery-5195-canva-template/#bulk-maker">Avery 5195 Return Address Maker</a> uses ⅔-inch-high labels. The planner gives <strong>Apt 4B</strong> its own line above the street. Leave Unit blank for a three-line PO Box address.</li></ul>
 <p>If the street is too long in 5167, check whether the unit appears twice. Use a familiar abbreviation such as “Apt” for “Apartment”. Keep the unit number and all ZIP digits. In the maker, review the fit warning before downloading.</p>
 <h2>3. Choose where to start and how many to print</h2>
-<p>Start at 1 on a fresh sheet. Both products count left to right, four across. If your printer and label instructions permit reusing a sheet with the top row already used, start at 5. With 24 copies, the last label is <strong>5 + 24 − 1 = 28</strong>. That fills rows two through seven on either product.</p>
+<p>Both products count left to right, four across. Start at 1, or choose 5 to leave the top row blank on a fresh sheet. With 24 copies starting at 5, the last label is <strong>5 + 24 − 1 = 28</strong>. That fills rows two through seven on either product.</p>
+<p>Use a fresh label sheet for each page. <a href="https://www.avery.com/help/article/printing-on-label-sheet-more-than-once">Avery recommends a single pass</a> to avoid jams and adhesive damage.</p>
 <p>Try changing Copies to <strong>60</strong> while keeping the start at 5. The 5167 sheet can hold all 60. The 5195 has only 56 spaces left. For that pack, make a PDF for 56 starting at 5, then a second PDF for 4 starting at 1 on a new sheet.</p>
 <h2>4. Download and print at actual size</h2>
 <p>Open the matching maker above. Check the sender, copy count and highlighted starting position. Select <strong>Download PDF</strong>, then choose US Letter (8.5 × 11 inches), portrait, one page per sheet and Actual size or 100%. Turn off Fit to page.</p>
