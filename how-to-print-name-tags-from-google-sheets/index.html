@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Name Tags from Google Sheets | Avery 5395</title>
+<meta name="description" content="Paste your Google Sheets guest list, preview eight name tags per sheet and download a free Avery 5395 PDF. Includes a sample CSV and tips for long names.">
+<link rel="canonical" href="https://infontic.com/how-to-print-name-tags-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Name Tags from Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-print-name-tags-from-google-sheets/"><meta property="og:description" content="Paste your Google Sheets guest list, preview eight name tags per sheet and download a free Avery 5395 PDF. Includes a sample CSV and tips for long names.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="planner.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Name Tags from Google Sheets", "description": "Paste your Google Sheets guest list, preview eight name tags per sheet and download a free Avery 5395 PDF. Includes a sample CSV and tips for long names.", "url": "https://infontic.com/how-to-print-name-tags-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-name-tags-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script defer src="planner.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a>
+<h1>How to Print Name Tags from Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p>Copy the names from your Google Sheets guest list, paste them into the planner below and open the Avery 5395 Name Badge Maker. You can check the spelling and placement of every badge before downloading one US Letter PDF for the whole event. No Sheets add-on or public spreadsheet link is required.</p>
+<p><a href="#planner">Try the guest list planner</a> · <a href="/downloads/google-sheets-name-tags.csv" download>Download 10 sample guests (CSV)</a></p>
+<h2>1. Make a print tab for your event</h2>
+<p>Create a new tab called <strong>Badges</strong> in your spreadsheet. Put <strong>Name</strong> in A1, <strong>Company</strong> in B1 and <strong>Job Title</strong> in C1. Only Name is required. For a casual meetup, copy just the Name column, including its heading.</p>
+<p>Use a guest’s preferred name for the large line. Job Title can be an event role such as “Host” or “Volunteer”. Keep registration emails, dietary notes and payment details out of the print tab.</p>
+<h3>When first and last names are separate</h3>
+<p>If the original tab is named <strong>RSVP</strong> and has first names in A and last names in B, enter <code>=TRIM(RSVP!A2&amp;" "&amp;RSVP!B2)</code> in Badges!A2. Fill the formula down for the remaining guests. The result for “Noor” and “Rahman” is “Noor Rahman”. Check the preferred order before printing.</p>
+<p>For the sample list, copy <strong>A1:C11</strong> from Sheets. Paste the cells directly into the box. If you already have a CSV file, <a href="#csv">skip to the file import steps</a>.</p>
+<section id="planner" aria-labelledby="plan-title">
+<h2 id="plan-title">Name tag sheet planner</h2>
+<label for="roster">Paste the header row and up to 250 guests</label>
+<textarea id="roster" rows="5" autocomplete="off" spellcheck="false" wrap="off" aria-describedby="count"></textarea>
+<div class="actions"><button id="demo" type="button">Load sample</button><button id="erase" type="button">Clear</button><label>Start at position <select id="first"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label></div>
+<p id="count" role="status"></p>
+<div id="layout" role="group" aria-label="Badge placement preview"></div>
+<div id="pager"><button id="back" type="button">Previous</button><strong id="sheetnum" aria-live="polite"></strong><button id="forward" type="button">Next</button></div>
+<button id="send" type="button" disabled>Open in Avery 5395 Badge Maker</button>
+<small>This digital preview shows placement. Position numbers won’t print. Check the final type size and line breaks in the maker. The guest list passes through temporary storage in this browser tab.</small>
+<noscript>Enable JavaScript for the planner or use the CSV method below.</noscript>
+</section>
+<h2>2. Check where each guest will print</h2>
+<p>Each <a href="https://www.avery.com/templates/5395">Avery 5395 sheet</a> holds eight badges in two columns and four rows. Each badge measures 3⅜ inches wide by 2⅓ inches high. The order runs left to right and then down.</p>
+<p>Try both settings with the 10 sample guests.</p>
+<ul><li><strong>Start at 1.</strong> Eight people fit on sheet one. Select Next to see the final two. Notice that the last person on sheet one and the first on sheet two are both Sam Rivera. Their companies and roles distinguish them. Removing duplicates by name alone would lose a guest.</li>
+<li><strong>Start at 3.</strong> The top row stays blank. Six people fit on the first sheet and four on the second. Mina Ito now starts sheet two. Only reuse a partial sheet if the printer and label instructions allow it.</li></ul>
+<p><a href="/downloads/google-sheets-name-tags-position-3.pdf" download>Download the two-page sample PDF starting at position 3</a>. This digital example uses the Hello design. The first two positions are empty on page one. Page two starts at the top left.</p>
+<p>For an alphabetical check-in table, sort the whole guest range together before copying. Sorting only the names can put another guest’s company on a badge.</p>
+<h2>3. Choose a design and review long names</h2>
+<p>Select <strong>Open in Avery 5395 Badge Maker</strong>. The maker opens in CSV or Excel mode with your guests and starting position already set. Choose a design and accent color. The design applies to every badge.</p>
+<p>Under <strong>Review or edit a guest</strong>, select Alexandria Montgomery-Rivera. Check the name size and line count under the preview. In the sample PDF, the Hello design fits her full name on two lines at 22 pt. Compare Conference with Minimal, then check a short name like Eli Chen before settling on a design. If a role is too long, try “Host” in place of “Workshop Coordinator” where appropriate. Confirm any change to a person’s name with them.</p>
+<h2>4. Download the PDF and print at 100%</h2>
+<p>Use Next to inspect the final sheet. Check the guest count, starting position and any fit warnings. Select <strong>Download PDF</strong>. Open the PDF and choose US Letter, portrait, one page per sheet and Actual size or 100% scale. Turn off duplex printing and Fit to page.</p>
+<p>Try the first page on plain paper. Hold it over a badge sheet against a light and compare all four corners. If the bottom row is farther off than the top, check the <a href="/avery-labels-not-lining-up/">print scaling and alignment guide</a> before using label stock.</p>
+<h2 id="csv">Import a Google Sheets CSV instead</h2>
+<p>Open the Badges tab and choose <strong>File → Download → Comma-separated values (.csv)</strong>. Exporting uses the current tab, so keep only the columns you intend to print. Open the <a href="/avery-5395-canva-template/#badge-maker">Avery 5395 Name Badge Maker</a>, select <strong>CSV or Excel</strong> and choose the file under Guest list. Use up to 250 people and 2 MB per file.</p>
+<p>If the import fails, check that row 1 contains the headings, with no event title above them. Rename “Organization” to “Company” and “Role” to “Job Title”. For a last-minute arrival, switch to <strong>Single name</strong> and set the copy count to one.</p>
+<p>Related guides · <a href="/how-to-print-name-tags-from-excel/">Print name tags from Excel</a> · <a href="/how-to-print-address-labels-from-google-sheets/">Print Google Sheets address labels</a></p>
+<p><small>Google Sheets help · <a href="https://support.google.com/docs/answer/3094140?hl=en">TRIM</a> · <a href="https://support.google.com/docs/answer/49114?hl=en">Download a file</a></small></p>
+<template id="example">Name	Company	Job Title
+Noor Rahman	Cedar Studio	Host
+Alexandria Montgomery-Rivera	Juniper Lab	Speaker
+Sofia García	North Hall	Volunteer
+Eli Chen	Field Notes	Panelist
+Leah Park	Oak Workshop	Guest
+Ari Singh	Paper Club	Facilitator
+Mina Ito	City Library	Guest
+Sam Rivera	Maple Studio	Staff
+Sam Rivera	Oak Workshop	Speaker
+Zara Ali		Guest</template>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>

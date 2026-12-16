@@ -201,4 +201,24 @@
     }
   };
   $('badges').hidden=false;mode(false);position(0);
+  if(location.hash==='#sheets-guests'){
+    try{
+      const key='pb-guest-list-v1', pending=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      const {people,offset,at}=pending;
+      if(!Number.isInteger(offset)||offset<0||offset>7||!Number.isFinite(at)||Date.now()-at>300000||
+        !Array.isArray(people)||!people.length||people.length>250||
+        !people.every(row=>Array.isArray(row)&&row.length===3&&row.every(s=>typeof s==='string')&&row[0].trim()))
+        throw Error('Invalid guest list');
+      list=people;
+      $('guest').replaceChildren(...list.map((row,i)=>new Option(row[0],i)));
+      mode(true);position(offset);
+      $('upload-note').textContent='Guest list loaded from the Google Sheets planner.';
+    }catch{
+      mode(true);
+      $('upload-note').textContent='Guest list unavailable. Return to the planner and send it again or choose a CSV file.';
+    }
+    history.replaceState(null,'','#badge-maker');
+    $('badge-maker').scrollIntoView();
+  }
 })();
