@@ -10,6 +10,7 @@
       guide.hidden=!!select.value&&!guide.dataset.packs.split(' ').includes(select.value);
       if(guide.hidden)continue;
       shown++;
+      if(guide.dataset.prep)continue;
       const mini=guide.querySelector('.mini');
       const spec=guide.querySelector('.meta');
       const cols=Number(mini.style.getPropertyValue('--cols'));
@@ -21,7 +22,7 @@
         mini.replaceChildren(...Array.from({length:total},()=>document.createElement('i')));
       }
     }
-    document.querySelector('#matches').textContent=shown===guides.length?'All 5 guides':shown+(shown===1?' matching guide':' matching guides');
+    document.querySelector('#matches').textContent=shown===guides.length?'All '+guides.length+' guides':shown+(shown===1?' matching guide':' matching guides');
   }
   select.addEventListener('change',filter);
   window.addEventListener('pageshow',filter);

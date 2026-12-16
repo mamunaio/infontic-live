@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Keep Leading Zeros in ZIP Codes in Google Sheets</title><meta name="description" content="Keep 02108 and 00501 intact in Google Sheets. Check ZIP and ZIP+4 columns with a free formatter, repair verified zeros and try a sample mailing list.">
+<link rel="canonical" href="https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Keep Leading Zeros in ZIP Codes in Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/"><meta property="og:description" content="Keep 02108 and 00501 intact in Google Sheets. Check ZIP and ZIP+4 columns with a free formatter, repair verified zeros and try a sample mailing list.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="zip.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Keep Leading Zeros in ZIP Codes in Google Sheets", "description": "Keep 02108 and 00501 intact in Google Sheets. Check ZIP and ZIP+4 columns with a free formatter, repair verified zeros and try a sample mailing list.", "url": "https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I type an apostrophe before a ZIP code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For one cell, type an apostrophe followed by 02108. Sheets treats the entry as text. For a mailing list, format the entire destination column as Plain text first."}}, {"@type": "Question", "name": "Why did the zero disappear again when I opened the CSV?", "acceptedAnswer": {"@type": "Answer", "text": "A spreadsheet can interpret the digits as a number on import. Open the CSV in a text editor first. If you see 02108 there, import it again with automatic conversion turned off. If the file already says 2108, check the source address."}}, {"@type": "Question", "name": "Can I use the same formula for ZIP+4?", "acceptedAnswer": {"@type": "Answer", "text": "Keep an existing 02108-1234 as text. A five-digit formula cannot recover a missing extension. For nine verified digits, the formatter offers to insert a hyphen after digit five. An eight-digit value needs a source check."}}]}</script>
+<script defer src="zip.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
+<h1>How to Keep Leading Zeros in ZIP Codes in Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p class="intro">Select the ZIP column in Google Sheets and choose <strong>Format → Number → Plain text</strong> before typing or pasting. That keeps the zero in 02108. If the cell already says 2108, changing its format to Plain text won’t bring the zero back.</p>
+<nav aria-label="Article contents"><a href="#formatter">Check ZIP codes</a><a href="#import">Import a CSV</a><a href="#formula">Repair verified zeros</a><a href="#print">Print labels</a></nav>
+<section class="panel" id="formatter"><h2>ZIP Code Formatter</h2>
+<p>Copy just the ZIP cells, without a header. Try the four examples below. Compare the first two with the original codes <strong>02108</strong> and <strong>00501</strong>, then tick each matching suggestion.</p>
+<label for="raw">ZIP column · up to 500 rows</label>
+<textarea id="raw" rows="4" spellcheck="false" autocomplete="off" wrap="off">2108
+501
+10001
+07102-1234</textarea>
+<div class="controls"><button id="sample" type="button">Use example</button><button id="clear" type="button">Clear</button></div>
+<p id="status" role="status"></p>
+<div class="results"><table aria-label="Review ZIP codes in pasted order"><thead><tr><th scope="col">Row</th><th scope="col">Input</th><th scope="col">Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+<label for="result">Ready for Google Sheets</label>
+<textarea readonly id="result" rows="4" placeholder="Resolve all rows to see your column."></textarea>
+<button class="button" type="button" id="copy" disabled>Copy to Google Sheets</button>
+<span role="status" id="message"></span>
+<noscript>Enable JavaScript for the formatter or use the formula below.</noscript>
+<p style="margin:12px 0 0"><small>Processing stays in this tab. This checks the format only. A five-digit result can still be the wrong ZIP for an address. Editing the input resets confirmations.</small></p></section>
+<section id="import"><h2>1. Keep the ZIP column intact on import</h2>
+<p><a href="/downloads/google-sheets-zip-codes.csv" download>Download the four-row sample CSV</a>. It contains fictional mailing details for layout practice. The last row includes a sample ZIP+4.</p>
+<ol><li>In a desktop spreadsheet, choose <strong>File → Import → Upload</strong>. Select the CSV and insert it as a new sheet.</li>
+<li>Choose Comma as the separator. Clear <strong>Convert text to numbers, dates, and formulas</strong> before importing. This applies to the whole file, so keep the import tab separate if you also have numeric order quantities.</li>
+<li>Check E2 through E5. Maya should have 02108, Eli 00501, Zoe 10001 and Noor 07102-1234. If you copy E2:E5 into the formatter, all four should be ready without edits.</li></ol>
+<p>Starting with a blank sheet? Type ZIP in E1. Select E2:E, set it to Plain text and paste the values. If you’re copying formatted cells from another tab in the same spreadsheet, choose <strong>Edit → Paste special → Values only</strong> to keep the destination formatting.</p></section>
+<section id="formula"><h2>2. Repair zeros you can verify</h2>
+<p>Suppose E2 contains 2108. A source record showing 02108 confirms the missing digit. If the intended code was 21080, padding the left side would send the label to a different ZIP. Check the original list before filling down.</p>
+<p>For a column of verified whole numbers from 0 to 99999 that should each have five digits, put this in F2 and fill down. Leave F formatted as Automatic so the formula runs.</p>
+<pre><code>=IF(E2="","",TEXT(E2,"00000"))</code></pre>
+<p>The blank check keeps empty cells empty. TEXT returns 00501 for 501. If your spreadsheet uses semicolons between function arguments, replace the commas with semicolons. For mixed ZIP and ZIP+4 data, use the formatter above.</p>
+<h3>Do you need text or just a display change?</h3>
+<p>For a numeric column that stays in Sheets, <strong>Format → Number → Custom number format → 00000</strong> displays 501 as 00501. The underlying number is still 501. For a mailing list, test F2 with <code>=ISTEXT(F2)</code> in G2. After the TEXT formula runs on a nonempty number, it should return TRUE.</p>
+<p><a href="https://support.google.com/docs/answer/56470?hl=en">Google Sheets number formats</a> · <a href="https://support.google.com/docs/answer/3094139?hl=en">Google’s TEXT function reference</a></p></section>
+<section id="print"><h2>3. Check the first and last label</h2>
+<p>Duplicate your mailing tab before replacing values. On the copy, set E2:E to Plain text. Paste the formatter output at E2, or copy the formula results from F and use Paste special → Values only in E. Compare the first and last names against the ZIPs in your source. Keep blank rows aligned and avoid sorting just the ZIP column.</p>
+<p>Copy A1:E5 from the sample into the <a href="/how-to-print-address-labels-from-google-sheets/#sheettool">Google Sheets address preview</a>. Start at position 1. On a three-column sheet, Maya should be at the top left and Noor directly below her. Check the hyphen and all four extension digits before printing.</p>
+<p>For a file instead, keep just Name, Street, City, State and ZIP on your print tab. Choose File → Download → Comma-separated values (.csv) and import the file into the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 Label Maker</a>. Open the PDF at 100% to inspect the address lines.</p></section>
+<section><h2>Common ZIP code questions</h2><details><summary>Can I type an apostrophe before a ZIP code?</summary><p>Yes. For one cell, type an apostrophe followed by 02108. Sheets treats the entry as text. For a mailing list, format the entire destination column as Plain text first.</p></details><details><summary>Why did the zero disappear again when I opened the CSV?</summary><p>A spreadsheet can interpret the digits as a number on import. Open the CSV in a text editor first. If you see 02108 there, import it again with automatic conversion turned off. If the file already says 2108, check the source address.</p></details><details><summary>Can I use the same formula for ZIP+4?</summary><p>Keep an existing 02108-1234 as text. A five-digit formula cannot recover a missing extension. For nine verified digits, the formatter offers to insert a hyphen after digit five. An eight-digit value needs a source check.</p></details></section>
+<p>Working in a workbook? See <a href="/how-to-keep-leading-zeros-in-zip-codes-in-excel/">how to preserve ZIP codes in Excel</a>.</p>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>

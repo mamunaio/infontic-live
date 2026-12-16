@@ -1,0 +1,22 @@
+#formatter{padding:clamp(14px,3vw,26px);scroll-margin-top:12px}
+#formatter textarea{box-sizing:border-box;width:100%;resize:vertical;display:block;border:1px solid #72947d;border-radius:7px;background:white;padding:10px;color:#183627;font:16px/1.55 monospace;margin:6px 0 12px}
+#formatter button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #315e46;border-radius:6px;padding:8px 14px}
+#formatter button:not(.button){background:white;color:#244c39}
+#formatter button:disabled{background:#e2e6df;color:#49554b;cursor:not-allowed;border-color:#a9b2ab}
+#formatter .controls{display:flex;gap:10px;flex-wrap:wrap}
+#status{font-weight:bold;margin:14px 0 6px}
+#formatter .results{max-height:295px;overflow:auto;border-radius:7px;background:white;margin-bottom:16px}
+#formatter th{position:sticky;top:0;background:#234936;color:white}
+#formatter table{table-layout:fixed;font-size:15px}
+#formatter th:first-child{width:17%}
+#formatter th:nth-child(2){width:35%}
+#formatter td,#formatter th{overflow-wrap:anywhere;padding:8px 5px;font-variant-numeric:tabular-nums}
+#formatter .review{background:#fff1d6;color:#663606}
+#formatter input{accent-color:#245439;vertical-align:middle;width:18px;height:18px}
+#formatter label{font-weight:600}
+#formatter .review label{cursor:pointer}
+#message{display:block;margin:8px 0 0}
+.post pre{padding:14px;background:#eef3ed;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 monospace}
+.post details{padding:14px 0;border-bottom:1px solid #c5d2c7}
+.post summary{font-weight:bold;cursor:pointer}
+.post details p{margin:8px 0 0}
