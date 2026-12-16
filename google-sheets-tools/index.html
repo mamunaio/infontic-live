@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Google Sheets Tools for Labels and Name Tags | Paper &amp; Batch</title>
+<meta name="description" content="Prepare a mailing list or guest list with five free Google Sheets tools. Combine names, split addresses, check ZIP codes, review duplicates and fix CSV errors.">
+<link rel="canonical" href="https://infontic.com/google-sheets-tools/">
+<meta property="og:title" content="Free Google Sheets Tools for Labels and Name Tags"><meta property="og:description" content="Prepare a mailing list or guest list with five free Google Sheets tools. Combine names, split addresses, check ZIP codes, review duplicates and fix CSV errors.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://infontic.com/google-sheets-tools/">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://infontic.com/google-sheets-tools/", "name": "Free Google Sheets Tools for Labels and Name Tags", "description": "Prepare a mailing list or guest list with five free Google Sheets tools. Combine names, split addresses, check ZIP codes, review duplicates and fix CSV errors.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Name Combiner", "url": "https://infontic.com/how-to-merge-first-and-last-names-in-google-sheets/#combiner"}, {"@type": "ListItem", "position": 2, "name": "Address Splitter", "url": "https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-google-sheets/#splitter"}, {"@type": "ListItem", "position": 3, "name": "ZIP Code Formatter", "url": "https://infontic.com/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/#formatter"}, {"@type": "ListItem", "position": 4, "name": "Duplicate Address Finder", "url": "https://infontic.com/how-to-remove-duplicate-addresses-in-google-sheets/#finder"}, {"@type": "ListItem", "position": 5, "name": "CSV Error Checker", "url": "https://infontic.com/how-to-fix-csv-import-errors-in-google-sheets/#checker"}]}}</script>
+<style>
+.nav{flex-wrap:wrap;gap:6px 14px}
+main.wrap{padding:48px 0 60px}
+h1{text-wrap:balance;font-size:clamp(2.6rem,5.4vw,4.45rem);margin:.2em 0}
+h1 em{color:var(--green)}
+.intro{max-width:68ch}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 40px}
+.tool,.print{display:flex;flex-direction:column;gap:14px;padding:18px 18px 22px;border:1px solid var(--line);border-radius:15px;background:#fffef9;text-decoration:none;color:var(--ink)}
+.tool h2,.print h2{font-size:clamp(1.85rem,2.5vw,2.25rem);margin:5px 0 0}
+.tool p,.print p{margin:0;color:var(--muted)}
+.tool strong,.print strong{margin-top:auto;color:var(--green)}
+.tool:hover{border-color:var(--green)}.tools a:hover strong{text-decoration:underline}
+.example{display:grid;place-items:center;align-content:center;background:#e6eddf;border-radius:9px;padding:16px 6px;font-size:.93rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.tool:nth-child(2) .example,.tool:nth-child(4) .example{background:#f4e9d9}
+.example div{display:flex;background:#fffefb;border-radius:5px;box-shadow:0 1px 3px #1422161c}
+.example span{padding:6px 12px}.example span+span{border-left:1px solid #9dad9e}
+.example b{font:20px/1.35 system-ui;color:var(--green)}
+.example div:last-child{color:white;background:var(--green);font-weight:600}
+.print{background:var(--green);color:white;padding:26px}.print p,.print strong{color:#f5f7e9}.print svg{margin:8px 0 12px;max-width:100%}
+aside{border-top:1px solid var(--line);padding-top:28px}aside h2{font-size:2.2rem}aside p{max-width:76ch}
+@media(max-width:960px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tools{grid-template-columns:1fr;gap:14px}main.wrap{padding-top:26px}.nav nav{font-size:.94rem}.example span{padding:6px 8px}.tool{gap:9px}}
+
+.tool h2 a{color:inherit;text-decoration:none}
+.tool h2 a:hover{text-decoration:underline}
+.tool h2{margin:0}
+.tool .meta{color:var(--muted);font-size:.88rem;font-weight:600}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:auto;font-size:.92rem}
+.links .button{padding:10px 12px}
+.example{font-size:clamp(.78rem,1.45vw,.94rem)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.paths>div{display:flex;flex-direction:column}.paths>div>a{margin-top:auto}.jump{display:none}@media(max-width:640px){.jump{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:.94rem}.tools{margin-top:20px}}
+.paths h3{font-size:1.7rem}
+.routes{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap">
+<a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
+<h1>Free Google Sheets Tools <em>for Labels &amp; Name Tags</em></h1>
+<p class="intro">Choose a task to open a tool with a working example. Paste cells from Sheets or try a sample CSV. The tools run in your browser without a sign-in or add-on.</p>
+<nav class="jump" aria-label="Open a tool"><a href="/how-to-merge-first-and-last-names-in-google-sheets/#combiner">Names</a><a href="/how-to-split-a-full-address-into-separate-columns-in-google-sheets/#splitter">Addresses</a><a href="/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/#formatter">ZIP codes</a><a href="/how-to-remove-duplicate-addresses-in-google-sheets/#finder">Duplicates</a><a href="/how-to-fix-csv-import-errors-in-google-sheets/#checker">CSV errors</a></nav>
+<div class="tools">
+<article class="tool">
+<div class="example" aria-hidden="true"><div><span>Maya</span><span>R.</span><span>Chen</span></div><b>↓</b><div><span>Maya R. Chen</span></div></div>
+<div class="meta">1,000 people</div>
+<h2><a href="/how-to-merge-first-and-last-names-in-google-sheets/#combiner">Name Combiner</a></h2>
+<p>Combine name columns, keep middle initials and choose a display order for badges.</p>
+<div class="links"><a class="button" href="/how-to-merge-first-and-last-names-in-google-sheets/#combiner">Combine names →</a><a download href="/downloads/google-sheets-first-last-names.csv" aria-label="Name Combiner sample CSV">Sample CSV ↓</a></div>
+</article>
+<article class="tool">
+<div class="example" aria-hidden="true"><div><span>Boston, MA 02108</span></div><b>↓</b><div><span>Boston</span><span>MA</span><span>02108</span></div></div>
+<div class="meta">200 rows</div>
+<h2><a href="/how-to-split-a-full-address-into-separate-columns-in-google-sheets/#splitter">Address Splitter</a></h2>
+<p>Separate US addresses into columns. Keep the apartment with the street or give it a separate Unit column.</p>
+<div class="links"><a class="button" href="/how-to-split-a-full-address-into-separate-columns-in-google-sheets/#splitter">Split addresses →</a><a download href="/downloads/google-sheets-full-addresses.csv" aria-label="Address Splitter sample CSV">Sample CSV ↓</a></div>
+</article>
+<article class="tool">
+<div class="example" aria-hidden="true"><div><span>021081234</span></div><b>↓</b><div><span>02108-1234</span></div></div>
+<div class="meta">500 rows</div>
+<h2><a href="/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/#formatter">ZIP Code Formatter</a></h2>
+<p>Check missing zeros against your source and turn nine digits into ZIP+4 without changing the row order.</p>
+<div class="links"><a class="button" href="/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/#formatter">Check ZIPs →</a><a download href="/downloads/google-sheets-zip-codes.csv" aria-label="ZIP Code Formatter sample CSV">Sample CSV ↓</a></div>
+</article>
+<article class="tool">
+<div class="example" aria-hidden="true"><div><span>6 rows</span><span>2 repeats</span></div><b>↓</b><div><span>4 labels</span></div></div>
+<div class="meta">1,000 rows</div>
+<h2><a href="/how-to-remove-duplicate-addresses-in-google-sheets/#finder">Duplicate Address Finder</a></h2>
+<p>Review repeats before printing. Keep different names at the same address and neighbors in separate apartments.</p>
+<div class="links"><a class="button" href="/how-to-remove-duplicate-addresses-in-google-sheets/#finder">Review duplicates →</a><a download href="/downloads/google-sheets-duplicate-addresses.csv" aria-label="Duplicate Address Finder sample CSV">Sample CSV ↓</a></div>
+</article>
+<article class="tool">
+<div class="example" aria-hidden="true"><div><span>18 Main St</span><span>Apt 4B</span></div><b>↓</b><div><span>&quot;18 Main St, Apt 4B&quot;</span></div></div>
+<div class="meta">1 MB · 1,000 rows</div>
+<h2><a href="/how-to-fix-csv-import-errors-in-google-sheets/#checker">CSV Error Checker</a></h2>
+<p>Find extra commas, missing quotes and uneven columns. Edit the text and download a checked CSV.</p>
+<div class="links"><a class="button" href="/how-to-fix-csv-import-errors-in-google-sheets/#checker">Check CSV →</a><a download href="/downloads/google-sheets-csv-fixed.csv" aria-label="CSV Error Checker sample CSV">Sample CSV ↓</a></div>
+</article>
+<a class="print" href="/label-maker/">
+<svg aria-hidden="true" width="84" height="76" viewBox="0 0 84 76" fill="none" stroke="#f5f7e9" stroke-width="2" stroke-linejoin="round"><path d="M20 23V4h44v19M19 57H6V23h72v34H65M19 44h46v28H19zM29 54h25m-25 8h17"/><circle cx="66" cy="33" r="2" fill="#f5f7e9"/></svg>
+<h2>Ready to print?</h2><p>Choose a label size, import your finished CSV and preview the sheet before downloading a PDF.</p><strong>Choose a label maker <span aria-hidden="true">→</span></strong></a>
+</div>
+
+<aside><h2>Which tool should I use first?</h2>
+<div class="paths">
+<div><h3>Mailing invitations</h3><p>Copy two columns from Sheets, Name and Full Address, without the headings. In Address Splitter, choose six columns to keep Unit separate. Paste the results with headings into Duplicate Address Finder. For a couple sharing one address, check whether you want one invitation or two.</p><a href="/how-to-print-address-labels-from-google-sheets/">Print your address labels →</a></div>
+<div><h3>Preparing event badges</h3><p>Copy First Name, Last Name, Company and Job Title with their headings. In Name Combiner, check how the longest name reads. Send up to 250 guests to the 5395 maker or download the badge CSV.</p><a href="/how-to-print-name-tags-from-google-sheets/">Plan your name tags →</a></div>
+<div><h3>Rescuing a CSV import</h3><p>If the whole list landed in column A, check the original file in CSV Error Checker. If just the ZIP codes changed, compare them with your source and use ZIP Code Formatter. Format the destination column as Plain text before pasting.</p><a href="/how-to-fix-csv-import-errors-in-google-sheets/#import">See the import settings →</a></div>
+</div></aside>
+<p style="margin-top:28px">For the sample files, use File → Import in Google Sheets, then copy the cells specified in each guide. The CSV checker can also read a file directly.</p>
+<nav class="routes" aria-label="Related resources"><a href="/excel-tools/">Free Excel Tools</a><a href="/google-sheets-printing-guides/">All 10 Google Sheets guides</a><a href="/privacy-policy/">How your data is handled</a></nav>
+</main><footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer></body></html>
