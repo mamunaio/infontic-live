@@ -1,0 +1,25 @@
+#finder{background:#fffef9;border:1px solid var(--line);padding:clamp(14px,3vw,26px);border-radius:16px;margin:20px 0}
+#finder .filters{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;align-items:end;gap:12px}
+#finder label,#finder button{font-size:14px;font-weight:700;display:block;min-width:0}
+#finder :is(input,select,button){display:block;width:100%;min-width:0;background:white;border:1px solid #96a89c;border-radius:7px;color:var(--ink);padding:0 9px;height:46px;font-weight:400;font-family:inherit;font-size:16px;margin-top:4px}
+#finder button,#finder select{cursor:pointer}
+#finder button{background:var(--mint);font-weight:600}
+#finder :focus-visible{outline:3px solid #ad632c;outline-offset:2px}
+#finder [role=status]{margin:16px 0 10px;color:var(--green);font-size:14px;font-weight:600}
+#finder .selection{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:24px;margin-top:20px;background:#edf2e8;padding:22px;border-radius:12px}
+#finder .paper{aspect-ratio:8.5/11;background:white;display:grid;gap:1.4%;padding:6% 4%;max-width:176px;margin:auto;box-shadow:0 3px 10px #18352024}
+#finder .paper i{border:1px solid #759780;background:#eff5ed;border-radius:2px}
+#finder .paper i:first-child{background:#347353}
+#finder .paper.round i{border-radius:50%}
+#finder .caption{text-align:center;font-size:13px;margin-top:10px}
+#finder .actions{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;font-size:15px;font-weight:600}
+#finder .actions .button{width:100%;text-align:center}
+@media(max-width:680px){
+#finder .filters{grid-template-columns:1fr 1fr}
+#finder .selection{grid-template-columns:1fr;padding:16px;gap:14px}
+#finder .paper{max-width:122px;padding:8px 6px}
+#finder .actions{flex-direction:column;align-items:stretch;text-align:center}
+#finder .actions a{padding:10px 4px}
+}
+#finder .paper:is(.round,.square) i{aspect-ratio:1;width:95%;place-self:center}#finder .paper[data-code="22807"] i,#finder .paper.square i{width:76%}
+@media(max-width:400px){#finder .filters{grid-template-columns:1fr}#finder #layout{font-size:14px}}
