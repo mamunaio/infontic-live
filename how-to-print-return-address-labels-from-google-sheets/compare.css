@@ -1,0 +1,17 @@
+#planner{background:#e5eddf;padding:clamp(14px,3vw,26px);border:1px solid #c8d5c1;border-radius:18px;margin:26px 0}
+#planner h2{margin:0 0 12px}
+#planner textarea,#planner input,#planner button{color:var(--green);background:white;border:1px solid #819782;border-radius:8px;padding:9px 12px;font:inherit}
+#planner textarea{display:block;width:100%;resize:vertical;font:16px/1.6 monospace;white-space:pre;overflow:auto;tab-size:12;margin:8px 0}
+#planner input{width:100%;display:block;margin-top:4px}
+#planner button{cursor:pointer;font-weight:650}
+#planner button:disabled{opacity:.52;cursor:default}
+#compare,.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#compare>div{display:flex;flex-direction:column;background:#f9faf6;border:1px solid #ced9d0;border-radius:12px;padding:14px}
+#compare h3{margin:0;font-size:1.3rem}
+#compare button{background:var(--green);color:white;margin-top:auto}
+#compare output{display:block;margin:10px 0;font-size:.95rem;font-weight:600}
+.labelbox{display:flex;flex-direction:column;justify-content:center;border-radius:7px;box-shadow:0 2px 6px #18362714;background:white;border:1px solid #d8ded7;overflow-wrap:anywhere;padding:12px;margin-top:14px;min-height:94px;line-height:1.32;font-family:Arial,sans-serif}
+#compare>div+div .labelbox{text-align:center;min-height:124px;font-weight:700}
+#notice{color:#8c2b16;font-weight:650}
+#planner small{display:block;line-height:1.5}
+@media(max-width:670px){#compare{grid-template-columns:1fr}.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}.post code{overflow-wrap:anywhere}}

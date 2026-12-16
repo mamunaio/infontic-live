@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Return Address Labels from Google Sheets</title>
+<meta name="description" content="Copy one sender row from Google Sheets, compare Avery 5167 and 5195 layouts, choose a starting position and download a free PDF of repeated return labels.">
+<link rel="canonical" href="https://infontic.com/how-to-print-return-address-labels-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Return Address Labels from Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-print-return-address-labels-from-google-sheets/"><meta property="og:description" content="Copy one sender row from Google Sheets, compare Avery 5167 and 5195 layouts, choose a starting position and download a free PDF of repeated return labels.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="compare.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Return Address Labels from Google Sheets", "description": "Copy one sender row from Google Sheets, compare Avery 5167 and 5195 layouts, choose a starting position and download a free PDF of repeated return labels.", "url": "https://infontic.com/how-to-print-return-address-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-return-address-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script defer src="compare.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a>
+<h1>How to Print Return Address Labels from Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p>For 24 envelopes going out from the same address, you only need one row in Google Sheets. Copy that row, set the quantity to 24 and send it to the maker that matches your label pack. The maker repeats your return address and downloads a US Letter PDF without a Sheets add-on.</p>
+<p><a href="#planner">Compare both return label layouts</a> · <a href="/downloads/google-sheets-return-labels.csv" download>Download three sample senders (CSV)</a></p>
+<h2>1. Prepare one sender row in Google Sheets</h2>
+<p>On a new tab called <strong>Senders</strong>, use these headings in A1 through F1, in order.</p>
+<p><strong>Name · Street · Unit · City · State · ZIP</strong></p>
+<p>Put a person or business in Name, the street or PO Box in Street, and an apartment or suite number in Unit. Leave Unit empty when it does not apply. Select column F and choose <strong>Format → Number → Plain text</strong> before typing ZIP codes. If importing the sample CSV, turn off automatic conversion to numbers when prompted. Verify that the first ZIP still reads <strong>02108</strong>.</p>
+<p>Copy <strong>A2:F2</strong> for Maya’s address. Paste the cells into the box below. For a sheet with no Unit column, copy Name, Street, City, State and ZIP in that order. If your columns are rearranged, include the header row with the single sender.</p>
+<section id="planner" aria-labelledby="compare-title">
+<h2 id="compare-title">Return address label planner</h2>
+<label for="sender">Paste one row from Google Sheets</label>
+<textarea id="sender" rows="2" autocomplete="off" spellcheck="false" wrap="off" aria-describedby="notice"></textarea>
+<button type="button" id="resetDemo">Load sample</button> <button type="button" id="wipe">Clear</button>
+<div class="counts"><label>Copies<input id="qty" type="number" required min="1" max="80" value="24"></label><label>Start position<input id="first" type="number" required min="1" max="80" value="5"></label></div>
+<p role="status" id="notice"></p>
+<div id="compare">
+<div><h3>Avery 5167</h3><small>80 per sheet · 4 across × 20 down</small><div class="labelbox"></div><output></output><button type="button" data-stock="5167" disabled>Open 5167 Maker →</button></div>
+<div><h3>Avery 5195</h3><small>60 per sheet · 4 across × 15 down</small><div class="labelbox"></div><output></output><button type="button" data-stock="5195" disabled>Open 5195 Maker →</button></div>
+</div>
+<small>Digital comparison only. The cards show line order and may wrap to fit your screen. Each maker checks the actual print layout. Your sender details pass through temporary storage in this browser tab.</small>
+<noscript>Enable JavaScript to preview the layouts or open a maker below.</noscript>
+</section>
+<h2>2. Match the PDF to your label pack</h2>
+<p>Both labels are 1¾ inches wide. The height and row spacing differ, so a PDF for one pack will drift out of alignment on the other. Look for the product number on your package first.</p>
+<ul><li><a href="/avery-5167-canva-template/#address-preview">Avery 5167 Return Address Maker</a> uses ½-inch-high labels. The compact three-line layout joins the apartment to the street, as in <strong>18 Sample St Apt 4B</strong>.</li>
+<li><a href="/avery-5195-canva-template/#bulk-maker">Avery 5195 Return Address Maker</a> uses ⅔-inch-high labels. The planner gives <strong>Apt 4B</strong> its own line above the street. Leave Unit blank for a three-line PO Box address.</li></ul>
+<p>If the street is too long in 5167, check whether the unit appears twice. Use a familiar abbreviation such as “Apt” for “Apartment”. Keep the unit number and all ZIP digits. In the maker, review the fit warning before downloading.</p>
+<h2>3. Choose where to start and how many to print</h2>
+<p>Start at 1 on a fresh sheet. Both products count left to right, four across. If your printer and label instructions permit reusing a sheet with the top row already used, start at 5. With 24 copies, the last label is <strong>5 + 24 − 1 = 28</strong>. That fills rows two through seven on either product.</p>
+<p>Try changing Copies to <strong>60</strong> while keeping the start at 5. The 5167 sheet can hold all 60. The 5195 has only 56 spaces left. For that pack, make a PDF for 56 starting at 5, then a second PDF for 4 starting at 1 on a new sheet.</p>
+<h2>4. Download and print at actual size</h2>
+<p>Open the matching maker above. Check the sender, copy count and highlighted starting position. Select <strong>Download PDF</strong>, then choose US Letter (8.5 × 11 inches), portrait, one page per sheet and Actual size or 100%. Turn off Fit to page.</p>
+<p>Test on plain paper first. Compare the first and last printed rows against the label sheet under a light. If only the last row is off, check the pack number and scale using the <a href="/avery-labels-not-lining-up/">alignment guide</a>.</p>
+<h2>What if several people share the same sheet?</h2>
+<p>For different senders, make a separate tab with <strong>Name, Street, City, State, ZIP</strong>. Combine Street and Unit into one Street cell. For the sample tab, use <code>=TRIM(Senders!B2&amp;" "&amp;Senders!C2)</code> in the new Street column. Include a row for each label. For example, three rows for Maya and two for Cedar Studio produce five labels.</p>
+<p>Choose <strong>File → Download → Comma-separated values (.csv)</strong> on that tab, then select CSV Import in the matching maker. The six-column sample is for the planner. Use the five-column tab for this import.</p>
+<p>Related guides · <a href="/how-to-print-address-labels-from-google-sheets/">Print recipient addresses from Google Sheets</a> · <a href="/how-to-print-return-address-labels-from-excel/">Print return labels from Excel</a></p>
+<p><small>Official references · <a href="https://www.avery.com/templates/5167">Avery 5167</a> · <a href="https://www.avery.com/templates/5195">Avery 5195</a> · <a href="https://support.google.com/docs/answer/56470?hl=en">Google Sheets number formats</a></small></p>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
