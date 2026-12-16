@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Split a Full Address into Separate Columns in Google Sheets</title><meta name="description" content="Split US addresses into street, unit, city, state and ZIP in Google Sheets. Try the free address splitter, copy columns or send a list to the Avery 5160 maker.">
+<link rel="canonical" href="https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Split a Full Address into Separate Columns in Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-google-sheets/"><meta property="og:description" content="Split US addresses into street, unit, city, state and ZIP in Google Sheets. Try the free address splitter, copy columns or send a list to the Avery 5160 maker.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="split.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Split a Full Address into Separate Columns in Google Sheets", "description": "Split US addresses into street, unit, city, state and ZIP in Google Sheets. Try the free address splitter, copy columns or send a list to the Avery 5160 maker.", "url": "https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I split addresses without commas?", "acceptedAnswer": {"@type": "Answer", "text": "Add a comma before the city and before the state. In 15 West New York Ave New York NY 10001, spaces alone cannot reliably tell you where the street ends. Check the original record before adding separators."}}, {"@type": "Question", "name": "Do I need a name column?", "acceptedAnswer": {"@type": "Answer", "text": "You can paste just the address. The Name field will stay empty so other columns keep their positions. To open the label maker, copy the name and address together from two adjacent cells."}}, {"@type": "Question", "name": "Can I use international addresses?", "acceptedAnswer": {"@type": "Answer", "text": "This tool expects a US postal abbreviation and a five-digit ZIP or ZIP+4. Keep other countries in a separate tab and use a layout that matches their postal rules."}}]}</script>
+<script defer src="/postal-states.js"></script><script defer src="split.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
+<h1>How to Split a Full Address into Separate Columns in Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">In Google Sheets, select a copy of your address column, choose <strong>Data → Split text to columns</strong> and pick <strong>Comma</strong>. This works when every row has the same parts. If only some addresses have an apartment number, the city can land in two different columns.</p>
+<p>Try the four fictional addresses below. Maya has a separate apartment, Zoe has a two-word city, Noor has a suite inside the street line and Eli uses a PO Box.</p>
+<nav aria-label="Article contents"><a href="#splitter">Split addresses</a><a href="#menu">Use the Sheets menu</a><a href="#formula">Try a formula</a><a href="#print">Make labels</a></nav>
+<section id="splitter" class="panel"><h2>Address Splitter for Google Sheets</h2>
+<p>Paste one US address per line. To include names, copy two adjacent columns from Sheets, with Name first. Leave out the headings. Use commas between the street, city and state.</p>
+<label for="raw">Full addresses · up to 200 rows</label>
+<textarea id="raw" rows="6" autocomplete="off" spellcheck="false" placeholder="18 Sample St, Apt 4B, Boston, MA 02108">Maya Chen	18 Sample St, Apt 4B, Boston, MA 02108
+Zoe Patel	40 Demo Ave, New York, NY 10001
+Noor Lee	7 Sample Rd Ste 12, Newark, NJ 07102-1234
+Eli Ford	PO Box 22, Holtsville, NY 00501</textarea>
+<div class="controls"><button id="demo" type="button">Load sample</button><button id="clear" type="button">Clear</button></div>
+<label for="layout">Output layout</label>
+<select id="layout"><option value="six">6 columns · Separate Unit</option><option value="five">5 columns · Unit in Street</option></select>
+<p id="status" role="status"></p>
+<div class="results" tabindex="0" role="region" aria-label="Address preview"><table id="grid" aria-label="Split address columns"></table></div>
+<div class="controls"><button id="copy" class="button" disabled>Copy to Google Sheets</button><button id="csv" disabled>Download CSV</button><button id="open" disabled>Open in Avery 5160 Maker →</button></div>
+<span id="message" role="status"></span><textarea id="manual" rows="4" aria-label="Copy these cells manually" readonly hidden></textarea>
+<noscript>Enable JavaScript to split addresses here or follow the Sheets instructions below.</noscript>
+<small>Addresses stay in your browser. This checks ZIP format and US state and territory abbreviations. It does not verify delivery. The maker combines Street and Unit for up to 30 named rows.</small>
+</section>
+<section id="menu"><h2>1. See where the comma method breaks</h2>
+<p><a download href="/downloads/google-sheets-full-addresses.csv">Download the sample address CSV</a>. In Google Sheets, choose File → Import → Upload and insert the CSV as a new sheet. The quotes keep each full address together in column B. Copy A2:B5 into the tool above to reproduce the example.</p>
+<ol><li>Duplicate the tab for practice. Check that C through E are empty so you have room for the split.</li>
+<li>Select B2:B5. Choose <strong>Data → Split text to columns</strong>. In the separator menu, select <strong>Comma</strong>.</li>
+<li>Compare C2 with C3. Maya’s C2 contains Apt 4B, while Zoe’s C3 contains New York. The last cell in each row still contains the state and ZIP together.</li></ol>
+<p>For a formula version, start from the untouched tab. In an empty C2, try <code>=SPLIT(B2,",")</code>. This leaves the original in B2, but the apartment still occupies an extra cell. Avoid splitting on spaces because New York would become two fields.</p>
+<p><a href="https://support.google.com/docs/answer/6325535?hl=en">Google’s split text instructions</a> · <a href="https://support.google.com/docs/answer/3094136?hl=en">SPLIT function</a></p></section>
+<section id="formula"><h2>2. Keep the city in the same column with REGEXEXTRACT</h2>
+<p>To keep the apartment with the street, use the last two commas as boundaries. On the original tab, put Street, City, State and ZIP in C1 through F1. Leave C2:F5 empty. Enter this formula in C2, then fill C2 down to C5.</p>
+<pre><code>=REGEXEXTRACT(TRIM(B2),"^(.+), *([^,]+), *([A-Za-z]{2}) +([0-9]{5}(?:-[0-9]{4})?)$")</code></pre>
+<p>The four capture groups fill four cells. C2 keeps <strong>18 Sample St, Apt 4B</strong> together. D2 and D3 now contain Boston and New York. F2 contains 02108 as text, and F4 keeps the ZIP+4. Leave the formula output as text to retain those zeros.</p>
+<p>If Sheets displays #REF!, check for occupied cells to the right. If it returns #N/A, check the two commas and the final state and ZIP. A match checks the pattern only, so ZZ can match the formula even though the tool rejects it. In locales that use a semicolon between arguments, change only the comma immediately after TRIM(B2).</p>
+<p><a href="https://support.google.com/docs/answer/3098244?hl=en">Google’s REGEXEXTRACT reference</a> · <a href="/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/">Check missing ZIP zeros</a></p></section>
+<section id="print"><h2>3. Choose the columns for your mailing list</h2>
+<p><strong>For a reusable address book,</strong> choose six columns. In a blank tab, select A:F and choose Format → Number → Plain text. Click Copy to Google Sheets and paste into A1. Maya’s unit goes in C2. Zoe’s C3 stays blank. Both city names belong in column D.</p>
+<p><strong>For labels,</strong> choose five columns. The output includes Name, Street, City, State and ZIP. Copy the results into the <a href="/how-to-print-address-labels-from-google-sheets/#sheettool">Google Sheets label preview</a>, or use Open in Avery 5160 Maker directly. If you download a CSV, turn off automatic number conversion when importing it back into Sheets.</p>
+<p>On the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 sheet</a>, start at position 1. Check that Apt 4B appears once on the top-left label and that Eli’s PO Box and 00501 appear on the first label of row two. Review long lines before downloading the PDF.</p></section>
+<section><h2>Common address splitting questions</h2><details><summary>Can I split addresses without commas?</summary><p>Add a comma before the city and before the state. In 15 West New York Ave New York NY 10001, spaces alone cannot reliably tell you where the street ends. Check the original record before adding separators.</p></details><details><summary>Do I need a name column?</summary><p>You can paste just the address. The Name field will stay empty so other columns keep their positions. To open the label maker, copy the name and address together from two adjacent cells.</p></details><details><summary>Can I use international addresses?</summary><p>This tool expects a US postal abbreviation and a five-digit ZIP or ZIP+4. Keep other countries in a separate tab and use a layout that matches their postal rules.</p></details></section>
+<p>Using a workbook? See <a href="/how-to-split-a-full-address-into-separate-columns-in-excel/">how to split full addresses in Excel</a>.</p>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>

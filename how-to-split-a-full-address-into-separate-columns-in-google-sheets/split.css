@@ -1,0 +1,31 @@
+#splitter{padding:clamp(14px,3vw,24px);scroll-margin-top:12px}
+#splitter textarea,#splitter select{box-sizing:border-box;width:100%;background:white;border:1px solid #77927b;border-radius:6px;padding:10px;color:#213e2b;font:16px/1.55 monospace;margin:5px 0 12px;resize:vertical}
+#splitter select{font-family:inherit}
+#splitter label,#status{font-weight:600}
+#splitter button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #315e46;border-radius:6px;padding:8px 12px}
+#splitter button:not(.button){background:white;color:#244c39}
+#splitter button:disabled{background:#eaeee9;color:#545f56;cursor:not-allowed;border-color:#a9b2ab}
+#splitter .controls{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 15px}
+#splitter .results{max-height:340px;overflow:auto;border-radius:8px;background:white;margin-bottom:16px}
+#grid{font-size:14px;line-height:1.45}
+#grid td,#grid th{padding:9px 6px;overflow-wrap:anywhere;vertical-align:top}
+#grid thead th{position:sticky;top:0;background:#204333;color:white}
+#grid tbody tr:nth-child(even){background:#f5f8f3}
+#grid td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+#grid .invalid td{background:#fff1d6;color:#693600;white-space:normal}
+#message{display:block;margin-bottom:8px}
+.post pre{padding:14px;background:#eef3ed;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 monospace}
+.post details{padding:14px 0;border-bottom:1px solid #c5d2c7}
+.post summary{font-weight:bold;cursor:pointer}
+.post details p{margin:8px 0 0}
+@media(max-width:670px){
+#grid,#grid tbody{display:block}
+#grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#grid tr{display:block;padding:6px 10px}
+#grid th,#grid td{display:grid;grid-template-columns:65px 1fr;border:0;padding:3px 0}
+#grid .invalid td{display:block;padding:7px}
+#grid tbody th:before{content:"Row"}
+#grid td:not([colspan]):before{content:attr(data-label);font-weight:600;color:#486552}
+#grid td:empty:after{content:"—"}
+#grid td:last-child{white-space:normal}
+}
