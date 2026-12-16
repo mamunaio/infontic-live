@@ -1,0 +1,20 @@
+#finder{padding:clamp(14px,3vw,24px);scroll-margin-top:12px}
+#finder textarea{width:100%;box-sizing:border-box;font:15px/1.55 monospace;background:white;color:#183d2d;border:1px solid #728f78;border-radius:8px;padding:10px;resize:vertical;margin:6px 0 10px;white-space:pre;overflow:auto}
+#finder .actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#finder button{cursor:pointer;border:1px solid var(--green);padding:9px 12px;border-radius:6px;font:inherit;font-weight:600}
+#finder button:not(.button){background:#fff;color:#264b36}
+#finder button:disabled{background:#e8e9df;color:#555;cursor:not-allowed}
+#finder label,#status{font-weight:600}
+#finder .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px}
+#finder .stats div{background:#fff;border-radius:8px;padding:7px 2px}
+#finder .stats b{display:block;font-size:24px;color:#24563e}
+#review{list-style:none;padding:0;max-height:390px;overflow:auto}
+#review li{padding:10px 12px;background:#fff;border-left:4px solid #2e654b;border-radius:6px;overflow-wrap:anywhere}
+#review li.skip{background:#fff1da;border-color:#b0661d}
+#review small{display:block;color:#754009}
+#review label{display:block;cursor:pointer;padding:4px 0}
+#review input{width:18px;height:18px;vertical-align:middle;accent-color:#25553d}
+.post pre{background:#eef3ed;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 monospace}
+.post details{padding:14px 0;border-bottom:1px solid #c5d2c7}
+.post summary{font-weight:600;cursor:pointer}
+.post details p{margin:8px 0 0}

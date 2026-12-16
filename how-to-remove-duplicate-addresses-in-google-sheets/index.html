@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Remove Duplicate Addresses in Google Sheets</title><meta name="description" content="Find repeated mailing labels in Google Sheets without losing apartment numbers or other residents. Review a sample list, copy cleaned rows or download a CSV.">
+<link rel="canonical" href="https://infontic.com/how-to-remove-duplicate-addresses-in-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Remove Duplicate Addresses in Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-remove-duplicate-addresses-in-google-sheets/"><meta property="og:description" content="Find repeated mailing labels in Google Sheets without losing apartment numbers or other residents. Review a sample list, copy cleaned rows or download a CSV.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="finder.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Remove Duplicate Addresses in Google Sheets", "description": "Find repeated mailing labels in Google Sheets without losing apartment numbers or other residents. Review a sample list, copy cleaned rows or download a CSV.", "url": "https://infontic.com/how-to-remove-duplicate-addresses-in-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-remove-duplicate-addresses-in-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I compare the street alone?", "acceptedAnswer": {"@type": "Answer", "text": "Include city, state, ZIP and apartment too. The same street name can occur in multiple towns. Keep Name selected when each person needs a separate envelope."}}, {"@type": "Question", "name": "Does the finder match St and Street?", "acceptedAnswer": {"@type": "Answer", "text": "No. Punctuation, abbreviations and ZIP+4 extensions can change a match. Check them against your original records. Standardize only the differences you can verify."}}, {"@type": "Question", "name": "What if I need two labels for the same person?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the repeat by checking its box, or start with one row per person and use a Copies column in the quantity generator. Using both methods can double your print run."}}]}</script>
+<script defer src="/postal-states.js"></script><script defer src="finder.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/google-sheets-printing-guides/">Google Sheets Printing Guides</a>
+<h1>How to Remove Duplicate Addresses in Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">Duplicate your Google Sheets tab, select the entire mailing table and choose <strong>Data → Data cleanup → Remove duplicates</strong>. For one label per person at each address, include the name and every address field, especially Unit.</p>
+<p>What happens if two people share an apartment? Try the six fictional records below. The finder sets aside two repeats and keeps four labels. If you want one envelope per address, the same list needs three. We’ll walk through both choices.</p>
+<nav aria-label="Article contents"><a href="#finder">Review a list</a><a href="#cleanup">Remove duplicates</a><a href="#formula">Flag rows first</a><a href="#print">Print labels</a></nav>
+<section class="panel" id="finder"><h2>Duplicate Address Finder</h2>
+<p>Paste cells from Sheets or CSV text with headings. Include Name, Street, City, State and ZIP. Add Unit or Apartment if needed. Use one line per record, up to 1,000 records.</p>
+<label for="list">Mailing list with headers</label>
+<textarea id="list" rows="6" wrap="off" spellcheck="false" autocomplete="off">Name	Street	Unit	City	State	ZIP
+Maya Chen	18 Sample St	Apt 4B	Boston	MA	02108
+Maya Chen	18 Sample St	Apt 4B	Boston	MA	02108
+Eli Ford	18 Sample St	Apt 4B	Boston	MA	02108
+Maya Chen	18 Sample St	Apt 4C	Boston	MA	02108
+Noor Lee	7 Sample Rd		Newark	NJ	07102-1234
+NOOR LEE	7 Sample Rd		Newark	NJ	07102-1234</textarea>
+<div class="actions"><button type="button" id="demo">Load sample</button><button type="button" id="clear">Clear</button></div>
+<p id="status" role="status"></p>
+<div id="output" hidden>
+<div class="stats"><div><b id="total"></b>Original</div><div><b id="skipped"></b>Skipped</div><div><b id="kept"></b>Selected</div></div>
+<p>Review the rows below. Check a repeat to include it. Different names stay on the list. Editing the source resets your choices.</p>
+<ol id="review" tabindex="0" aria-label="Review original rows"></ol>
+<div class="actions"><button type="button" class="button" id="copy">Copy to Google Sheets</button><button type="button" id="save">Download CSV</button><button type="button" id="open">Open in Avery 5160 Maker →</button></div>
+<span id="message" role="status"></span><textarea hidden readonly id="fallback" aria-label="Copy selected addresses"></textarea>
+</div>
+<noscript>Enable JavaScript for the finder, or use the steps below.</noscript>
+<small>This tool works in your browser and leaves the source spreadsheet untouched. It checks formatting, not deliverability. The maker accepts up to 30 selected addresses.</small></section>
+<section><h2>Why six records become four labels</h2>
+<p><a href="/downloads/google-sheets-duplicate-addresses.csv" download>Download the sample mailing list</a>. In Google Sheets, choose File → Import → Upload. Import into a new sheet and turn off automatic conversion to numbers, dates and formulas to preserve 02108. Copy A1:F7 into the finder.</p>
+<ul><li><strong>Rows 2 and 3.</strong> Maya appears twice at Apt 4B. Keep row 2. If row 3 represents a second package, check its box to bring the count back to five.</li>
+<li><strong>Row 4.</strong> Eli also lives in 4B. The finder flags the shared address and keeps both people.</li>
+<li><strong>Row 5.</strong> Maya at Apt 4C stays separate. A matching name and building alone cannot tell you which unit is current.</li>
+<li><strong>Rows 6 and 7.</strong> Only the capitalization changes. The finder keeps Noor’s first spelling and the complete ZIP+4.</li></ul>
+<p>The finder compares names and addresses without regard to case or extra spaces. It joins a separate unit to the street with a comma. Punctuation still matters. Review “18 Sample St Apt 4B” and “18 Sample St, Apt 4B” manually if both appear in your file.</p></section>
+<section id="cleanup"><h2>Remove duplicates in Google Sheets</h2>
+<ol><li>Open the sheet tab menu and choose <strong>Duplicate</strong>. Work on that copy. If each row represents an order, create a mailing list separately so you keep the order history.</li>
+<li>Select A1:F7 for the sample. For your own list, include every column belonging to each record so that the rows stay together.</li>
+<li>Choose <strong>Data → Data cleanup → Remove duplicates</strong> and indicate that the first row contains headers.</li>
+<li>For individual invitations, compare all six sample columns. For a single flyer per apartment, compare Street, Unit, City, State and ZIP only. Leave Name unchecked for that second case.</li>
+<li>Click <strong>Remove duplicates</strong>. Check the remaining names before printing. If you chose one flyer per unit, review the greeting for the shared household before addressing that envelope.</li></ol>
+<p>Google Sheets can treat values with different capitalization, formatting or formulas as duplicates. For inconsistent spaces, use Data → Data cleanup → Trim whitespace on your copy first. <a href="https://support.google.com/docs/answer/6325535?hl=en">Google’s data cleanup instructions</a></p></section>
+<section id="formula"><h2>Flag later copies with COUNTIFS before deleting anything</h2>
+<p>On a fresh copy of the sample, type Repeat in G1. Paste this formula into G2 and fill down through G7.</p>
+<pre><code>=COUNTIFS(A$2:A2,A2,B$2:B2,B2,C$2:C2,C2,D$2:D2,D2,E$2:E2,E2,F$2:F2,F2)&gt;1</code></pre>
+<p>Each range begins at row 2 and ends at the current row. The first Maya row has a count of one. The second has two, so G3 returns TRUE. G7 should also return TRUE. To flag shared destinations as well, remove the first pair <code>A$2:A2,A2,</code> and compare B through F. G4 now flags Eli too.</p>
+<p>Use this on clean columns. Extra spaces can change the result, and characters like * and ? can act as wildcards. If your Sheets locale uses semicolons between arguments, replace the commas with semicolons. <a href="https://support.google.com/docs/answer/3256550?hl=en">COUNTIFS reference</a></p></section>
+<section id="print"><h2>Print the reviewed list</h2>
+<p>The finder exports five columns with Unit included in Street. Format A:E on a blank tab as Plain text before pasting into A1. Check that the ZIP in E2 still reads 02108. For a single address column, <a href="/how-to-split-a-full-address-into-separate-columns-in-google-sheets/">split the addresses first</a>.</p>
+<p>Choose <strong>Open in Avery 5160 Maker</strong> to preview four labels from the sample. At position 1, Maya and Eli in 4B appear side by side. Maya in 4C ends the top row, and Noor starts row two. For larger lists, use the <a href="/how-to-print-address-labels-from-google-sheets/">address label guide</a> to prepare batches for the <a href="/avery-5160-canva-template/#bulk-maker">5160 maker</a>.</p>
+<p>Printing extras on purpose? <a href="/how-to-print-multiple-copies-of-each-label-from-google-sheets/">Set a quantity for each recipient</a> after reviewing the original list.</p></section>
+<section><h2>Common duplicate address questions</h2><details><summary>Should I compare the street alone?</summary><p>Include city, state, ZIP and apartment too. The same street name can occur in multiple towns. Keep Name selected when each person needs a separate envelope.</p></details><details><summary>Does the finder match St and Street?</summary><p>No. Punctuation, abbreviations and ZIP+4 extensions can change a match. Check them against your original records. Standardize only the differences you can verify.</p></details><details><summary>What if I need two labels for the same person?</summary><p>Keep the repeat by checking its box, or start with one row per person and use a Copies column in the quantity generator. Using both methods can double your print run.</p></details></section>
+<p>Using Excel? <a href="/how-to-remove-duplicate-addresses-in-excel-before-printing-labels/">Review duplicates in an Excel mailing list</a>.</p>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
