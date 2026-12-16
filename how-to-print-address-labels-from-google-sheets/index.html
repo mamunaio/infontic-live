@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Address Labels from Google Sheets for Free (No Add-ons)</title>
+<meta name="description" content="Paste Google Sheets rows to preview address labels, then download a free Avery 5160 PDF. Includes a sample CSV, ZIP code checks and steps for printing without add-ons.">
+<link rel="canonical" href="https://infontic.com/how-to-print-address-labels-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Address Labels from Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-print-address-labels-from-google-sheets/"><meta property="og:description" content="Paste Google Sheets rows to preview address labels, then download a free Avery 5160 PDF. Includes a sample CSV, ZIP code checks and steps for printing without add-ons.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="preview.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Address Labels from Google Sheets", "description": "Paste Google Sheets rows to preview address labels, then download a free Avery 5160 PDF. Includes a sample CSV, ZIP code checks and steps for printing without add-ons.", "url": "https://infontic.com/how-to-print-address-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-address-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script defer src="preview.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a>
+<h1>How to Print Address Labels from Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p>Copy five columns from Google Sheets, paste them into the preview below and open the Avery 5160 maker. It places each address on a separate label and creates a free US Letter PDF. You can do this without installing a Sheets add-on or sharing your spreadsheet link.</p>
+<p><a href="#sheettool">Try the address preview</a> · <a href="/downloads/google-sheets-addresses.csv" download>Download the sample spreadsheet (CSV)</a></p>
+<h2>1. Set up the five address columns</h2>
+<p>Use row 1 for <strong>Name, Street, City, State, ZIP</strong>, in that order. Keep apartment numbers in Street. Each person gets one row, even if their printed address will take three lines.</p>
+<p>In a blank sheet, select column E and choose <strong>Format → Number → Plain text</strong> before entering ZIP codes. If you start with the sample, use <strong>File → Import → Upload</strong> and turn off conversion of text to numbers, dates and formulas if offered. Check that Maya’s ZIP reads <strong>02108</strong>. Changing the format after a zero disappears won’t restore it. Verify the original ZIP before correcting it.</p>
+<p>For the ten fictional recipients in the sample, select <strong>A1:E11</strong> and copy. Click inside the box, select all its contents and paste. You can also copy just the data rows in the same column order. If you include the headings, the preview can match columns even when you rearrange them.</p>
+<section id="sheettool" aria-labelledby="tooltitle">
+<h2 id="tooltitle">Address label preview</h2>
+<label for="cells">Paste up to 30 addresses from Google Sheets</label>
+<textarea id="cells" rows="5" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="review"></textarea>
+<button type="button" id="demo">Load 10 examples</button><button type="button" id="erase">Clear</button>
+<p id="review" role="status"></p><div id="labels" tabindex="0" role="region" aria-label="Address previews"></div>
+<button type="button" id="transfer" disabled>Open in Avery 5160 Label Maker →</button>
+<small>Digital preview only. Lines may wrap here. The maker checks the actual PDF layout. Addresses stay in this browser and pass to the maker through temporary tab storage.</small>
+<noscript>Turn on JavaScript to preview labels or follow the CSV instructions below.</noscript>
+</section>
+<h2>2. Check the address lines and starting position</h2>
+<p>Look at Maya’s second line. The comma in <strong>18 Sample St, Apt 4B</strong> stays inside the street because copied cells are separated by tabs. The third line combines three cells into <strong>Boston, MA 02108</strong>. Check the first and last recipients against your sheet before continuing.</p>
+<p>Choose <strong>Open in Avery 5160 Label Maker</strong>. The list opens in CSV import mode with editable addresses. Review any fit warnings there. For example, shortening “Apartment” to “Apt” can make room for a unit number without dropping it.</p>
+<p>On a fresh sheet, start at label 1. If the first row has already been used and your printer accepts partially used sheets, expand <strong>Start From Any Label Position</strong> and select 4. Ten addresses then occupy positions 4 through 13, leaving 17 unused positions at the end.</p>
+<h3>What if you have 47 addresses?</h3>
+<p>With a header in row 1 and two fresh sheets, copy <strong>A2:E31</strong> for the first 30. Download that PDF. Return here and replace the entire box with <strong>A32:E48</strong> for the remaining 17. Start the second sheet at position 1. Check that the first name on the second PDF matches row 32.</p>
+<h2>3. Download the PDF and print at actual size</h2>
+<p>Choose <strong>Download PDF</strong> in the maker. Open the file, select US Letter (8.5 × 11 inches), portrait, and Actual size or 100% scale. Turn off Fit to page. An <a href="https://www.avery.com/templates/5160">Avery 5160 sheet</a> has three columns and ten rows of 1 × 2⅝-inch labels.</p>
+<p>Print on plain paper first and hold the page against a label sheet. Compare the top and bottom rows. If the gap grows as you move down, check scaling before moving the margins. See the <a href="/avery-labels-not-lining-up/">alignment guide</a> for a side-by-side simulation.</p>
+<h2>Prefer a CSV file?</h2>
+<p>Put only the five columns and up to 30 recipients in a separate tab with the header row. Select that tab and choose <strong>File → Download → Comma-separated values (.csv)</strong>. The export includes the current sheet, so selecting a few cells alone won’t limit the file. Open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 maker</a>, choose CSV import and select the downloaded file.</p>
+<p>If everything lands in one column, copy the cells directly from Sheets instead of pasting raw CSV text. For extra columns or broken quotes, see <a href="/how-to-fix-csv-import-errors-when-printing-labels/">CSV import troubleshooting</a>. Using a workbook instead? Follow the <a href="/how-to-print-address-labels-from-excel/">Excel address label guide</a>.</p>
+<p><small>Reference guides from Google · <a href="https://support.google.com/docs/answer/56470?hl=en">Format numbers in Sheets</a> · <a href="https://support.google.com/docs/answer/49114?hl=en">Download a file</a></small></p>
+<template id="example">Name	Street	City	State	ZIP
+Maya Chen	18 Sample St, Apt 4B	Boston	MA	02108
+Noah Patel	PO Box 217	Portland	ME	04101
+Ella Brooks	42 Example Ave	Austin	TX	78701
+Leo Ortiz	7 Demo Ln Unit 2	Denver	CO	80202
+Ivy Davis	90 Sample Blvd	New York	NY	10001
+Sam Kim	11 Example Ct	Seattle	WA	98101
+Zoe Hill	28 Demo Way	Atlanta	GA	30303
+Ari Reed	36 Sample Dr	San Diego	CA	92101
+Lena Moore	5 Example Pl	Chicago	IL	60601
+Ben Ali	62 Demo Rd	Newark	NJ	07102</template>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>

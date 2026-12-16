@@ -1,0 +1,13 @@
+#sheettool{background:#e6eddf;border:1px solid #c7d5c1;border-radius:18px;padding:clamp(14px,3vw,26px);margin:26px 0}
+#sheettool h2{margin:0 0 12px}
+#sheettool textarea{width:100%;display:block;border:1px solid #78917b;border-radius:8px;padding:12px;font:14px/1.7 monospace;white-space:pre;overflow:auto;tab-size:21;resize:vertical;margin:8px 0;background:white;color:var(--ink)}
+#sheettool button{font:inherit;font-weight:700;background:white;color:var(--green);border:1px solid #90a88e;padding:8px 14px;border-radius:9px;cursor:pointer;margin:4px 4px 4px 0}
+#sheettool #transfer{background:var(--green);color:white;padding:12px 18px;border:none}
+#sheettool button:disabled{opacity:.48;cursor:default}
+#review{font-weight:700;color:var(--green)}
+#review.problem{color:#8a3017}
+#labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;max-height:335px;overflow:auto;margin-bottom:14px}
+#labels div{border-radius:8px;padding:17px;background:white;border:1px solid var(--line);font:15px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+#labels span{display:block}
+#sheettool small{display:block;line-height:1.5;margin-top:8px}
+@media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}#sheettool textarea{font-size:16px}}
