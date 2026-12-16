@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Shipping Labels from Google Sheets | Avery 5163, 8163 &amp; 5164</title>
+<meta name="description" content="Paste delivery addresses from Google Sheets, choose Avery 5163, 8163 or 5164 and download a PDF. Try four sample packages and preview the starting position.">
+<link rel="canonical" href="https://infontic.com/how-to-print-shipping-labels-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Shipping Labels from Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-print-shipping-labels-from-google-sheets/"><meta property="og:description" content="Paste delivery addresses from Google Sheets, choose Avery 5163, 8163 or 5164 and download a PDF. Try four sample packages and preview the starting position.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="plan.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Shipping Labels from Google Sheets", "description": "Paste delivery addresses from Google Sheets, choose Avery 5163, 8163 or 5164 and download a PDF. Try four sample packages and preview the starting position.", "url": "https://infontic.com/how-to-print-shipping-labels-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-shipping-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script defer src="plan.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a>
+<h1>How to Print Shipping Labels from Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p>Put one package on each row in Google Sheets. Copy the rows with their headings, paste them into the planner and choose the number on your Avery pack. The matching maker turns your list into a US Letter PDF with one delivery address per label.</p>
+<p><strong>These are address labels for parcels.</strong> If you need paid postage, tracking or a carrier barcode, create that label through your shipping service. This tool prints the addresses you provide.</p>
+<p><a href="#planner">Plan a shipping sheet</a> · <a href="/downloads/google-sheets-shipping.csv" download>Download four sample packages (CSV)</a></p>
+<h2>1. Create a shipping tab in Google Sheets</h2>
+<p>Add a tab named <strong>Ship today</strong>. In row 1, enter <strong>Name, Company, Street, City, State, ZIP</strong> in separate cells. Company is optional. Keep apartment and suite numbers in Street. Leave out customer emails, order totals and payment information.</p>
+<p>Before entering ZIP codes, select column F and choose <strong>Format → Number → Plain text</strong>. When importing the sample CSV, turn off automatic conversion to numbers if offered. Check that Maya’s ZIP is <strong>02108</strong>. If it reads 2108, verify the original address and restore the missing zero.</p>
+<p>Copy <strong>A1:F5</strong> for the four sample packages. Paste the cells directly from Sheets, including the headings. If you have a downloaded CSV, you can also <a href="#csv">import the file in a maker</a>.</p>
+<section id="planner" aria-labelledby="plan-title">
+<h2 id="plan-title">Shipping label sheet planner</h2>
+<label for="orders">Paste the header and one row per package</label>
+<textarea id="orders" autocomplete="off" spellcheck="false" rows="5" wrap="off" aria-describedby="notice"></textarea>
+<button type="button" id="demo">Load sample</button> <button type="button" id="clear">Clear</button>
+<div class="controls"><label>Label pack<select id="stock"><option value="5163">5163 / 8163 · 10 per sheet</option><option value="5164">5164 · 6 per sheet</option></select></label><label>Start position<input type="number" id="start" min="1" max="10" value="3" required></label></div>
+<p id="notice" role="status"></p><div id="sheet" role="group" aria-label="Package positions"></div>
+<button type="button" id="send" disabled>Open selected label maker →</button>
+<small>Digital placement preview. Position numbers and blank markers do not print. Check the final line widths in the maker. Your list passes through temporary storage in this browser tab.</small>
+<noscript>Enable JavaScript to use the planner or follow the CSV steps below.</noscript>
+</section>
+<h2>2. Match the layout to the package</h2>
+<p>Both layouts are four inches wide and two labels across. The difference is how much vertical space you get and which extra fields you can print.</p>
+<ul><li><a href="/avery-5163-8163-canva-template/#shipping-preview">Avery 5163 / 8163 Shipping Label Maker</a> uses 4 × 2-inch labels, five rows per sheet. Add an optional <strong>Carton</strong> column for box numbers. In CSV mode you can also enter a shared return address. Fill all three sender lines or leave them all empty.</li>
+<li><a href="/avery-5164-canva-template/#bulk-maker">Avery 5164 Mailing Label Maker</a> uses 4 × 3⅓-inch labels, three rows per sheet. Add an optional <strong>Department</strong> column for internal routing, such as “Receiving” or “Lab 2”. The planner opens the mailing layout.</li></ul>
+<p>Try the sample with the start set to <strong>3</strong>. The first row stays blank and the four packages fill positions 3 through 6. Switch from 5163 to 5164. The same four addresses now fill all the remaining spaces. Only use a partial sheet if the printer and label instructions allow it.</p>
+<h3>Compare two finished PDFs</h3>
+<p>These digital examples use the four sample addresses starting at position 3. The <a href="/downloads/google-sheets-shipping-5163.pdf" download>5163/8163 sample PDF</a> adds a carton number to each package. The <a href="/downloads/google-sheets-shipping-5164.pdf" download>5164 sample PDF</a> adds “Lab 2” as the department. The shared CSV leaves both optional fields out so it works with either pack.</p>
+<h3>One order, two cartons</h3>
+<p>Suppose Maya has two boxes. On a 5163 or 8163 sheet, copy Maya’s entire row into the next row, add <strong>Carton</strong> in G1 and enter <strong>BOX 1 OF 2</strong> and <strong>BOX 2 OF 2</strong> in G2 and G3. Copy the headings and all five package rows. Keep both records even though the addresses match. Check that each carton number appears on the correct box before sealing it.</p>
+<h2>3. Review the addresses and download the PDF</h2>
+<p>Choose <strong>Open selected label maker</strong>. The list opens in CSV mode with the starting position already set. Compare the first and last packages with your spreadsheet. Check that “18 Sample St, Apt 4B” stays together and the Boston ZIP still begins with zero. Resolve any fit warning before choosing <strong>Download PDF</strong>.</p>
+<p>For 13 packages on fresh sheets, send the first 10 and then the last 3 to the 5163/8163 maker. With 5164, use batches of 6, 6 and 1. Include the header each time. A simple way to prepare each batch is to leave row 1 in the Ship today tab and replace the data beneath it. Clear leftover rows before copying a smaller batch.</p>
+<h2 id="csv">Import a CSV instead of pasting</h2>
+<p>Open the tab containing just the current batch. Choose <strong>File → Download → Comma-separated values (.csv)</strong>. In the matching maker, select CSV Import and choose the file. For 5164 select the mailing option first. The six-column sample works with both makers. Keep Carton only for 5163/8163 and Department only for 5164.</p>
+<h2>4. Check the sheet before printing</h2>
+<p>Open the PDF and choose US Letter (8.5 × 11 inches), portrait, one page per sheet and Actual size or 100%. Disable Fit to page. Print a plain-paper proof and hold it against the label sheet under a light. Compare the top and bottom rows. If the spacing drifts, check the template number and <a href="/avery-labels-not-lining-up/">print scaling</a>.</p>
+<p>Related guides · <a href="/how-to-print-return-address-labels-from-google-sheets/">Print separate return labels</a> · <a href="/how-to-print-shipping-labels-from-excel/">Print shipping labels from Excel</a> · <a href="/how-to-fix-csv-import-errors-when-printing-labels/">Fix CSV import errors</a></p>
+<p><small>Official templates · <a href="https://www.avery.com/templates/5163">Avery 5163</a> · <a href="https://www.avery.com/templates/8163">Avery 8163</a> · <a href="https://www.avery.com/templates/5164">Avery 5164</a></small></p>
+<template id="sample">Name	Company	Street	City	State	ZIP
+Maya Chen	Cedar Studio	18 Sample St, Apt 4B	Boston	MA	02108
+Eli Park	Oak Press	42 Example Ave	Austin	TX	78701
+Zoe Hill		28 Demo Way	Atlanta	GA	30303
+Sam Rivera	Maple Studio	7 Demo Ln Ste 2	Denver	CO	80202</template>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
