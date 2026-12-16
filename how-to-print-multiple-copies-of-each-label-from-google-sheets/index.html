@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Multiple Copies of Each Label from Google Sheets</title>
+<meta name="description" content="Choose different quantities for each address in Google Sheets. Preview repeated labels, download a CSV per sheet or open the Avery 5160 maker for a free PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Multiple Copies of Each Label from Google Sheets">
+<meta property="og:url" content="https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/"><meta property="og:description" content="Choose different quantities for each address in Google Sheets. Preview repeated labels, download a CSV per sheet or open the Avery 5160 maker for a free PDF.">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="quantity.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Multiple Copies of Each Label from Google Sheets", "description": "Choose different quantities for each address in Google Sheets. Preview repeated labels, download a CSV per sheet or open the Avery 5160 maker for a free PDF.", "url": "https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/", "mainEntityOfPage": "https://infontic.com/how-to-print-multiple-copies-of-each-label-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "en-US"}</script>
+<script defer src="quantity.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post"><a href="/#guides">All printing guides</a>
+<h1>How to Print Multiple Copies of Each Label from Google Sheets</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time></small>
+<p>Add a <strong>Copies</strong> column beside your addresses in Google Sheets. Enter 2 for Maya, 3 for Eli and 1 for Zoe, then paste the six columns into the generator below. It places two Maya labels together, followed by three for Eli and one for Zoe. You get six labels from just three rows.</p>
+<p>Keep the printer’s copy count at <strong>1</strong>. That setting repeats the entire page, including any empty positions. The generator repeats each address before arranging the page.</p>
+<p><a href="#generator">Try the Label Quantity Generator</a> · <a href="/downloads/google-sheets-label-quantities.csv" download>Download the sample CSV with copy counts</a></p>
+<h2>1. Set up one row per address</h2>
+<p>Use these headings in row 1, with one heading per cell.</p>
+<p><strong>Name · Street · City · State · ZIP · Copies</strong></p>
+<p>Include apartment numbers in Street. Before typing ZIP codes, select column E and choose <strong>Format → Number → Plain text</strong>. If importing the sample, disable automatic number conversion when offered. Check that Maya’s ZIP still reads <strong>02108</strong>.</p>
+<p>Select <strong>A1:F4</strong> for the example, copy the range and paste the cells below. Include the headings. If everyone needs the same quantity, copy just A through E and choose <strong>Same for everyone</strong>. Paste cells directly from Sheets rather than the raw text of a CSV file.</p>
+<section id="generator" aria-labelledby="tool-title">
+<h2 id="tool-title">Label Quantity Generator</h2>
+<label for="source">Paste Google Sheets cells with the header row</label>
+<textarea id="source" rows="4" autocomplete="off" spellcheck="false" wrap="off" aria-describedby="summary"></textarea>
+<button type="button" id="reset">Load sample</button> <button type="button" id="clear">Clear</button>
+<div class="controls">
+<label>Quantity method<select id="method"><option value="custom">Use Copies column</option><option value="same">Same for everyone</option></select></label>
+<label>Copies each<input id="each" type="number" min="1" max="100" step="1" required value="2"></label>
+<label>Start position<input id="first" type="number" min="1" max="30" step="1" required value="1"></label></div>
+<p id="summary" role="status"></p>
+<div id="pages" hidden>
+<label>Avery 5160 · 30 labels per sheet<select id="sheet"></select></label>
+<p id="range" aria-live="polite"></p>
+<div id="grid" role="region" aria-label="Label positions in print order" tabindex="0"></div>
+<button type="button" id="open">Open sheet in 5160 Maker →</button> <button type="button" id="download">Download sheet CSV</button>
+<small class="note">The preview shows names and copy numbers for planning. The PDF contains full addresses without the colors, counters or position numbers. Only the selected sheet goes to the maker.</small>
+</div>
+<small class="note">Your list is processed in this browser. The maker receives the selected addresses through temporary tab storage. Downloaded CSV files contain addresses, so keep them private.</small>
+<noscript>Enable JavaScript to generate quantities and preview the sheets.</noscript>
+</section>
+<h2>2. Check the order before you print</h2>
+<p>In the sample, positions 1–2 belong to Maya, 3–5 to Eli and 6 to Zoe. Change Eli’s 3 to 0 to skip him for this run without deleting his spreadsheet row. The total drops to three labels. A blank quantity triggers a warning so you can check whether you missed a value.</p>
+<p>Switch to <strong>Same for everyone</strong> and enter 2. This overrides the Copies column, including zeros. The total is six again, but positions 5 and 6 now both belong to Zoe. Compare the names and counts as well as the total.</p>
+<p>You can paste up to 500 address rows and generate up to 3,000 labels per run. Per-row quantities accept whole numbers from 0 to 100. A shared quantity must be between 1 and 100.</p>
+<h2>3. Split a run across a partly used sheet</h2>
+<p>Choose <strong>Load sample</strong> and change Start position to <strong>27</strong>. An <a href="https://www.avery.com/templates/5160">Avery 5160 sheet</a> has three columns and ten rows. Counting left to right, position 27 is the last label in row nine. Four spaces remain, including position 27.</p>
+<ul><li><strong>Sheet 1</strong> uses positions 27–30. Maya gets 27 and 28. Eli gets 29 and 30.</li>
+<li><strong>Sheet 2</strong> starts at 1. Eli gets his third copy, then Zoe gets hers at position 2.</li></ul>
+<p>Compare the two digital examples before printing. <a href="/downloads/google-sheets-copies-page-1.pdf" download>Sheet 1 PDF</a> starts near the bottom right, so scroll down to see the four addresses. <a href="/downloads/google-sheets-copies-page-2.pdf" download>Sheet 2 PDF</a> starts at the top left with Eli’s final copy.</p>
+<p>Use the sheet selector to inspect both pages. The copy counter continues across the break. Only feed a partial sheet if the instructions for your printer and label stock allow it. Otherwise start at position 1 on a fresh sheet.</p>
+<h2>4. Save a CSV or make a PDF for each sheet</h2>
+<p>For a multi-sheet job, select each sheet in turn and download its CSV before leaving this page. The filename includes the sheet number and starting position. The CSV contains one row per printed label and leaves out the Copies column. The start position is in the filename, not in the CSV rows.</p>
+<p>For a direct PDF, select a sheet and choose <strong>Open sheet in 5160 Maker</strong>. It opens in CSV mode with the start position set. Check the full addresses, any fit warnings and the number of labels. Choose <strong>Download PDF</strong>. Return to the generator for the next sheet, or open the <a href="/avery-5160-canva-template/#bulk-maker">Avery 5160 maker</a> and import a saved sheet CSV. When importing manually, set the starting position shown in its filename.</p>
+<p>Use a distinct filename for each PDF, especially if two pages have the same label count. Print one copy of each PDF on US Letter paper at Actual size or 100%. Disable Fit to page. Check a plain-paper proof against the label sheet before using adhesive stock.</p>
+<h2>Why did I get the wrong number of labels?</h2>
+<ul><li><strong>Every address appears twice as often.</strong> Check that the print dialog has one copy selected and the source rows have not already been repeated.</li>
+<li><strong>Only one label appears per person.</strong> Use the generator’s sheet CSV. The original sample still has the Copies column and needs to be expanded first.</li>
+<li><strong>Two people have the same name.</strong> The generator keeps each row separate. Check the street and ZIP in the maker before printing.</li></ul>
+<p>Related guides · <a href="/how-to-print-address-labels-from-google-sheets/">One address label per row</a> · <a href="/how-to-print-return-address-labels-from-google-sheets/">Repeat a single return address</a> · <a href="/how-to-print-multiple-copies-of-each-label-from-excel/">Multiple copies from Excel</a></p>
+<template id="example">Name	Street	City	State	ZIP	Copies
+Maya Chen	18 Sample St, Apt 4B	Boston	MA	02108	2
+Eli Park	42 Example Ave	Austin	TX	78701	3
+Zoe Hill	28 Demo Way	Atlanta	GA	30303	1</template>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>

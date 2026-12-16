@@ -261,6 +261,7 @@
   $('bulk-tool').hidden=false;
   $('bulk-sheet').hidden=false;
   mode=document.querySelector('#bulk-tool input:checked').id;
+  let sheetOffset=0;
   if(location.hash==='#sheets-import'){
     try{
       const key='pb-sheets-v1', payload=JSON.parse(sessionStorage.getItem(key));
@@ -269,11 +270,14 @@
          !payload.addresses.length || payload.addresses.length>30 ||
          !payload.addresses.every(row=>Array.isArray(row)&&row.length===3&&row.every(v=>typeof v==='string'&&v.trim())))
         throw Error('Invalid list');
+      const first=payload.offset??0;
+      if(!Number.isInteger(first)||first<0||first+payload.addresses.length>30)throw Error('Invalid start');
+      sheetOffset=first;
       data.csv=payload.addresses;
     }catch(e){importError='List unavailable. Return to the Google Sheets preview and send it again, or choose a CSV file.'}
     mode='csv';$('csv').checked=true;
     history.replaceState(null,'','#bulk-maker');
     $('bulk-maker').scrollIntoView();
   }
-  editor();chooseStart(0);
+  editor();chooseStart(sheetOffset);
 })();
