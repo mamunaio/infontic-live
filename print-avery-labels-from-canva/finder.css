@@ -9,6 +9,7 @@
 #finder .selection{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:24px;margin-top:20px;background:#edf2e8;padding:22px;border-radius:12px}
 #finder .paper{aspect-ratio:8.5/11;background:white;display:grid;gap:1.4%;padding:6% 4%;max-width:176px;margin:auto;box-shadow:0 3px 10px #18352024}
 #finder .paper i{border:1px solid #759780;background:#eff5ed;border-radius:2px}
+#finder .paper[data-code="5302"] i{background:linear-gradient(#eff5ed 49%,#347353 49% 51%,#eff5ed 51%)}
 #finder .paper i:first-child{background:#347353}
 #finder .paper.round i{border-radius:50%}
 #finder .caption{text-align:center;font-size:13px;margin-top:10px}

@@ -13,6 +13,7 @@
     ['5164','Shipping & product','4 × 3⅓',2,3,'bulk-maker'],
     ['5168','Large shipping','3½ × 5',2,2],
     ['5126','Half sheet','8½ × 5½',1,2],
+    ['5302','Tent cards','3½ × 4 flat',2,2],
     ['5395','Name badge','3⅜ × 2⅓',2,4,'badge-maker'],
     ['5266','Striped file folder','3 7⁄16 × ⅔',2,15],
     ['5366','File folder','3 7⁄16 × ⅔',2,15],
@@ -22,7 +23,7 @@
     ['22830','Round edge-to-edge','2½″ diameter',3,3]
   ].map(([numbers,name,dimensions,cols,rows,maker]) => {
     const codes = numbers.split(' ');
-    const kind = dimensions.includes('diameter') ? 'Round' : dimensions === '2 × 2' ? 'Square' : 'Rectangle';
+    const kind = numbers === '5302' ? 'Tent card' : dimensions.includes('diameter') ? 'Round' : dimensions === '2 × 2' ? 'Square' : 'Rectangle';
     return {codes,id:codes[0],name,dimensions,cols,rows,maker,kind};
   });
   for (const kind of new Set(catalog.map(x => x.kind))) shape.add(new Option(kind,kind));
@@ -45,9 +46,9 @@
     sheet.classList.toggle('round',kind === 'Round');
     sheet.style.gridTemplate = 'repeat(' + rows + ',1fr) / repeat(' + cols + ',1fr)';
     sheet.replaceChildren(...Array.from({length:cols*rows}, () => document.createElement('i')));
-    get('.caption').textContent = cols + ' across × ' + rows + ' down';
+    get('.caption').textContent = id === '5302' ? 'Fold each card in half' : cols + ' across × ' + rows + ' down';
     get('h3').textContent = name + ' · ' + codes.join(' / ');
-    get('.spec').textContent = dimensions + (kind === 'Round' ? '' : ' in') + ' · ' + cols*rows + ' per US Letter sheet';
+    get('.spec').textContent = id === '5302' ? '3½ × 2 in folded · 4 per sheet' : dimensions + (kind === 'Round' ? '' : ' in') + ' · ' + cols*rows + ' per US Letter sheet';
     const links = get('.actions');
     links.replaceChildren();
     function link(text,url,download=false) {
