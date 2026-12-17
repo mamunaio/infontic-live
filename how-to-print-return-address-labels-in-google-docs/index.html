@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Return Address Labels in Google Docs</title>
+<meta name="description" content="Design a return address for Avery 5167, 5195 or 5160. Copy editable text or download a PNG, resize it in Google Docs and repeat it across a label sheet.">
+<link rel="canonical" href="https://infontic.com/how-to-print-return-address-labels-in-google-docs/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Return Address Labels in Google Docs">
+<meta property="og:description" content="Design a return address for Avery 5167, 5195 or 5160. Copy editable text or download a PNG, resize it in Google Docs and repeat it across a label sheet.">
+<meta property="og:url" content="https://infontic.com/how-to-print-return-address-labels-in-google-docs/"><meta property="og:image" content="https://infontic.com/how-to-print-return-address-labels-in-google-docs/artwork.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Print Return Address Labels in Google Docs", "url": "https://infontic.com/how-to-print-return-address-labels-in-google-docs/", "mainEntityOfPage": "https://infontic.com/how-to-print-return-address-labels-in-google-docs/", "image": "https://infontic.com/how-to-print-return-address-labels-in-google-docs/artwork.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Print Return Address Labels in Google Docs", "item": "https://infontic.com/how-to-print-return-address-labels-in-google-docs/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Interactive Return Address Designer", "url": "https://infontic.com/how-to-print-return-address-labels-in-google-docs/#designer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="designer.css"><script defer src="designer.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> · <a href="/word-printing-guides/">Word Printing Guides</a>
+<h1>How to Print Return Address Labels in Google Docs</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>For a sheet of identical return address labels, create one sender block in Google Docs, check its size in the first label cell, then copy it to the other label positions. Start with a template that matches your package. You can do this without a mailing list or a merge add-on.</p>
+<p><a href="#designer">Design a return label</a> · <a href="#docs">Put it in Google Docs</a> · <a href="#repeat">Repeat it across the sheet</a> · <a href="#proof">Check the print</a></p>
+<h2>Choose editable text or a finished image</h2>
+<p>Choose <strong>Copy text</strong> if you want to change the street or apartment number inside Docs. Choose <strong>Download PNG</strong> to keep the font, color and layout together. A PNG is a single image. Correct the address in the designer and download it again if it changes.</p>
+<section id="designer">
+<small>GOOGLE DOCS &nbsp; / &nbsp; US LETTER</small>
+<h2>Interactive Return Address Designer</h2>
+<p>Replace the fictional example with your sender details. Put the name on the first line and keep the street and apartment together when space allows.</p>
+<noscript>Enable JavaScript to design a label or use the editable text instructions below.</noscript>
+<label for="address">Return address</label>
+<textarea id="address" rows="4" spellcheck="false" autocomplete="off">Jordan Lee
+123 Example St Apt 4B
+Sample City, MA 01234</textarea>
+<div class="actions"><button id="short">Personal sample</button><button id="long">Business sample</button><button id="clear">Clear</button></div>
+<div class="fields">
+<label>Label sheet<select id="stock"><option value="5167">Avery 5167 · 80 labels</option><option value="5195">Avery 5195 · 60 labels</option><option value="5160">Avery 5160 · 30 labels</option></select></label>
+<label>Design<select id="style"><option value="classic">Classic</option><option value="bold" selected>Bold name</option><option value="bar">Side stripe</option></select></label>
+<label>Font<select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option></select></label>
+<label>Size<select id="size"><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option></select></label>
+<label>Alignment<select id="align"><option value="left">Left</option><option value="center">Center</option></select></label>
+<label>Ink color<select id="ink"><option value="#173d30">Forest green</option><option value="#121212">Black</option><option value="#18375f">Navy</option><option value="#742337">Burgundy</option></select></label>
+</div>
+<div id="proof"><strong id="dims"></strong><canvas id="label" role="img" aria-label="Live return address artwork"></canvas><small>Enlarged artwork · white background</small></div>
+<p id="result" role="status"></p>
+<div id="compare" aria-label="Compare estimated fit"></div>
+<div class="actions"><button id="save">Download PNG</button><button id="copy">Copy text</button><span id="note" role="status"></span></div>
+<p id="sizing"></p>
+<a id="template">Get the Avery template</a> · <a id="maker">Use the PDF maker</a>
+<p><small>Each PNG contains one address. The designer reserves 1/16 inch on all four sides when the artwork is centered at the suggested size. Text fit is estimated using your browser’s fonts. The designer runs locally in this tab. Clear your address on shared devices and keep the downloaded file private.</small></p>
+</section>
+<h2>Choose a size for the address you have</h2>
+<ul><li><strong>Avery 5167</strong> offers 80 positions, four across and twenty down. Start with the three-line personal sample at 8 pt.</li>
+<li><strong>Avery 5195</strong> gives you 60 positions and more height. Try the four-line business sample. The extra height helps with a company line, but both 5195 and 5167 are 1¾ inches wide.</li>
+<li><strong>Avery 5160</strong> gives you 30 wider labels. Try it when a long name or street overflows. Keep the unit number and the complete ZIP code.</li></ul>
+<img src="artwork.png" width="1200" height="630" style="width:100%;height:auto" alt="On a 1.75 by 0.5 inch Avery 5167 label, center the 1.625 by 0.375 inch image with a one-sixteenth inch inset on every side.">
+<h2 id="docs">Put the return address into Google Docs</h2>
+<ol><li><strong>Find the matching sheet.</strong> Use the template link in the designer or the <a href="/how-to-print-avery-labels-in-google-docs/#finder">Google Docs Avery template finder</a>. Download the blank Word template if available, upload a copy to Google Drive and open it with Google Docs on a computer.</li>
+<li><strong>Check the page before typing.</strong> Under File → Page setup, choose Pages, portrait and US Letter. Preserve the template margins. Confirm the first and last label positions fit on the same page. If conversion breaks the grid, use the matching PDF maker instead.</li>
+<li><strong>Choose one method below.</strong> Start in the top-left label cell. Keep narrow spacer columns empty. Test one row before copying the rest.</li></ol>
+<h3>Method A · Editable address text</h3>
+<p>Use Copy text and paste without formatting into the first cell. Select the address, set your typeface and size, then choose single line spacing and remove extra space before and after paragraphs. Use Shift+Enter for compact line breaks. The copied text carries no styling. Bold the first line separately if desired.</p>
+<h3>Method B · A PNG with a fixed design</h3>
+<p>Choose Insert → Image → Upload from computer. Select the downloaded PNG and choose In line. Open Image options, find Size &amp; Rotation and keep the aspect ratio locked. Set the width shown by the designer. For 5167 that is <strong>1.625 inches</strong>, or about <strong>4.13 cm</strong>. The height should be 0.375 inch. Avoid dragging the image to fill the entire cell.</p>
+<p>Center the paragraph and use Format → Table → Table options → Cell to check vertical alignment and padding. Centering the image in the cell is separate from aligning text inside the design. An inline image can add line space, so check the bottom row again.</p>
+<h2 id="repeat">Repeat one address without shifting the grid</h2>
+<p>Copy only the finished text or inline image. Paste into each wide label cell in the first row, leaving the table structure untouched. Compare the row with the blank template, then repeat down the sheet. For eight labels on a fresh 5167 sheet, fill two rows of four and print one copy. Eight printer copies would repeat the whole page.</p>
+<p>For a full batch, the <a href="/avery-5167-canva-template/#address-preview">5167 PDF maker</a> can repeat an address without manual pasting. If every recipient is different, use <a href="/how-to-mail-merge-labels-from-google-sheets-to-google-docs/">Sheets to Docs mail merge</a> instead.</p>
+<h2 id="proof">Check a plain-paper proof</h2>
+<p>Choose File → Print. Select Letter, one page per sheet and 100% scale. Hold the proof behind an unused sheet against a light. Check the four corners and the last ZIP digit. If text is clipped within a cell, inspect padding and line spacing. If the offset grows down the sheet, <a href="/avery-labels-not-lining-up/">check print scaling and row spacing</a>.</p>
+<h2>Reference instructions</h2>
+<p>Google Help covers <a href="https://support.google.com/docs/answer/97447?hl=en">image placement and sizing</a>, <a href="https://support.google.com/docs/answer/1696711?hl=en">table options</a>, <a href="https://support.google.com/docs/answer/10296604?hl=en">page setup</a> and <a href="https://support.google.com/docs/answer/143346?hl=en">printing</a>.</p>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
