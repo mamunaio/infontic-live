@@ -48,3 +48,25 @@
 .post dl.faq dd{margin:4px 0 0}
 @media(max-width:760px){#checker .lab{grid-template-columns:1fr}}
 @media(max-width:400px){#checker .pair{grid-template-columns:1fr;gap:0}.compare{grid-template-columns:1fr}}
+#clarity{margin:22px 0}
+#clarity img{width:100%;height:auto;display:block;border-radius:16px}
+#clarity figcaption,#history p,.fixes{font-size:15px;line-height:1.55}
+#clarity figcaption{margin-top:8px;color:var(--muted)}
+#checker .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:8px;margin-bottom:18px}
+#checker .choices button{margin:0;text-align:left;padding:12px}
+.choices span{display:block;font-weight:400;font-size:13px;margin-top:4px}
+#checker .fixes,#history{background:#fffef9;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+#checker .fixes ul{padding-left:18px;margin:4px 0}
+#checker .fixes li+li{margin-top:6px}
+#checker #history h3{margin:0}
+#history .compare canvas{aspect-ratio:auto;border-radius:8px}
+#history figcaption{font-size:14px;color:var(--ink)}
+#checker dd,#checker figure{min-width:0;overflow-wrap:anywhere}
+#checker [hidden]{display:none}
+
+#type-test{background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,26px);margin:28px 0}
+#type-test h2{margin:0}
+#type-test canvas{aspect-ratio:5/2;image-rendering:pixelated}
+#type-test small{display:block;margin-top:12px;color:var(--muted)}
+#test-word{display:block;padding:10px 12px;font:inherit;max-width:100%;border:1px solid #85988b;border-radius:7px;margin-top:4px}
+#type-test figure{min-width:0}

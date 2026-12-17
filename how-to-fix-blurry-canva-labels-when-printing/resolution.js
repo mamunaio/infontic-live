@@ -21,6 +21,7 @@
   const $ = id => document.getElementById(id);
   const stock = $('stock'), unit = $('unit'), wIn = $('label-w'), hIn = $('label-h');
   const fit = $('fit'), zoom = $('zoom'), panX = $('pan-x'), panY = $('pan-y');
+  let revision = 0, baseline = null;
   let image = null, url = '', name = '', tagDpi = '';
 
   for (const [id, text] of labels) stock.add(new Option('Avery ' + text, id));
@@ -41,9 +42,12 @@
       wIn.value = num(item[2] / 72 * k, 3); hIn.value = num(item[3] / 72 * k, 3);
     }
   }
+  let lastUnit = unit.value;
   unit.onchange = () => {
+    if (unit.value === lastUnit) return;
+    lastUnit = unit.value;
     const k = unit.value === 'mm' ? MM : 1 / MM;
-    for (const f of [wIn, hIn]) if (f.value && isFinite(f.value)) f.value = num(parseFloat(f.value) * k, 3);
+    for (const f of [wIn, hIn]) if (f.value && isFinite(f.value)) f.value = num(parseFloat(f.value) * k, 8);
     update();
   };
 
@@ -80,28 +84,38 @@
   async function load(file) {
     $('error').textContent = '';
     if (!file) return;
+    const ticket = ++revision;
     if (file.size === 0) return fail('That file is empty. Choose a PNG or JPG image.');
     if (file.size > MAX_BYTES) return fail('Choose an image under 20 MB. This file is ' + (file.size / 1048576).toFixed(1) + ' MB.');
     let head;
-    try { head = await file.slice(0, 65536).arrayBuffer(); } catch { return fail('This file could not be read.'); }
+    try { head = await file.slice(0, 65536).arrayBuffer(); } catch { return ticket === revision && fail('This file could not be read.'); }
+    if (ticket !== revision) return;
     const type = kind(head);
     if (!type) return fail('Only PNG and JPG files are supported. Save a copy as PNG or JPG, or download the design from Canva in one of those formats.');
     // A download that stopped early can still decode, so look for the end marker.
     let tail;
-    try { tail = new Uint8Array(await file.slice(Math.max(0, file.size - 65536)).arrayBuffer()); } catch { return fail('This file could not be read.'); }
+    try { tail = new Uint8Array(await file.slice(Math.max(0, file.size - 65536)).arrayBuffer()); } catch { return ticket === revision && fail('This file could not be read.'); }
+    if (ticket !== revision) return;
     const mark = type === 'png' ? [0x49, 0x45, 0x4e, 0x44] : [0xff, 0xd9];
     let ends = false;
     for (let i = tail.length - mark.length; i >= 0 && !ends; i--) ends = mark.every((m, j) => tail[i + j] === m);
     if (!ends) return fail('This ' + type.toUpperCase() + ' file looks incomplete. Download or export it again, then try once more.');
     const next = new Image(), link = URL.createObjectURL(file);
     next.src = link;
-    try { await next.decode(); } catch { URL.revokeObjectURL(link); return fail('This image could not be opened. It may be damaged or only partly downloaded.'); }
+    try { await next.decode(); } catch { URL.revokeObjectURL(link); return ticket === revision && fail('This image could not be opened. It may be damaged or only partly downloaded.'); }
+    if (ticket !== revision) { URL.revokeObjectURL(link); return; }
     if (next.naturalWidth * next.naturalHeight > MAX_PIXELS) { URL.revokeObjectURL(link); return fail('Use an image under 40 megapixels.'); }
     if (url) URL.revokeObjectURL(url);
-    url = link; image = next; name = file.name; tagDpi = readTag(head);
+    baseline = null; url = link; image = next; name = file.name; tagDpi = readTag(head);
     resetCrop(); update();
   }
-  function sample() {
+  function sample(id = 'round') {
+    const ticket = ++revision;
+    const [w,h,title,line] = ({
+      '5160':[394,150,'Morgan Chen','14 Elm St  ·  Portland, ME 04101'],
+      '5163':[1080,1080,'Grove Market','SHIP TO   /   STUDIO 07'],
+      '22807':[1000,400,'Grove','M A R M A L A D E']
+    })[id] || [400,400];
     // A deliberately small 400 × 400 pixel label made in this browser.
     const c = document.createElement('canvas'); c.width = c.height = 400;
     const g = c.getContext('2d');
@@ -115,11 +129,26 @@
     g.font = 'italic 44px Georgia,serif'; g.fillText('Lemon', 200, 250);
     g.font = '600 19px system-ui,sans-serif'; g.fillText('MARMALADE', 200, 280);
     g.font = '11px system-ui,sans-serif'; g.fillText('Net wt 8 oz · Batch 2611', 200, 312);
+    if (title) {
+      c.width=w; c.height=h;
+      g.fillStyle='#fff4d6'; g.fillRect(0,0,w,h);
+      g.fillStyle='#214d39'; g.textAlign='center';
+      g.font='bold '+Math.round(w*.105)+'px Georgia'; g.fillText(title,w/2,h/2,w*.94);
+      g.font=Math.round(w*.047)+'px Arial'; g.fillText(line,w/2,h/2+w*.08,w*.94);
+      g.strokeStyle='#bb772b'; g.lineWidth=w*.01; g.strokeRect(w*.022,w*.022,w*.956,h-w*.044);
+    }
     const next = new Image();
-    next.onload = () => { if (url) URL.revokeObjectURL(url); url = ''; image = next; name = 'Sample label'; tagDpi = ''; resetCrop(); update(); };
+    next.onload = () => {
+      if (ticket !== revision) return;
+      if (url) URL.revokeObjectURL(url);
+      url = ''; image = next; name = 'Sample label'; tagDpi = ''; baseline = null;
+      $('error').textContent = ''; $('file').value = '';
+      stock.value = id === 'round' ? '22807' : id;
+      fit.value = id === '22807' ? 'contain' : 'cover';
+      resetCrop(); if (id === '22806') zoom.value = 150;
+      showSize(); update();
+    };
     next.src = c.toDataURL('image/png');
-    $('error').textContent = ''; $('file').value = '';
-    stock.value = '22807'; showSize();
   }
   function resetCrop() { zoom.value = 100; panX.value = panY.value = 0; }
 
@@ -139,7 +168,12 @@
     [0, 'poor', 'Too low for sharp printing', 'Edges will probably look soft or blocky at this size. Replace the image with a larger original or a vector version of the artwork.']
   ];
   function update() {
-    const L = inches(), ok = L.w > 0 && L.h > 0 && L.w <= 20 && L.h <= 20;
+    const L = inches(), mm = unit.value === 'mm';
+    for (const input of [wIn,hIn]) {
+      input.min = mm ? '2.54' : '0.1';
+      input.max = mm ? '508' : '20';
+    }
+    const ok = stock.value !== 'custom' || [wIn,hIn].every(f => f.value && f.validity.valid);
     $('size-error').textContent = ok ? '' : 'Enter a width and height between 0.1 and 20 inches (2.54–508 mm).';
     const target = ok ? Math.ceil(L.w * 300 - 1e-9) + ' × ' + Math.ceil(L.h * 300 - 1e-9) + ' px' : '–';
     const bleed = ok ? Math.ceil((L.w + .125) * 300 - 1e-9) + ' × ' + Math.ceil((L.h + .125) * 300 - 1e-9) + ' px' : '–';
@@ -147,7 +181,12 @@
     $('label-size').textContent = ok ? num(L.w, 3) + ' × ' + num(L.h, 3) + ' in (' + num(L.w * MM, 1) + ' × ' + num(L.h * MM, 1) + ' mm)' + (L.round ? ', round' : '') : '–';
     for (const k of ['zoom', 'pan-x', 'pan-y']) $(k + '-value').textContent = $(k).value + '%';
     $('empty').hidden = !!image; $('report').hidden = !image || !ok;
-    if (!image || !ok) { draw(null, L, ok); return; }
+    $('history').hidden = !image || !ok;
+    if (!image || !ok) {
+      $('ppi').textContent = '';
+      for (const id of ['saved','current']) $(id).width = 1;
+      draw(null, L, ok); return;
+    }
     const p = place(L), ppi = Math.floor(1 / p.s + 1e-6);
     const [, cls, head, text] = levels.find(l => ppi >= l[0]);
     $('ppi').textContent = ppi;
@@ -156,34 +195,77 @@
     $('source').textContent = p.iw + ' × ' + p.ih + ' px' + (name ? ' · ' + name : '');
     $('tag').textContent = tagDpi ? 'The file is tagged ' + tagDpi + '. That tag does not change the result. Pixel count and printed size do.' : '';
     $('printed').textContent = num(p.pw, 3) + ' × ' + num(p.ph, 3) + ' in';
-    // The part of the source that falls inside the label rectangle.
-    const vw = Math.min(p.pw, p.x + p.pw, L.w, L.w - p.x) / p.s, vh = Math.min(p.ph, p.y + p.ph, L.h, L.h - p.y) / p.s;
-    const keep = Math.max(0, vw) * Math.max(0, vh) / (p.iw * p.ih);
-    $('visible').textContent = Math.round(Math.max(0, vw)) + ' × ' + Math.round(Math.max(0, vh)) + ' px (' + Math.round(keep * 100) + '% of the image)';
+    const area = overlap(L,p);
+    const keep = area / (p.pw*p.ph);
+    const blank = 1 - area / (L.round ? Math.PI*L.w*L.w/4 : L.w*L.h);
+    $('visible').textContent = percent(keep);
+    $('blank').textContent = percent(blank);
     $('needed').textContent = Math.ceil(p.pw * 300 - 1e-9) + ' × ' + Math.ceil(p.ph * 300 - 1e-9) + ' px';
-    warn(L, p, keep);
+    const notes = [], tips = [];
+    if (Math.abs(Math.log((p.iw/p.ih)/(L.w/L.h))) > Math.log(1.02))
+      notes.push('The image and label have different proportions.');
+    if (keep < 1-1e-8) {
+      notes.push(percent(1-keep)+' of the image falls outside the '+(L.round?'circle.':'label.'));
+      if (L.round) {
+        const limit = Math.floor(100*L.w*Number(zoom.value)/100/Math.hypot(p.pw,p.ph)+1e-8);
+        tips.push(limit >= 50 ? 'To keep all four corners, center the image and set zoom to '+Math.min(300,limit)+'% or less.' : 'Choose Fit the whole image and center it at 70% zoom to keep the corners inside the circle.');
+      } else tips.push('If text is cut off, choose Fit the whole image and reset the crop.');
+    }
+    if (blank > 1e-8) {
+      notes.push(percent(blank)+' of the label is outside the image.');
+      tips.push('For a full background, choose Fill the label and crop, then reset the crop. Check the edges for lost text.');
+    }
+    if (ppi < 300) {
+      tips.push('For this placement, export from the original design at '+$('needed').textContent+' or larger. Enlarging a blurry file cannot restore detail.');
+      const limit = Math.floor(Number(zoom.value)/(300*p.s)+1e-8);
+      if (limit >= 50) tips.push('For 300 PPI with this file, reduce zoom to '+limit+'% or less and check the margins.');
+    } else tips.push('Pixel count meets the target. Inspect fine lettering at full size and print a plain-paper proof at 100% scale.');
+    for (const [key,items] of [['warnings',notes],['tips',tips]]) {
+      $(key).replaceChildren(...items.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+      $(key).hidden = !items.length;
+    }
     draw(p, L, ok);
+    compare(ppi,keep,L);
   }
-  function warn(L, p, keep) {
-    const notes = [];
-    const ra = p.iw / p.ih, rl = L.w / L.h, diff = Math.abs(Math.log(ra / rl));
-    if (diff > Math.log(1.02)) {
-      const what = 'The image is ' + num(ra, 2) + ':1 and the label is ' + num(rl, 2) + ':1. ';
-      if (fit.value === 'cover') notes.push(what + 'Filling the label trims ' + Math.round((1 - keep) * 100) + '% of the image. Check that no text near the edges is lost.');
-      else {
-        const cover = (p.pw * p.ph) / (L.w * L.h);
-        notes.push(what + 'Fitting the whole image leaves ' + Math.max(0, Math.round((1 - Math.min(cover, 1)) * 100)) + '% of the label blank. Resize the Canva design to the label proportions to avoid empty bands.');
-      }
+
+  function percent(f) {
+    if (f > 1e-8 && f < .0005) return '<0.1%';
+    if (f < 1-1e-8 && f > .9995) return '>99.9%';
+    return num(100*Math.max(0,Math.min(1,f)),1)+'%';
+  }
+
+  // Integrate a disk from its center to each rectangle corner, then use inclusion-exclusion.
+  function overlap(L,p) {
+    if (!L.round) return Math.max(0,Math.min(L.w,p.x+p.pw)-Math.max(0,p.x)) *
+      Math.max(0,Math.min(L.h,p.y+p.ph)-Math.max(0,p.y));
+    const r=L.w/2;
+    const edge=t=>Math.sqrt(Math.max(0,r*r-t*t));
+    const integral=t=>(t*edge(t)+r*r*Math.asin(t/r))/2;
+    function quadrant(x,y) {
+      const a=Math.min(r,Math.abs(x)), b=Math.min(r,Math.abs(y));
+      const split=Math.min(a,edge(b));
+      return Math.sign(x*y)*(b*split+integral(a)-integral(split));
     }
-    if (L.round) {
-      const r = L.w / 2, cx = p.x + p.pw / 2 - r, cy = p.y + p.ph / 2 - r;
-      const far = Math.hypot(Math.abs(cx) + p.pw / 2, Math.abs(cy) + p.ph / 2);
-      if (far > r + 1e-6) notes.push('On a round label, the image corners fall outside the circle and will be cut off. Keep text and logos inside the circle.');
+    const x=p.x-r,y=p.y-r,X=x+p.pw,Y=y+p.ph;
+    return quadrant(X,Y)-quadrant(x,Y)-quadrant(X,y)+quadrant(x,y);
+  }
+
+  function compare(ppi,keep,L) {
+    const description = ppi+' PPI · '+percent(keep)+' visible · '+zoom.value+'% zoom · '+num(L.w,3)+' × '+num(L.h,3)+' in';
+    if (!baseline) {
+      const copy=document.createElement('canvas');
+      copy.width=view.width; copy.height=view.height;
+      copy.getContext('2d').drawImage(view,0,0);
+      baseline={copy,description,ppi};
     }
-    if (zoom.value > 100) notes.push('Zooming in to ' + zoom.value + '% spreads the same pixels over a larger area, which lowers the effective PPI.');
-    const box = $('warnings'); box.replaceChildren();
-    for (const n of notes) { const li = document.createElement('li'); li.textContent = n; box.append(li); }
-    box.hidden = !notes.length;
+    for (const [id,source] of [['saved',baseline.copy],['current',view]]) {
+      $(id).width=source.width; $(id).height=source.height;
+      $(id).getContext('2d').drawImage(source,0,0);
+    }
+    $('before').textContent='Before · '+baseline.description;
+    $('after').textContent='After · '+description;
+    const change=ppi-baseline.ppi;
+    $('delta').textContent=change ? (change>0?'+':'')+change+' PPI from the starting layout.' : 'Effective PPI is unchanged.';
   }
 
   const view = $('label-view'), detail = $('detail-view'), original = $('original-view');
@@ -193,7 +275,7 @@
   }
   function draw(p, L, ok) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const css = view.parentElement.clientWidth || 320, cssH = Math.round(css * .62);
+    const css = view.clientWidth || 320, cssH = Math.round(css * .62);
     view.width = Math.round(css * dpr); view.height = Math.round(cssH * dpr);
     view.style.height = cssH + 'px';
     const g = view.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
@@ -203,11 +285,9 @@
     if (p) {
       const q = Math.min(original.width / p.iw, original.height / p.ih), qx = (original.width - p.iw * q) / 2, qy = (original.height - p.ih * q) / 2;
       og.imageSmoothingQuality = 'high'; og.drawImage(image, qx, qy, p.iw * q, p.ih * q);
-      // Outline the part of the source that lands inside the label rectangle.
-      const sx = Math.max(0, -p.x) / p.s, sy = Math.max(0, -p.y) / p.s;
-      const sw = Math.min(p.iw - sx, L.w / p.s), sh = Math.min(p.ih - sy, L.h / p.s);
-      og.setLineDash([6, 4]); og.lineWidth = 2; og.strokeStyle = '#a46732';
-      og.strokeRect(qx + sx * q + 1, qy + sy * q + 1, Math.max(0, sw * q - 2), Math.max(0, sh * q - 2)); og.setLineDash([]);
+      og.save(); og.beginPath(); og.rect(qx,qy,p.iw*q,p.ih*q); og.clip();
+      og.setLineDash([6,4]); og.lineWidth=2; og.strokeStyle='#a46732';
+      shape(og,L,qx-p.x*q/p.s,qy-p.y*q/p.s,q/p.s); og.stroke(); og.restore();
     }
     const dg = detail.getContext('2d');
     dg.fillStyle = '#ffffff'; dg.fillRect(0, 0, detail.width, detail.height);
@@ -247,14 +327,31 @@
   };
   stock.onchange = () => { showSize(); update(); };
   for (const el of [wIn, hIn, fit, zoom, panX, panY, $('pixels')]) el.oninput = el.onchange = update;
-  $('sample').onclick = sample;
+  $('sample').onclick = () => sample();
+  for (const id of ['5160','5163','22806','22807']) $('try-'+id).onclick = () => sample(id);
+  $('pin').onclick = () => { baseline = null; update(); };
   $('center').onclick = () => { resetCrop(); update(); };
   $('reset').onclick = () => {
+    revision++; baseline = null; $('pixels').checked = false;
     if (url) URL.revokeObjectURL(url);
     url = ''; image = null; name = ''; tagDpi = ''; $('file').value = ''; $('error').textContent = '';
-    stock.value = '5160'; unit.value = 'in'; fit.value = 'cover'; resetCrop(); showSize(); update(); $('file').focus();
+    stock.value = '5160'; lastUnit = unit.value = 'in'; fit.value = 'cover'; resetCrop(); showSize(); update(); $('file').focus();
   };
   let wait; window.addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(update, 120); });
   stock.value = '5160'; showSize();
+  function renderText() {
+    const word = $('test-word').value.trim() || 'Batch 07';
+    for (const canvas of [$('low'), $('high')]) {
+      const g = canvas.getContext('2d');
+      g.setTransform(canvas.width / 300,0,0,canvas.width / 300,0,0);
+      g.fillStyle='#fff4d6'; g.fillRect(0,0,300,120);
+      g.textAlign='center'; g.textBaseline='middle';
+      g.fillStyle='#193f35'; g.font='bold 54px Georgia';
+      g.fillText(word,150,60,272);
+    }
+  }
+  $('test-word').oninput = renderText;
+  $('type-test').hidden = false;
+  renderText();
   $('checker').hidden = false; update();
 })();
