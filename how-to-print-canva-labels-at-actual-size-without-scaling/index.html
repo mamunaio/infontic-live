@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Canva Labels at Actual Size Without Scaling</title>
+<meta name="description" content="Check a Canva PDF for Letter or A4, compare Avery cut lines at 95%, 97% and 100%, then print labels at actual size. Free browser-based PDF size checker.">
+<link rel="canonical" href="https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Canva Labels at Actual Size Without Scaling">
+<meta property="og:description" content="Compare PDF dimensions, paper and Avery cut lines before you print.">
+<meta property="og:url" content="https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/"><meta property="og:image" content="https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/scale.png">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="checker.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Print Canva Labels at Actual Size Without Scaling", "url": "https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/", "mainEntityOfPage": "https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/", "image": "https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/scale.png", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "datePublished": "2026-12-17", "dateModified": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "Canva Printing Guides", "item": "https://infontic.com/canva-printing-guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Print Canva Labels at Actual Size Without Scaling", "item": "https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free PDF Print Size Checker", "url": "https://infontic.com/how-to-print-canva-labels-at-actual-size-without-scaling/#checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="module" src="checker.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/canva-printing-guides/">Canva Printing Guides</a>
+<h1>How to Print Canva Labels at Actual Size Without Scaling</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">For a full US Letter sheet of Canva labels, export a PDF Print file at 8.5 × 11 inches. Open it in Acrobat, choose Letter paper and select <strong>Actual size</strong>. Print one page on plain paper first.</p>
+<nav aria-label="On this page"><a href="#checker">Check a PDF</a><a href="#steps">Print settings</a><a href="#measure">Ruler test</a><a href="#faq">FAQ</a></nav>
+<section id="checker"><h2>Free PDF Print Size Checker</h2>
+<p>Choose the paper in your tray and the label number on your pack. For A4, select General paper check. Start with the numbered sample or drop in your own PDF. Your file stays in this browser.</p>
+<noscript>Enable JavaScript to inspect a PDF or follow the manual steps below.</noscript>
+<div class="tool">
+<div class="controls">
+<label id="drop">Choose or drop a PDF<input type="file" id="file" accept=".pdf,application/pdf"><small>One file · up to 25 MB and 100 pages</small></label>
+<div class="buttons"><button id="sample">Try sample PDF</button><button id="reset">Reset</button></div>
+<div id="message" role="status"></div>
+<label>Paper in printer<select id="paper"><option value="Letter">US Letter · 8.5 × 11 in</option><option value="A4">A4 · 210 × 297 mm</option></select></label>
+<label>Label layout<select id="stock"><option value="">General paper check</option></select></label>
+<label class="tick"><input id="overlay" type="checkbox" checked> Show Avery cut lines</label>
+<label for="scale">Simulated print scale <output id="rate">100%</output></label>
+<input type="range" id="scale" min="50" max="120" value="100">
+<div class="buttons"><button data-rate="95">95%</button><button data-rate="97">97%</button><button data-rate="100">100%</button></div>
+<div id="status" aria-live="polite"><strong id="verdict"></strong><div id="advice"></div></div>
+</div>
+<div class="preview">
+<strong id="which"></strong><div id="summary" role="status"></div>
+<div id="pager" hidden><button id="prev" aria-label="Previous page">←</button><span id="page"></span><button id="next" aria-label="Next page">→</button></div>
+<div id="frame"><canvas id="sheet"></canvas></div>
+<small id="legend"></small>
+<label>Preview zoom<select id="zoom"><option value="100">Whole sheet</option><option value="150">150% view</option><option value="200">200% view</option></select></label>
+</div>
+<dl><div><dt>PDF page · <span id="format"></span></dt><dd id="size"></dd></div><div><dt>Scaled page before clipping</dt><dd id="scaled"></dd></div></dl></div>
+<p><small>This centered simulation uses the visible PDF page, including rotation. Letter and A4 detection allow 1 PDF point (about 0.35 mm) per dimension. Preview zoom changes only the screen view. The checker cannot read your printer settings, verify each label automatically or predict hardware margins. Some fonts and images may render differently. Check the original PDF before printing.</small></p>
+</section>
+<section id="steps"><h2>From Canva to a full sheet</h2>
+<ol>
+<li><strong>Check what you designed.</strong> A 2 × 2-inch PDF prints one square at actual size. To print twelve, place the design on a full sheet first. For Avery 22806, export the square as a PNG and use the <a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/">Canva sheet generator</a>.</li>
+<li><strong>Export the page.</strong> For labels already positioned on a full sheet, choose Share → Download → PDF Print in Canva. Leave crop marks and bleed off for this workflow. Extra space around the page can move the grid. Check the downloaded file above.</li>
+<li><strong>Match the paper.</strong> In Acrobat, open Print and check the paper size in Page Setup or printer Properties. Choose the size printed on the pack. A4 is narrower and taller than Letter. If the PDF and pack differ, rebuild on the correct template before printing.</li>
+<li><strong>Keep the scale.</strong> Under Page Sizing &amp; Handling, select Size → Actual size. If the dialog only offers a scale field, enter 100%. Choose one page per sheet. Turn off any second fit or enlargement option in the printer driver.</li>
+<li><strong>Print page one on plain paper.</strong> Place it behind an unused label sheet and hold both up to light. Compare opposite corners and the center. If they agree, use the media setting recommended for your label stock.</li></ol>
+<p>See <a href="https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/page-size.html">Adobe’s page sizing options</a> and <a href="https://www.avery.com/help/article/recommended-printer-settings-specific-printer-settings">Avery’s printer settings</a>. Actual size preserves dimensions even when the printer clips the edge of the page.</p></section>
+<section id="measure"><h2>Measure the gap between two rows</h2>
+<p>Download the <a href="/downloads/avery-address-labels-alignment.pdf">numbered 5160 alignment PDF</a>. On plain paper, measure from the top edge of the first row to the top edge of the tenth row in the same column. There are nine one-inch intervals. Measuring across all nine makes small errors easier to see.</p>
+<img src="scale.png" alt="Nine row intervals measure 8.55 inches at 95%, 8.73 inches at 97% and 9 inches at 100%." width="1200" height="630" loading="lazy">
+<p>For example, 8.73 ÷ 9 × 100 = 97%. The rows have lost 0.27 inch (6.86 mm) of spacing across the sheet. With a centered print, the top and bottom rows move toward each other. Look at both ends before moving the design.</p>
+<p>If the distance measures 9 inches but every row sits too far left, keep the scale at 100%. Use the <a href="/how-to-fix-canva-label-printing-alignment/">alignment guide</a> to separate a layout offset from a feed problem. If only the lettering looks soft, try the <a href="/how-to-fix-blurry-canva-labels-when-printing/">image resolution checker</a>.</p></section>
+<section id="faq"><h2>Common printing questions</h2>
+<h3>Why does Fit change a Letter PDF on Letter paper?</h3><p>Fit uses the printer’s printable area. A printer that leaves a narrow unprintable strip may reduce the whole page to keep its edges inside that area.</p>
+<h3>Can the PDF pass and still miss the labels?</h3><p>Yes. A 30-label address grid and a 10-label shipping grid can both use Letter paper. Pick the product number and compare the dashed lines with the content. Use the <a href="/print-avery-labels-from-canva/#templates">template finder</a> if you started with a different layout.</p>
+<h3>What if my PDF contains different page sizes?</h3><p>Use the page arrows to find the odd page. A small logo page may have been included with your full sheets. Export just the full sheets or print matching pages in separate batches.</p>
+<h3>Can I print from the preview?</h3><p>Print the downloaded PDF in your PDF reader. This preview illustrates placement and does not modify the document. All examples here are digital simulations.</p></section>
+<p>PDF preview powered by Mozilla PDF.js 6.5.438 · <a href="pdfjs-license.txt">Apache License 2.0</a></p>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
