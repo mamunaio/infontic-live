@@ -1,0 +1,28 @@
+#sheet-tool{background:#edf1e6;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,24px);display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin:20px 0}
+#sheet-tool[hidden]{display:none}
+#sheet-tool>div{min-width:0}
+#sheet-tool label{display:block;font-size:15px;font-weight:600;margin:0 0 12px}
+#sheet-tool :is(select,input,button){font:inherit;font-size:16px;color:var(--ink);accent-color:var(--green);cursor:pointer}
+#sheet-tool :is(select,button){background:white;border:1px solid #93a396;border-radius:7px;padding:9px;min-height:44px}
+#sheet-tool :is(input,select){display:block;width:100%;min-width:0;margin:4px 0 0;font-weight:400}
+#sheet-tool input[type=file]{font-size:14px;overflow:hidden}
+#sheet-tool input::file-selector-button{border:none;border-radius:6px;background:#214d39;color:white;padding:12px;cursor:pointer}
+#sheet-tool button{font-size:14px;font-weight:600}
+#sheet-tool button:hover,#sheet-tool #make-pdf{background:var(--green);color:white}
+#sheet-tool #make-pdf{width:100%;font-size:17px;padding:12px;margin:12px 0 8px}
+#sheet-tool #make-pdf:disabled{opacity:.55;cursor:default}
+#sheet-tool :focus-visible{outline:3px solid #a46732;outline-offset:3px}
+#sheet-tool output{float:right;color:var(--green)}
+#sheet-tool .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#sheet-tool .stage{display:grid;place-items:center;padding:12px 0}
+#sheet-tool canvas{display:block;height:auto;max-width:100%}
+#sheet-tool #tile{width:72%;filter:drop-shadow(0 2px 3px #15352924)}
+#sheet-tool #sheet{width:100%;box-shadow:0 4px 12px #15352920;margin:12px auto}
+#sheet-tool p{margin:6px 0 12px;line-height:1.45;font-size:14px}
+#sheet-tool #range-note{font-size:16px;color:var(--green);font-weight:700}
+#sheet-tool :is(.caution,#error){color:#922f14;font-weight:600}
+#sheet-tool #error:empty{display:none}
+#sheet-tool .preview{text-align:center}
+#sheet-tool small{display:block;color:var(--muted)}
+@media(max-width:680px){#sheet-tool{grid-template-columns:1fr;gap:16px}#sheet-tool #sheet{max-width:340px}#sheet-tool #tile{max-width:210px}}
+@media print{#sheet-tool{display:none}}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Multiple Copies of One Canva Design on Avery Labels | Paper &amp; Batch</title>
+<meta name="description" content="Repeat one PNG or JPG on Avery 5160, 5163, 22806 or 22807 labels. Choose copies and a starting position, preview the sheet and download a free US Letter PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/">
+<meta property="og:title" content="How to Print Multiple Copies of One Canva Design on Avery Labels"><meta property="og:type" content="article">
+<meta property="og:description" content="Repeat one PNG or JPG on Avery 5160, 5163, 22806 or 22807 labels. Choose copies and a starting position, preview the sheet and download a free US Letter PDF."><meta property="og:url" content="https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/">
+<meta property="og:image" content="https://infontic.com/previews/canva-sheet-generator.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Print Multiple Copies of One Canva Design on Avery Labels", "description": "Repeat one PNG or JPG on Avery 5160, 5163, 22806 or 22807 labels. Choose copies and a starting position, preview the sheet and download a free US Letter PDF.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/", "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "@id": "https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#article", "url": "https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "image": "https://infontic.com/previews/canva-sheet-generator.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canva to Avery Label Sheet Generator", "url": "https://infontic.com/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Repeat one PNG or JPG on Avery 5160, 5163, 22806 or 22807 labels. Choose copies and a starting position, preview the sheet and download a free US Letter PDF."}</script>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="generator.css">
+<link rel="icon" href="/favicon.png" type="image/png"><script defer src="generator.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All guides</a><h1>How to Print Multiple Copies of One Canva Design on Avery Labels</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">Download one label design from Canva as a PNG or JPG. Choose your Avery sheet below, add the image once and select how many copies to print. The generator places them on one US Letter PDF. You can leave the first few positions blank without moving the artwork by hand.</p>
+<nav aria-label="Article contents"><a href="#generator">Make a sheet</a><a href="#prepare">Canva sizes</a><a href="#example">Seven-copy example</a><a href="#print">Print settings</a></nav>
+<section id="generator"><h2>Canva to Avery Label Sheet Generator</h2>
+<p>Try the sample or choose your own image. The file stays in this browser. Each download makes one 8½ × 11-inch page. Use a single design without crop marks or a full-sheet grid.</p>
+<noscript>Enable JavaScript for the generator or <a href="/print-avery-labels-from-canva/#avery-import">repeat one design in Avery Design &amp; Print</a>.</noscript>
+<div id="sheet-tool" hidden>
+<div>
+<label>1. Avery product number<select id="product">
+<option value="5160">5160 · 30 address labels</option>
+<option value="5163">5163 · 10 shipping labels</option>
+<option value="22806">22806 · 12 squares</option>
+<option value="22807" selected>22807 · 12 circles</option>
+</select></label>
+<label>2. One PNG or JPG (up to 20 MB)<input id="artwork" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"></label>
+<small id="source-info">Sample design · 1200 × 1200 px</small>
+<p role="alert" id="error"></p>
+<div class="stage"><canvas id="tile" aria-label="Single label with the selected crop"></canvas></div>
+<label>Image fit<select id="fit"><option value="contain">Fit inside the box</option><option value="cover">Fill the box and crop</option></select></label>
+<label>Zoom <output id="zoom-value" for="zoom"></output><input id="zoom" type="range" min="25" max="250" value="100"></label>
+<label>Left / right <output id="horizontal-value" for="horizontal"></output><input id="horizontal" type="range" min="-45" max="45" value="0"></label>
+<label>Up / down <output id="vertical-value" for="vertical"></output><input id="vertical" type="range" min="-45" max="45" value="0"></label>
+<div class="pair"><button id="center-art" type="button">Reset crop</button><button id="sample-art" type="button">Use sample</button></div>
+<p id="quality" role="status"></p><p id="cut-note"></p>
+</div>
+<div class="preview">
+<div class="pair"><label>3. Start at<select id="first"></select></label><label>Copies<select id="copies"></select></label></div>
+<p id="range-note" role="status"></p>
+<canvas id="sheet" width="1224" height="1584" aria-label="US Letter sheet preview"></canvas>
+<small>Count from the top left, across each row. Gray numbers mark empty positions. Numbers and outlines stay off the PDF.</small>
+<button id="make-pdf" type="button">Download US Letter PDF</button>
+<a id="proof-link" href="/downloads/avery-22807-alignment.pdf" download>Download alignment test</a>
+</div></div>
+<p>Choose <strong>Fit</strong> to preserve the full rectangle or <strong>Fill</strong> to remove white bands by trimming the edges. A circle still cuts off the corners of a square image. Use the zoom slider to leave space around important text. The PDF uses a white background and ends at the label boundary, with no extra bleed.</p></section>
+<section id="prepare"><h2>Export one design from Canva</h2>
+<ol>
+<li>Open the page containing one finished label. If you have several designs, select just the page you want to repeat. If you upload a whole sheet, each label will contain a tiny copy of that sheet.</li>
+<li>Choose <strong>Share → Download</strong>. Use PNG for lettering and logos or JPG for a photograph. Check the pixel dimensions of the downloaded image. See <a href="https://www.canva.com/help/download-file-types/">Canva’s file type guide</a>.</li>
+<li>Match the number on the pack to the table. The last column gives a starting size for about 300 pixels per inch at 100% zoom. The generator checks your image again after you zoom. It accepts still images up to 40 megapixels and renders each label at 432 pixels per inch. The source resolution determines how much detail survives.</li>
+</ol>
+<table><thead><tr><th scope="col">Avery</th><th scope="col">One label</th><th scope="col">Image pixels</th></tr></thead>
+<tbody>
+<tr><td><a href="/avery-5160-canva-template/">5160</a></td><td>2⅝ × 1 in</td><td>788 × 300</td></tr>
+<tr><td><a href="/avery-5163-8163-canva-template/">5163</a></td><td>4 × 2 in</td><td>1200 × 600</td></tr>
+<tr><td><a href="/avery-22806-canva-template/">22806</a></td><td>2 in square</td><td>600 × 600</td></tr>
+<tr><td><a href="/avery-22807-canva-template/">22807</a></td><td>2 in round</td><td>600 × 600</td></tr>
+</tbody></table>
+<p>A 600 × 600 PNG fills a two-inch square at 300 ppi. At 150% zoom, the image spans three inches before cropping, so you get 200 ppi. Export a larger original or reduce the zoom if you see a low-resolution warning. Enlarging an already blurry screenshot cannot recover the missing detail.</p></section>
+<section id="example"><h2>Example: seven round jar labels, starting at position 4</h2>
+<p>Choose 22807 and keep the sample lemon design. Set <strong>Start at</strong> to 4 and <strong>Copies</strong> to 7. On this three-column sheet, the first row stays blank. Rows two and three contain three designs each, and the last row has one on the left. Positions 11 and 12 stay blank.</p>
+<figure style="margin:24px auto;text-align:center"><img src="/previews/canva-sheet-generator.png" width="306" height="396" loading="lazy" style="border:1px solid var(--line)" alt="Seven lemon marmalade stickers in positions 4 through 10, leaving the first row and last two circles empty"><figcaption>Sheet preview with seven copies. The five numbered circles print blank.</figcaption></figure>
+<p>Starting at 4 leaves room for nine copies. For ten copies on a fresh sheet, start at 1. For more than 12, print full sheets and make a second PDF for the remainder. The starting position controls placement only. Use fresh stock for each pass and follow the feed instructions on the package.</p>
+<p>Want to make your own example? <a href="/how-to-make-avery-labels-in-canva/#preview">Save a square pantry label PNG</a> and try it here. If each label needs a different address, use the <a href="/avery-5160-canva-template/#bulk-maker">CSV label maker</a> instead.</p></section>
+<section id="print"><h2>Print the PDF at actual size</h2>
+<p>Open the downloaded PDF. Set the paper to US Letter, portrait, and the scale to 100% or Actual Size. Print one copy on plain paper. The print dialog’s copy count repeats the entire sheet, so selecting seven there would give you 49 designs in the example above.</p>
+<p>Hold the proof against the unused sheet and compare the corners and center. Use the matching alignment test in the generator if a white background makes the edges hard to see. If the last row drifts, <a href="/avery-labels-not-lining-up/">check the scaling and paper settings</a> before loading stock.</p>
+<p>For edge-to-edge artwork that needs bleed, use the product’s bleed guides in <a href="/print-avery-labels-from-canva/#avery-import">Avery Design &amp; Print</a>. For a design you can edit box by box, <a href="/how-to-upload-avery-templates-to-canva/">import a full-sheet PPTX into Canva</a>.</p>
+<p>Official Avery layouts · <a href="https://www.avery.com/templates/5160">5160</a> · <a href="https://www.avery.com/templates/5163">5163</a> · <a href="https://www.avery.com/templates/22806">22806</a> · <a href="https://www.avery.com/templates/22807">22807</a></p></section>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
