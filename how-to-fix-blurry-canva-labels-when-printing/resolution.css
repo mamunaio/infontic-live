@@ -1,0 +1,50 @@
+#checker{margin:26px 0 18px}
+#checker .lab{display:grid;grid-template-columns:1fr 1.08fr;border:1px solid var(--line);border-radius:16px;background:#fffef9;overflow:hidden}
+#checker .lab>div{min-width:0;padding:clamp(14px,2.3vw,24px)}
+#checker .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#checker label{display:block;min-width:0;font-size:14px;font-weight:700}
+#checker :is(input,select,button){line-height:1.35;font-family:inherit;font-size:16px;color:var(--ink);border-radius:7px;padding:10px;background:white;border:1px solid #85988b;min-height:44px}
+#checker :is(input[type=number],select){display:block;width:100%;margin:5px 0 13px;font-weight:400}
+#checker input[type=range]{display:block;width:100%;margin:2px 0 10px;padding:0;min-height:32px;border:0;background:none;accent-color:var(--green)}
+#checker input[type=checkbox]{min-height:0;width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px;accent-color:var(--green)}
+#checker output{font-weight:400;color:var(--muted)}
+#checker button{cursor:pointer;background:var(--green);color:white;font-weight:600;padding:8px 14px;margin:0 8px 8px 0}
+#checker button:hover{background:#142e23}
+#checker button.quiet{background:white;color:var(--green);border-color:var(--green)}
+#checker button.quiet:hover{background:var(--mint)}
+#checker button:disabled{opacity:.5;cursor:default}
+#checker :focus-visible{outline:3px solid #ae6725;outline-offset:3px}
+#checker small{display:block;margin-bottom:12px;line-height:1.5;color:var(--muted)}
+#drop{display:block;border:2px dashed #85988b;border-radius:12px;padding:16px;margin-bottom:10px;background:#f6f8f1;text-align:center}
+#drop.over{border-color:var(--green);background:var(--mint)}
+#drop strong{display:block;font-size:1.05rem;color:var(--green)}
+#drop input{display:block;width:100%;margin:10px 0 0;font-size:15px;background:white}
+#error,#size-error{color:#903715;margin:0 0 10px;font-weight:600;font-size:15px}
+#error:empty,#size-error:empty{display:none}
+#checker .out{background:#e8efe1}
+#label-view{display:block;width:100%;border-radius:10px}
+#empty{text-align:center;color:var(--muted);margin:14px 0}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+#ppi{font:3.2rem/1 "Instrument Serif",Georgia,serif;color:var(--ink)}
+.score span{font-weight:600}
+.grade{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:14px}
+.grade.good{background:#cfe3cf;color:#1c4a2d}.grade.fair{background:#f3e3b5;color:#5c4308}
+.grade.low{background:#f5d4bd;color:#7a3410}.grade.poor{background:#f1c2b8;color:#7d1d0e}
+#advice{margin:8px 0 12px;font-size:15px}
+#warnings{margin:0 0 12px;padding:10px 12px 10px 30px;background:#fff7e6;border-left:4px solid #b7791f;font-size:15px}
+#warnings li+li{margin-top:6px}
+#checker dl{margin:0;font-size:14px}
+#checker dl div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-top:1px solid #bfd1bb;padding:6px 0}
+#checker dt{color:var(--muted)}#checker dd{margin:0;font-weight:700;text-align:right}
+#tag{font-size:14px;color:var(--muted);margin:8px 0 0}
+#tag:empty{display:none}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.compare figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.compare canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid #bfd1bb;background:white;margin-bottom:4px}
+.post table{font-size:15px;margin:10px 0 18px}
+.post th,.post td{vertical-align:top}
+.table-wrap{overflow-x:auto}
+.post dl.faq dt{font-weight:700;margin-top:16px}
+.post dl.faq dd{margin:4px 0 0}
+@media(max-width:760px){#checker .lab{grid-template-columns:1fr}}
+@media(max-width:400px){#checker .pair{grid-template-columns:1fr;gap:0}.compare{grid-template-columns:1fr}}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix Blurry Canva Labels When Printing | Paper &amp; Batch</title>
+<meta name="description" content="Check if a Canva PNG or JPG has enough pixels for Avery 5160, 5163, 22806 or 22807 labels. Find effective PPI, cropping and 300 PPI target sizes.">
+<link rel="canonical" href="https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/">
+<meta property="og:title" content="How to Fix Blurry Canva Labels When Printing"><meta property="og:type" content="article">
+<meta property="og:description" content="Check if a Canva PNG or JPG has enough pixels for Avery 5160, 5163, 22806 or 22807 labels. Find effective PPI, cropping and 300 PPI target sizes."><meta property="og:url" content="https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/">
+<meta property="og:image" content="https://infontic.com/previews/avery-22807-canva-template.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Fix Blurry Canva Labels When Printing", "description": "Check if a Canva PNG or JPG has enough pixels for Avery 5160, 5163, 22806 or 22807 labels. Find effective PPI, cropping and 300 PPI target sizes.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/", "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "@id": "https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/#article", "url": "https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "image": "https://infontic.com/previews/avery-22807-canva-template.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "Canva Printing Guides", "item": "https://infontic.com/canva-printing-guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Fix Blurry Canva Labels When Printing", "item": "https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Image Resolution Checker for Label Printing", "url": "https://infontic.com/how-to-fix-blurry-canva-labels-when-printing/#resolution-tool", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript. Images are processed in the browser and are not uploaded.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Find the effective PPI of a PNG or JPG on an Avery or custom label, including fit, zoom and cropping, and get 300 PPI target pixel sizes."}</script>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="resolution.css">
+<link rel="icon" href="/favicon.png" type="image/png"><script defer src="resolution.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All guides</a> · <a href="/canva-printing-guides/">Canva Printing Guides</a><h1>How to Fix Blurry Canva Labels When Printing</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">A label that looks crisp in Canva can print soft because the screen and the paper ask different things of the same pixels. Check how many pixels your image supplies for each printed inch, then fix the source, the export or the size.</p>
+<nav aria-label="Article contents"><a href="#resolution-tool">Resolution checker</a><a href="#why">Why labels blur</a><a href="#formats">File types</a><a href="#ppi-dpi">PPI vs. DPI</a><a href="#examples">Avery examples</a><a href="#logos">Fix a logo</a><a href="#troubleshooting">Troubleshooting</a><a href="#faq">FAQ</a></nav>
+<section id="resolution-tool"><h2>Free Image Resolution Checker for Label Printing</h2>
+<p>Add a PNG or JPG and choose the label. The checker finds the effective PPI after fitting, zooming and cropping. Your image is processed in this browser and is never uploaded.</p>
+<noscript><p>Enable JavaScript to use the checker. To work it out by hand, divide the image width in pixels by the printed width in inches.</p></noscript>
+<div id="checker" hidden>
+<div class="lab">
+<div>
+<label id="drop">
+<strong>Drop a PNG or JPG here</strong>or choose a file (up to 20 MB, 40 megapixels)
+<input id="file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"></label>
+<p id="error" role="alert"></p>
+<button type="button" id="sample" class="quiet">Try a 400 × 400 px sample</button><button type="button" id="reset" class="quiet">Reset</button>
+<label>Label size<select id="stock"></select></label>
+<div id="custom-size">
+<label>Units<select id="unit"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label>
+<div class="pair"><label>Width<input id="label-w" type="number" min="0.1" max="508" step="any"></label><label>Height<input id="label-h" type="number" min="0.1" max="508" step="any"></label></div>
+</div>
+<p id="size-error" role="alert"></p>
+<label>Image fit<select id="fit"><option value="cover">Fill the label and crop</option><option value="contain">Fit the whole image</option></select></label>
+<label for="zoom">Zoom <output id="zoom-value" for="zoom"></output></label><input id="zoom" type="range" min="50" max="300" step="1" value="100">
+<label for="pan-x">Left / right <output id="pan-x-value" for="pan-x"></output></label><input id="pan-x" type="range" min="-100" max="100" step="5" value="0">
+<label for="pan-y">Up / down <output id="pan-y-value" for="pan-y"></output></label><input id="pan-y" type="range" min="-100" max="100" step="5" value="0">
+<button type="button" id="center" class="quiet">Reset crop</button>
+<small>Avery sizes come from the alignment sheets used across this site. Fit and zoom match how the image sits on the label. They do not change the file.</small>
+</div>
+<div class="out">
+<canvas id="label-view" aria-label="Label outline with the image placed inside. Faded areas are cropped."></canvas>
+<p id="empty">Add an image or try the sample to see the effective PPI.</p>
+<div id="report" aria-live="polite">
+<div class="score"><strong id="ppi"></strong><span>effective PPI</span><span id="grade" class="grade"></span></div>
+<p id="advice"></p>
+<ul id="warnings" hidden></ul>
+<dl>
+<div><dt>Image</dt><dd id="source"></dd></div>
+<div><dt>Label</dt><dd id="label-size"></dd></div>
+<div><dt>Printed image size</dt><dd id="printed"></dd></div>
+<div><dt>Part on the label</dt><dd id="visible"></dd></div>
+<div><dt>Source for 300 PPI at this crop</dt><dd id="needed"></dd></div>
+<div><dt>Label at 300 PPI</dt><dd id="target"></dd></div>
+<div><dt>With 1/16-inch bleed per side</dt><dd id="bleed"></dd></div>
+</dl>
+<p id="tag"></p>
+<div class="compare">
+<figure><canvas id="original-view" width="360" height="360" aria-label="Original image"></canvas><figcaption>Original image · dashed box lands on the label</figcaption></figure>
+<figure><canvas id="detail-view" width="360" height="360" aria-label="Enlarged 0.4-inch area from the label center"></canvas><figcaption>Simulated print detail · 0.4 in square</figcaption></figure>
+</div>
+<label><input type="checkbox" id="pixels">Show individual pixels</label>
+<small>Digital simulation, not a print test. The detail view enlarges the dashed square from the center of the label. It shows how many source pixels cover that area. It cannot show ink spread, paper texture or printer settings.</small>
+</div>
+</div></div></div>
+<p>The PPI result describes the image data only. It cannot tell whether a file was enlarged before you exported it, so an upscaled screenshot can pass the number and still print soft.</p></section>
+<section id="why"><h2>Why Canva labels print blurry</h2>
+<p>Every raster image has a fixed number of pixels. When you print it, those pixels are spread across the label. A 600-pixel-wide image on a 2-inch label gets 300 pixels per inch. On a 4-inch label, the same file gets 150. On screen, Canva shows the design at whatever zoom you choose, so a thin image can look fine until it is spread across paper.</p>
+<p>Canva’s help article on <a href="https://www.canva.com/help/print-looks-blurry/">blurry printed designs</a> names low-resolution photos as the most common cause and says enlarging a low-resolution image makes blur more noticeable. It recommends 300 DPI and notes that many images from the internet are only 72 DPI. Common label-specific causes:</p>
+<ul>
+<li><strong>A small logo stretched to fit.</strong> A logo copied from a website or email signature often has only a few hundred pixels.</li>
+<li><strong>Cropping inside Canva.</strong> Cropping keeps only part of the image, so fewer pixels cover the label.</li>
+<li><strong>A small export size.</strong> A PNG or JPG download has a fixed pixel size. If you place it in another layout, that size sets the limit.</li>
+<li><strong>Heavy JPG compression.</strong> Compression adds blocky artifacts around text and sharp edges.</li>
+<li><strong>Printer scaling.</strong> Fit to page or borderless enlargement makes the whole sheet larger, which also lowers effective PPI. See the <a href="/how-to-fix-canva-label-printing-alignment/">Canva label printing alignment guide</a> to check the scale.</li>
+</ul></section>
+<section id="formats"><h2>PNG, JPG, PDF Print and vector graphics</h2>
+<p>Canva’s <a href="https://www.canva.com/help/download-file-types/">download file type guide</a> lists the options. For labels, they behave like this:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Format</th><th scope="col">What it stores</th><th scope="col">Use it for</th></tr></thead><tbody>
+<tr><td>PNG</td><td>Pixels with lossless compression and optional transparency (transparent PNG is a paid feature in Canva).</td><td>One label design with text, logos or flat colors that you will place in another layout, such as the <a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator">Canva to Avery Label Sheet Generator</a>.</td></tr>
+<tr><td>JPG</td><td>Pixels with lossy compression and a smaller file. Canva describes it as best for photographs.</td><td>Photo-based labels. Choose high quality when the setting is available on your plan.</td></tr>
+<tr><td>PDF Print</td><td>A print file that Canva describes as 300 dpi, with optional bleed, crop marks and color profile settings.</td><td>A full US Letter sheet laid out in Canva. Turn crop marks and bleed off when the sheet already matches the Avery positions.</td></tr>
+<tr><td>PDF Standard</td><td>A smaller PDF that Canva lists at 96 dpi.</td><td>On-screen proofs and sharing, not the final label print.</td></tr>
+<tr><td>SVG</td><td>Vector shapes. Canva says SVG keeps image quality at any size. SVG download is a paid feature.</td><td>Logos and simple graphics you want to reuse at several sizes.</td></tr>
+</tbody></table></div>
+<p>A raster image (PNG or JPG) has a fixed pixel grid. A vector graphic stores lines and curves as math, so the printer draws edges at its own resolution. A PNG or JPG export turns everything, including typed text, into pixels. A PDF can keep text and shapes as outlines, but a photo or pasted logo inside it is still a grid of pixels. To check a PDF, zoom to 400% in a PDF viewer. Vector edges stay smooth, and pixel edges turn blocky.</p></section>
+<section id="ppi-dpi"><h2>PPI vs. printer DPI</h2>
+<p><strong>PPI (pixels per inch)</strong> describes the image: how many source pixels cover one printed inch. <strong>Printer DPI (dots per inch)</strong> describes how finely the printer places ink or toner. Avery’s <a href="https://www.avery.com/help/article/pixel-requirements-for-images">pixel requirements article</a> uses the same distinction.</p>
+<p>A printer advertised at 1200 or 4800 dpi does not add detail to a 150 PPI image. It draws the same 150 pixels per inch more smoothly. To raise PPI, use more pixels or print the image smaller.</p>
+<p>The PPI or DPI value saved inside a PNG or JPG is only a tag. A 600 × 600 px file tagged 72 DPI and the same file tagged 300 DPI give the same result when Canva fits each one to a 2-inch label: 300 PPI. The checker shows the tag when it finds one and ignores it in the calculation.</p>
+<p>Avery’s <a href="https://www.avery.com/help/article/best-image-resolution">image resolution guide</a> gives 150 to 300 PPI as the best range for printing. Its pixel requirements article sets a 200 ppi minimum for its You Print service, with 300 as better. Canva recommends 300 DPI. This page uses 300 PPI as the target and treats lower values as increasing risk, not as a guaranteed result.</p>
+<p><strong>Formula:</strong> effective PPI = image pixels ÷ printed inches. Required pixels = label inches × 300.</p></section>
+<section id="examples"><h2>Worked examples for four Avery labels</h2>
+<p>Sizes are the cut sizes from our alignment files. Pixel targets are rounded up to whole pixels.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Avery</th><th scope="col">Label</th><th scope="col">300 PPI</th><th scope="col">With 1/16″ bleed</th></tr></thead><tbody>
+<tr><td><a href="/avery-5160-canva-template/">5160</a></td><td>2⅝ × 1 in</td><td>788 × 300 px</td><td>825 × 338 px</td></tr>
+<tr><td><a href="/avery-5163-8163-canva-template/">5163</a></td><td>4 × 2 in</td><td>1200 × 600 px</td><td>1238 × 638 px</td></tr>
+<tr><td><a href="/avery-22806-canva-template/">22806</a></td><td>2 in square</td><td>600 × 600 px</td><td>638 × 638 px</td></tr>
+<tr><td><a href="/avery-22807-canva-template/">22807</a></td><td>2 in round</td><td>600 × 600 px</td><td>638 × 638 px</td></tr>
+</tbody></table></div>
+<p>Most of these sheets are printed with a margin, so bleed is optional. Add it only when a background runs to the cut line. For edge-to-edge Avery stock, <a href="/how-to-make-avery-labels-in-canva/">How to Make Avery Labels in Canva</a> covers the 1/16-inch bleed and the safe area for text.</p>
+<h3>Avery 5160: 394 × 150 px address label</h3>
+<p>394 ÷ 2.625 = 150.1 and 150 ÷ 1 = 150. Filling the label uses the smaller value, <strong>150 PPI</strong>. Small address text is where that shows first. Download the design again at twice the size, 788 × 300 px, and the result is 300 PPI.</p>
+<h3>Avery 5163: a 1080 × 1080 px square graphic</h3>
+<p>The label is 4 × 2 inches, a 2:1 shape. <strong>Fill</strong> scales the image to 4 inches wide: 1080 ÷ 4 = <strong>270 PPI</strong>, but only the middle 540 pixels of height fit, so half the image is cropped. <strong>Fit</strong> scales it to 2 inches high: 1080 ÷ 2 = <strong>540 PPI</strong>, with 50% of the label left blank. The better fix is a 4 × 2-inch Canva design exported at 1200 × 600 px.</p>
+<h3>Avery 22806: a 400 × 400 px product label</h3>
+<p>400 ÷ 2 = <strong>200 PPI</strong>. Zooming to 150% to remove a white border spreads the pixels across 3 inches before cropping: 400 ÷ 3 ≈ <strong>133 PPI</strong>. Remove the border in Canva and export at 600 × 600 px, or 638 × 638 px if the background bleeds.</p>
+<h3>Avery 22807: a 1000 × 400 px logo on a round label</h3>
+<p>Fitting the logo’s width to the 2-inch circle gives 1000 ÷ 2 = <strong>500 PPI</strong>, but the 2 × 0.8-inch rectangle has corners about 1.08 inches from the center. The circle’s radius is 1 inch, so the corners are cut off. Set the zoom to 92%, about 1.84 inches wide, to keep the whole rectangle inside: 1000 ÷ 1.84 ≈ <strong>543 PPI</strong>. A logo with a transparent or white background can extend further, so check the visible artwork rather than the file edges.</p>
+<p>To repeat an example, export a test image at that pixel size and add it to the checker. For other label sizes and sheet layouts, use the <a href="/free-label-size-calculator/">Free Label Size Calculator</a>.</p></section>
+<section id="enlarge"><h2>Why enlarging an image loses sharpness</h2>
+<p>When an image is enlarged, software has to invent the pixels in between. Smooth resampling blurs edges, while simple resampling copies pixels and makes visible steps. Either way, no new detail appears.</p>
+<p>The same thing happens when you resize a small upload in Canva, zoom it to crop, or save a 300 × 300 px logo as 1200 × 1200 px in a photo editor. The larger file passes a PPI check, but it still carries the detail of the original 300 pixels. Canva’s help mentions AI Upscale during print proofing for Canva Print orders. That tool creates estimated detail. Check the result closely, especially letters and fine lines.</p></section>
+<section id="logos"><h2>How to fix a low-resolution logo</h2>
+<ol>
+<li><strong>Find the original artwork.</strong> Ask the designer or brand owner for SVG, AI, EPS or PDF files, or a PNG that is at least as large as the 300 PPI target.</li>
+<li><strong>Upload a vector file when you have one.</strong> Canva accepts SVG uploads under 3 MB saved as SVG 1.1. Its <a href="https://www.canva.com/help/upload-formats-requirements/">upload requirements</a> also list preparation steps, such as expanding strokes and text.</li>
+<li><strong>Rebuild a simple logo.</strong> A wordmark or simple badge can often be recreated with Canva text and shapes, which avoids pixel limits. Use the original fonts and colors, and only for artwork you are allowed to use.</li>
+<li><strong>Print it smaller.</strong> If only a small file exists, reduce its size on the label until the checker reaches 300 PPI.</li>
+<li><strong>Export the label once.</strong> Avoid saving a PNG, placing it in a new design and saving again. Each round of resizing or JPG compression can lose detail.</li>
+</ol>
+<p>Then <a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator">repeat one design on an Avery sheet</a> or <a href="/how-to-make-avery-labels-in-canva/#preview">design a round label in Canva</a>. Print a plain-paper proof at Actual Size before using label stock.</p></section>
+<section id="troubleshooting"><h2>Troubleshooting table</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">What to try</th></tr></thead><tbody>
+<tr><td>Only the logo is blurry</td><td>A small logo upload enlarged to fit</td><td>Check its pixels in the checker. Replace it with an SVG or a larger PNG.</td></tr>
+<tr><td>Everything is blurry, including text</td><td>The whole design was saved as a small PNG or JPG, or the print was scaled</td><td>Export at a larger size, or use PDF Print for a full sheet. Print at Actual Size (100%).</td></tr>
+<tr><td>Blocky smudges around letters</td><td>JPG compression</td><td>Use PNG for text and logos, or the highest JPG quality available.</td></tr>
+<tr><td>Edges or words missing</td><td>Fill cropped an image with a different shape</td><td>Match the Canva design to the label proportions, or switch to Fit.</td></tr>
+<tr><td>White bands on two sides</td><td>Fit with an aspect ratio mismatch</td><td>Resize the Canva page to the label size and export again.</td></tr>
+<tr><td>Labels too large or too small</td><td>Printer scaling, not resolution</td><td>Turn off Fit or Shrink and print a test grid. See the <a href="/how-to-fix-canva-label-printing-alignment/#measure">alignment comparison</a>.</td></tr>
+<tr><td>Sharp file, soft print</td><td>Print quality setting, paper type or the printer itself</td><td>Choose a higher quality mode and the right paper type. A PPI check cannot reveal these.</td></tr>
+</tbody></table></div></section>
+<section id="faq"><h2>FAQ</h2>
+<dl class="faq">
+<dt>Does 300 PPI guarantee a sharp label?</dt><dd>No. It means the image supplies enough pixels for the printed size. A blurry photo, heavy compression, enlargement before export, the printer, paper and settings all affect the result. Print a plain-paper proof first.</dd>
+<dt>Should I download PNG or PDF Print from Canva?</dt><dd>For a complete Avery sheet laid out in Canva, use PDF Print. For a single label you will repeat in another tool, use PNG at or above the target size in the table.</dd>
+<dt>My file says 72 DPI. Is that the problem?</dt><dd>Not by itself. The tag does not change how many pixels you have. A 600 × 600 px image covers a 2-inch label at 300 PPI whatever the tag says.</dd>
+<dt>Why does the design look sharp on my screen?</dt><dd>The screen shows it at its own size and zoom. On paper, the pixels are spread across the exact label dimensions.</dd>
+<dt>Can I make a small image sharper by enlarging it?</dt><dd>Enlarging raises the pixel count but not the detail. AI upscaling can estimate detail. Inspect the edges carefully before printing.</dd>
+<dt>Is my image uploaded?</dt><dd>No. The checker reads the file in your browser and draws the previews locally. Nothing is sent to a server.</dd>
+<dt>Did you test these results on a printer?</dt><dd>No. The examples are calculations, and the previews are digital simulations. Results on paper depend on your equipment and stock.</dd>
+</dl>
+<p>More help: <a href="/canva-printing-guides/">Canva Printing Guides</a> · <a href="/free-label-size-calculator/">Free Label Size Calculator</a> · <a href="/how-to-make-avery-labels-in-canva/">How to Make Avery Labels in Canva</a> · <a href="/how-to-fix-canva-label-printing-alignment/">Canva Label Printing Alignment Guide</a></p></section>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
