@@ -1,0 +1,16 @@
+#merge-tool{background:#eaf0e3;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}
+#merge-tool label{display:block;font-weight:600}
+#merge-tool :is(textarea,button,select){background:white;border:1px solid #849481;border-radius:7px;color:var(--ink);font:inherit;padding:9px 12px}
+#merge-tool :is(textarea,select){display:block;width:100%;margin:6px 0 12px;font-weight:400}
+#merge-tool textarea{white-space:pre;overflow:auto;resize:vertical;tab-size:14;font:16px/1.55 monospace}
+#merge-tool button{cursor:pointer;font-weight:600}
+#merge-tool .controls{display:flex;gap:10px;flex-wrap:wrap}
+#merge-tool #save-merge,#merge-tool button:hover{background:var(--green);color:white}
+#merge-tool #save-merge:disabled{opacity:.55;cursor:default}
+#merge-status{color:var(--green);margin:14px 0;font-weight:600}
+#merge-status.problem{color:#933b18}
+#slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#slots div{background:white;padding:10px;white-space:pre-line;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+#slots b{display:block;color:var(--green);font-size:12px}
+#merge-tool :focus-visible{outline:3px solid #99531e;outline-offset:3px}
+@media(max-width:670px){#slots{grid-template-columns:1fr}#merge-tool button{flex:auto}}

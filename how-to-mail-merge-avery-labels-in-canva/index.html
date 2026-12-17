@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Mail Merge Avery Labels in Canva | Paper &amp; Batch</title>
+<meta name="description" content="Turn an address list into Canva Bulk Create rows. Download a 5160 or 8160 template, match each field and print different addresses on one US Letter sheet.">
+<link rel="canonical" href="https://infontic.com/how-to-mail-merge-avery-labels-in-canva/">
+<meta property="og:title" content="How to Mail Merge Avery Labels in Canva"><meta property="og:type" content="article">
+<meta property="og:description" content="Turn an address list into Canva Bulk Create rows. Download a 5160 or 8160 template, match each field and print different addresses on one US Letter sheet."><meta property="og:url" content="https://infontic.com/how-to-mail-merge-avery-labels-in-canva/">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-fillable-pdf-example.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Mail Merge Avery Labels in Canva", "description": "Turn an address list into Canva Bulk Create rows. Download a 5160 or 8160 template, match each field and print different addresses on one US Letter sheet.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/how-to-mail-merge-avery-labels-in-canva/", "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "@id": "https://infontic.com/how-to-mail-merge-avery-labels-in-canva/#article", "url": "https://infontic.com/how-to-mail-merge-avery-labels-in-canva/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "image": "https://infontic.com/downloads/avery-5160-fillable-pdf-example.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17"}</script>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="merge.css">
+<link rel="icon" href="/favicon.png" type="image/png"><script defer src="/postal-states.js"></script><script defer src="merge.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All guides</a><h1>How to Mail Merge Avery Labels in Canva</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">To mail merge Avery labels in Canva, match a spreadsheet field to each changing text element with Bulk Create. The key is what one spreadsheet row represents. If your Canva page is a full sheet of 30 labels, each row needs to describe a whole sheet.</p>
+<nav aria-label="Article contents"><a href="#choose">Choose a method</a><a href="#prepare">Prepare addresses</a><a href="#converter">Convert a list</a><a href="#connect">Connect fields</a><a href="#proof">Check the result</a></nav>
+<section id="choose"><h2>Do you need Canva for the names or just the artwork?</h2>
+<p>Imagine sending invitations to Jordan, Alex and Taylor. If you link every label on a page to the same Name field, Canva can produce a page of Jordans, a page of Alexes and a page of Taylors. To put all three people across row one, give the three positions different fields.</p>
+<ul>
+<li><strong>Personalized designs in Canva.</strong> Use the sheet converter below if you want to control the type and artwork for each position. This takes more setup and is most useful when you plan to reuse the same layout.</li>
+<li><strong>One logo with a different address on each label.</strong> Create the fixed artwork in Canva and <a href="#avery-merge">merge the original list in Avery Design &amp; Print</a>. This saves you from connecting dozens of fields.</li>
+<li><strong>Just addresses.</strong> Import a standard five-column CSV into the <a href="/avery-5160-canva-template/#bulk-maker">free 5160 and 8160 label maker</a> for up to 30 recipients per PDF. No Canva account is needed.</li>
+<li><strong>One design repeated unchanged.</strong> Use the <a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator">PNG and JPG sheet generator</a>.</li>
+</ul>
+<p>Canva lists Bulk Create for supported desktop plans such as Pro, Business and Education. Check <a href="https://www.canva.com/help/bulk-create/">Canva’s Bulk Create guide</a> for current access. If you cannot find the feature, use the Avery method below.</p></section>
+<section id="prepare"><h2>Start with one recipient per row</h2>
+<p><a class="button" href="/downloads/avery-5160-example.csv" download>Download three sample addresses</a></p>
+<p>Open this fictional list in <a href="/how-to-print-address-labels-from-excel/">Excel</a> or <a href="/how-to-print-address-labels-from-google-sheets/">Google Sheets</a>. Use Name, Street, City, State and ZIP as the five column headings, in that order. Include apartment numbers in Street. Import ZIP as text so Jordan’s <strong>01234</strong> keeps its first digit. If it appears as 1234, check the original value before continuing.</p>
+<p>Copy the five columns including the headers. For the sample, select A1 through E4. Use one line per cell and remove empty rows. Keep the original list for Avery or the PDF label maker.</p></section>
+<section id="converter"><h2>Convert addresses to Canva sheet rows</h2>
+<p>This tool groups US addresses for <strong>Avery 5160 and 8160</strong> in reading order, three across and ten down. It combines city, state and ZIP into one line. The result has 30 groups of three fields, or 90 columns. The first 30 recipients go in the first data row, and recipient 31 starts the next.</p>
+<noscript>Without JavaScript, use the original sample CSV and the Avery instructions below.</noscript>
+<div id="merge-tool" hidden>
+<label for="addresses">Paste cells from Excel or Google Sheets</label>
+<textarea id="addresses" rows="5" wrap="off" autocomplete="off" spellcheck="false" aria-describedby="privacy-note">Name	Street	City	State	ZIP
+Jordan Lee	123 Example St, Apt 4B	Sample City	MA	01234
+Alex Morgan	42 Sample Ave	Example Town	NY	10001
+Taylor Reed	PO Box 204	Sample City	CA	90210</textarea>
+<div class="controls"><button type="button" id="load-example">Load example</button><button type="button" id="clear-list">Clear list</button></div>
+<p id="merge-status" role="status"></p>
+<div id="merge-preview">
+<label>Check the address order<select id="page"></select></label>
+<div id="slots"></div>
+<p>Numbers identify field groups. Only populated positions appear here. This preview shows order, not printed size.</p>
+</div>
+<button type="button" id="save-merge">Download Canva CSV</button>
+<p id="privacy-note"><small>Up to 1,500 recipients. This converter runs in your browser. Uploading the resulting CSV to Canva shares the addresses with Canva. Use the fictional example for practice.</small></p>
+</div>
+<p>Try the example first. The converted CSV contains one data row. Its first three groups should read as follows.</p>
+<ul><li><strong>01 · upper left</strong> — Jordan Lee, including Apt 4B and ZIP 01234.</li><li><strong>02 · upper middle</strong> — Alex Morgan, 42 Sample Ave.</li><li><strong>03 · upper right</strong> — Taylor Reed, PO Box 204.</li></ul>
+<p>The remaining groups are empty. If Canva skips empty columns during import, only match the positions you need. Remove any unused placeholder text. Use the converted CSV only with the full-sheet Canva setup. The original file has one row per person and works with regular mail merge tools.</p></section>
+<section id="connect"><h2>Connect the first three labels in Canva</h2>
+<p>These two versions of our address template have a separate text box for each field. The text in each box matches its CSV header. You still need to connect the fields in Canva.</p>
+<ul><li><a href="/downloads/canva-5160-merge-3.pptx" download>Three-label practice PPTX</a> · nine boxes across the top row. The rest of the page is blank.</li>
+<li><a href="/downloads/canva-5160-merge-30.pptx" download>Full 30-label PPTX</a> · 90 boxes for a complete sheet.</li></ul>
+<ol>
+<li><strong>Open the practice template.</strong> <a href="/how-to-upload-avery-templates-to-canva/#upload">Import the three-label PPTX into Canva</a>. Check for one portrait US Letter page. The text in the upper left should read Name01, Street01 and CityStateZIP01 on separate lines.</li>
+<li><strong>Check the text boxes.</strong> Select Street01. Only that line should be selected. If the entire sheet is a single picture, check that you imported the original PPTX. Work on a copy so you keep a clean template.</li>
+<li><strong>Load the converted file.</strong> In the desktop editor, open Apps → Bulk Create and choose Upload data. Select <em>canva-5160-sheet-rows.csv</em>. Check that the header fields appear and there is one data row for the example.</li>
+<li><strong>Match each box.</strong> Drag a field to the corresponding element, or select the element and use Match data. For the left label, connect <strong>Name01</strong>, <strong>Street01</strong> and <strong>CityStateZIP01</strong>. Use the same three prefixes ending in 02 for the middle and 03 for the right. Check automatic matches individually.</li>
+<li><strong>Preview before generating.</strong> Look for three different names. Jordan’s last line should read “Sample City, MA 01234”. For multiple rows, choose the output that creates one design with multiple pages, then generate it.</li>
+</ol>
+<p><strong>For a full batch,</strong> import the full 30-label PPTX and follow the same pattern through group 30. Position 04 starts the second row. Position 30 is the bottom right. You need 90 separate field connections for a full sheet. Keep a copy of the connected design for future lists.</p></section>
+<section id="avery-merge"><h2>Use Canva artwork with Avery’s mail merge</h2>
+<p>For a mailing with a shared logo, save just the logo as a PNG. Open <a href="https://www.avery.com/templates/5160">Avery 5160</a> or <a href="https://www.avery.com/templates/8160">Avery 8160</a> in Design &amp; Print. In Customize, add the logo in Edit All and leave space beside it for the longest address.</p>
+<ol>
+<li>Choose Import Data → Start Import/Merge. Browse to the <strong>original five-column file</strong>.</li>
+<li>In Choose Fields, exclude the header row. In Arrange Fields, put Name on line one and Street on line two. On line three, insert City, type a comma and space, insert State, then a space and ZIP.</li>
+<li>Finish the merge and check that the first three labels contain different people. Verify the text clears the logo. Review <a href="https://www.avery.com/help/article/design-and-print-online-mail-merge-import-data-from-a-spreadsheet-import-addresses-from-excel-or-numbers">Avery’s mail merge instructions</a> for the field controls.</li>
+</ol></section>
+<section id="proof"><h2>Check the last sheet before printing</h2>
+<p>With 32 addresses, expect two US Letter pages. Page one should end with person 30. Page two should begin with people 31 and 32, with the other 28 positions empty. Check for placeholder names or repeated artwork in unused positions. Clear them on the generated last page before exporting.</p>
+<p>If the same person appears across a row, check the field suffixes. If a long street wraps into the city, <a href="/how-to-upload-avery-templates-to-canva/#font-check">check the text fit</a> and adjust the type without moving the grid.</p>
+<p>In Canva, download the generated pages as PDF Print. For this white address sheet, leave crop marks and bleed off. Print one plain-paper proof at Actual Size, hold it against the stock and <a href="/avery-5160-canva-template/#avery-8160">compare the four corners</a>. Set printer copies to one so each recipient appears only once.</p></section>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
