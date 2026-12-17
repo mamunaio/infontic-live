@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Custom Label Sizes in Word</title>
+<meta name="description" content="Create custom labels in Microsoft Word. Calculate margins, pitch and labels per sheet with a free Word Label Settings Calculator for US Letter and A4.">
+<link rel="canonical" href="https://infontic.com/how-to-create-custom-label-sizes-in-word/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Custom Label Sizes in Word">
+<meta property="og:description" content="Create custom labels in Microsoft Word. Calculate margins, pitch and labels per sheet with a free Word Label Settings Calculator for US Letter and A4.">
+<meta property="og:url" content="https://infontic.com/how-to-create-custom-label-sizes-in-word/"><meta property="og:image" content="https://infontic.com/how-to-create-custom-label-sizes-in-word/pitch.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Create Custom Label Sizes in Word", "url": "https://infontic.com/how-to-create-custom-label-sizes-in-word/", "mainEntityOfPage": "https://infontic.com/how-to-create-custom-label-sizes-in-word/", "image": "https://infontic.com/how-to-create-custom-label-sizes-in-word/pitch.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Create Custom Label Sizes in Word", "item": "https://infontic.com/how-to-create-custom-label-sizes-in-word/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Word Label Settings Calculator", "url": "https://infontic.com/how-to-create-custom-label-sizes-in-word/#calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="settings.css"><script defer src="settings.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a>
+<h1>How to Create Custom Label Sizes in Word</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>In desktop Word for Windows, open <strong>Mailings → Labels → Options → New Label</strong>. Name the layout, choose the paper size and enter the label dimensions, margins, pitch and counts. Save the definition, select it in Label Options and choose <strong>New Document</strong> to inspect the resulting table.</p>
+<p>The most common measurement to double-check is pitch. For a 2.5-inch label followed by a 0.125-inch gap, enter <strong>2.625 inches</strong> for Horizontal pitch. The gap alone would place the next label inside the first one.</p>
+<p><a href="#calculator">Calculate Word settings</a> · <a href="#steps">Enter them in Word</a> · <a href="#examples">Check worked examples</a></p>
+<img src="pitch.png" width="1200" height="630" style="width:100%;height:auto" alt="Two 2.5-inch labels separated by a 0.125-inch gap. From one left edge to the next, horizontal pitch is 2.625 inches.">
+<h2>Measure a sheet before building a template</h2>
+<p>For pre-cut stock, count the labels across and down, excluding the backing between them. Measure one label edge to edge. Measure the side margin from the left edge of the sheet to the first cut and the top margin from the top of the sheet to the first cut. Use the manufacturer’s dimensions when available.</p>
+<p>For tiny gaps, measure across several steps. If the left edge of label 1 to the left edge of label 5 measures 8.5 inches, divide by four to get 2.125 inches per step. With a 2-inch label that leaves a 0.125-inch gap. Measure vertically the same way. When labels touch, enter zero for the gap.</p>
+<section id="calculator">
+<small>WORD FOR WINDOWS &nbsp; / &nbsp; RECTANGULAR GRIDS</small>
+<h2>Word Label Settings Calculator</h2>
+<p>For an existing sheet, choose measured margins and enter the actual counts. For uncut paper, try a centered layout. All dimensions use the selected unit.</p>
+<noscript>Enable JavaScript for live results or use the examples below.</noscript>
+<div class="ws-actions"><button id="letter">Try Letter example</button><button id="a4">Try A4 example</button></div>
+<div class="ws-fields">
+<label>Paper size<select id="paper"><option>US Letter</option><option>A4</option></select></label>
+<label>Unit<select id="unit"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label>
+<label>Label width<input id="w" type="number" step="any" min="0" value="2.5"></label>
+<label>Label height<input id="h" type="number" step="any" min="0" value="1.25"></label>
+<label>Horizontal gap<input id="gx" type="number" step="any" min="0" value="0.125"></label>
+<label>Vertical gap<input id="gy" type="number" step="any" min="0" value="0.125"></label>
+<label>Number across<input id="nx" type="number" min="1" value="3"></label>
+<label>Number down<input id="ny" type="number" min="1" value="7"></label>
+</div>
+<label>Placement<select id="mode"><option value="center">Center the grid on the page</option><option value="manual">Use measured side and top margins</option></select></label>
+<div class="ws-fields" id="manual" hidden>
+<label>Side margin<input id="left" type="number" min="0" step="any" value="0.375"></label>
+<label>Top margin<input id="top" type="number" min="0" step="any" value="0.75"></label></div>
+<button id="max">Calculate maximum counts</button>
+<small>Maximum counts replace both numbers and use all available paper, including potentially unprintable edges. Use actual counts for pre-cut sheets.</small>
+<p id="status" role="status"></p>
+<div id="output">
+<div class="ws-layout"><div><h3>Word Label Details</h3><dl id="settings"></dl></div>
+<div><canvas width="600" height="850" id="sheet" role="img" aria-label="Proportional grid preview"></canvas><small>Digital preview · portrait</small></div></div>
+<p id="remaining"></p>
+<button id="copy">Copy Word settings</button><span role="status" id="note"></span>
+<textarea id="fallback" aria-label="Settings to copy" readonly hidden></textarea>
+</div>
+<p><small>Calculated from sheet geometry, without printer-specific limits. Values are rounded to six decimal places where needed. Copy creates a text reference for manual entry.</small></p>
+</section>
+<h2 id="steps">Transfer the numbers to Word</h2>
+<ol><li><strong>Check the stock first.</strong> If you have a product number, search the <a href="/how-to-print-avery-labels-in-word/#finder">Word label template finder</a>. In Word, check the vendor and product under Mailings → Labels → Options. Use Details to compare a built-in layout with your sheet.</li>
+<li><strong>Create a named layout.</strong> Choose New Label and give it a recognizable name such as “Studio 2.5 × 1.25 Letter 21”. Set Page size to Letter or A4 before entering the other measurements. Match the unit displayed by Word.</li>
+<li><strong>Enter the grid.</strong> Copy Label width and Label height, then Horizontal pitch and Vertical pitch. Set Number across and Number down. Enter Side margin and Top margin. Word does not need a separate gap value. If the starting layout has too many rows or columns, temporarily reduce both counts to one while changing dimensions, then restore the calculated counts.</li>
+<li><strong>Inspect the document.</strong> Confirm the dialogs, select your saved layout and choose New Document with the address blank. Click in the table and enable Table Layout → View Gridlines. Check the first and last label on each axis. Narrow spacer cells are not extra labels.</li>
+<li><strong>Proof before loading stock.</strong> Put a small centered mark in the four corner labels. Print on plain paper at 100%, one page per sheet. Hold it behind the stock against a light. If marks drift farther off toward the bottom, check scaling and vertical pitch with the <a href="/how-to-fix-avery-labels-not-aligning-in-word/#calculator">alignment calculator</a>.</li></ol>
+<h2 id="examples">Two custom layouts you can verify by hand</h2>
+<h3>US Letter · 21 labels</h3>
+<p>Three 2.5-inch labels and two 0.125-inch gaps occupy 7.75 inches. Subtract that from 8.5 and divide by two for a centered side margin of <strong>0.375 inch</strong>. Seven 1.25-inch labels and six 0.125-inch gaps use 9.5 inches, leaving <strong>0.75 inch</strong> above and below. The pitches are 2.625 and 1.375 inches.</p>
+<h3>A4 · 21 labels</h3>
+<p>On 210 × 297 mm paper, set each label to 63 × 38 mm with 3 mm gaps in both directions. The pitches are 66 and 41 mm. Three across and seven down occupy 195 × 284 mm, leaving centered margins of <strong>7.5 mm on each side and 6.5 mm above and below</strong>.</p>
+<h2>Why does Word reject my label dimensions?</h2>
+<p>For three columns, count only two gaps. Check that the side margin plus two horizontal pitches plus one label width fits on the page. Run the same check vertically. If it fits mathematically but Word rejects it, check the selected page size, units and rounding. A value rounded up across many rows can push the last label past the edge.</p>
+<p>A grid can fit on paper while its outer text falls outside the printable area. Keep text inside your printer’s limits. For uneven or staggered cuts, use the supplier’s template. A single pitch cannot represent changing gaps.</p>
+<p>Once the grid fits, <a href="/how-to-print-different-labels-on-one-sheet-in-word/">fill individual cells</a> or <a href="/how-to-mail-merge-labels-from-excel-to-word/">merge an Excel address list</a>. For design dimensions in pixels, use the <a href="/free-label-size-calculator/">label size calculator</a>.</p>
+<h2>References</h2>
+<p><a href="https://support.microsoft.com/en-us/word/training/create-and-print-labels">Microsoft · Create and print labels</a> and <a href="https://www.avery.com/help/article/margin-settings-word-template">Avery · Find template dimensions and pitch in Word</a>.</p>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
