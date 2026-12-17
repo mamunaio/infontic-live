@@ -64,6 +64,7 @@
     link('Alignment test PDF',stem+'-alignment.pdf',true);
     if (maker) link('Open label maker →',guide+'#'+maker);
     link('Template guide',guide);
+    if (id === '5160') link('8160 inkjet guide',guide+'#avery-8160');
     if (id === '5160') link('18660 clear labels','/print-avery-18660-clear-labels-from-canva/');
   }
   function filter() {
