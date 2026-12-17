@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix Mail Merge Labels Repeating the Same Address</title>
+<meta name="description" content="Fix repeated addresses and skipped names in Word labels. Try the interactive mail merge troubleshooter and test Next Record rules with three sample recipients.">
+<link rel="canonical" href="https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Fix Mail Merge Labels Repeating the Same Address">
+<meta property="og:description" content="Fix repeated addresses and skipped names in Word labels. Try the interactive mail merge troubleshooter and test Next Record rules with three sample recipients.">
+<meta property="og:url" content="https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/"><meta property="og:image" content="https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/records.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Fix Mail Merge Labels Repeating the Same Address", "url": "https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/", "mainEntityOfPage": "https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/", "image": "https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/records.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Fix Mail Merge Labels Repeating the Same Address", "item": "https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Interactive Mail Merge Troubleshooter", "url": "https://infontic.com/how-to-fix-mail-merge-labels-repeating-the-same-address/#troubleshooter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="diagnose.css"><script defer src="diagnose.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a>
+<h1>How to Fix Mail Merge Labels Repeating the Same Address</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>If the same name fills every label in Word, turn off <strong>Mailings → Preview Results</strong> and compare the first two labels in your original merge document. For a standard one-address-per-label merge, the first label starts with the address fields. The second should have one <strong>«Next Record»</strong> before those fields. If it is missing, save a copy, check the first label and choose <strong>Update Labels</strong>.</p>
+<p>Before changing the template, check whether the names repeat in Word or only on paper. That distinction can save you from rebuilding a working merge.</p>
+<p><a href="#troubleshooter">Diagnose my labels</a> · <a href="#repair">Repair the Word document</a> · <a href="#proof">Run a three-recipient test</a></p>
+<section id="troubleshooter">
+<small>WORD FOR WINDOWS &nbsp; / &nbsp; MAILING LABELS</small>
+<h2>Interactive Mail Merge Troubleshooter</h2>
+<p>Choose what you see, then check one detail in Word. The tool suggests the next test from your answers. It does not read your document or need real addresses.</p>
+<noscript>Enable JavaScript for the interactive checks or follow the repair steps below.</noscript>
+<label for="symptom">1. What went wrong?</label>
+<select id="symptom">
+<option value="all">Every label shows the first address</option>
+<option value="some">Only some addresses repeat</option>
+<option value="skip">Names are missing or skipped</option>
+<option value="mixed">Names change but the street stays the same</option>
+<option value="paper">Word looks right but printed pages repeat</option>
+<option value="disabled">Preview Results is unavailable</option>
+</select>
+<label for="detail" id="question">2. Check your document</label>
+<select id="detail"></select>
+<div id="answer" role="status"><strong id="cause"></strong><p id="action"></p><p id="check"></p></div>
+<button id="restart">Start over</button>
+<h3>Experiment with Next Record</h3>
+<p>In this separate simulation, set the number of Next Record rules before each label’s fields. The list begins with Jordan, Alex and Taylor. See how a change affects every label that follows.</p>
+<div id="simulation"></div>
+<p id="sequence" role="status"></p>
+<div class="presets"><button id="repeat">Repeat the first</button><button id="skip">Skip a name</button><button id="correct">Show correct setup</button></div>
+</section>
+<h2 id="repair">Repair the original merge document</h2>
+<ol><li><strong>Work on a copy.</strong> Open the document connected to the mailing list. A finished document created by Edit Individual Documents may contain ordinary addresses instead of live fields. If you used Full page of the same label, start a new document with Mailings → Start Mail Merge → Labels and connect the list with Select Recipients.</li>
+<li><strong>Check the input.</strong> Open Edit Recipient List and confirm that at least three different records are selected. Note the first three names in the current sort order. Check for filters, blank rows and repeated records before changing any rules.</li>
+<li><strong>Rebuild the first cell.</strong> Switch Preview Results off. Remove any Next Record rule from the first label. Use Insert Merge Field to add the name, street, city, state and ZIP fields, or insert Address Block. Typing a name or typing the angle brackets manually leaves fixed text.</li>
+<li><strong>Propagate the layout.</strong> For a uniform sheet, click Update Labels once. Inspect labels two and three. Each should advance once before the name. This can replace individual edits in other cells. For an intentionally customized cell, place the cursor before its first field and choose Rules → Next Record only if the rule is missing.</li>
+<li><strong>Verify the output.</strong> Turn Preview Results on and return to the first recipient. Choose Finish &amp; Merge → Edit Individual Documents → All. Inspect the merged document before sending a single copy to the printer.</li></ol>
+<img src="records.png" width="1200" height="630" style="width:100%;height:auto" alt="Three labels without Next Record show Jordan three times. With one rule before labels two and three, the sequence is Jordan, Alex, Taylor.">
+<h2 id="proof">Run a three-recipient test without touching your mailing list</h2>
+<p>Download the <a href="/downloads/avery-5160-example.xlsx" download>fictional Excel address list</a>. In a fresh 5160 label merge, select only Jordan Lee, Alex Morgan and Taylor Reed, in that order. Follow the <a href="/how-to-mail-merge-labels-from-excel-to-word/">Excel-to-Word setup guide</a> if you need to connect the workbook.</p>
+<ul><li><strong>Jordan → Jordan → Alex.</strong> The second label may be missing its rule. The third advances only once, so it receives Alex.</li>
+<li><strong>Jordan → Taylor → blank.</strong> Look for two Next Record rules before the second name. The third cell has already run out of selected records.</li>
+<li><strong>Jordan → Alex → Taylor.</strong> Check the streets too. They should begin with 123 Example St, 42 Sample Ave and PO Box 204. If the names change but all three streets are identical, inspect the Street field or its source column.</li></ul>
+<p>If this test works but the real list repeats, compare the selected records. Two different people may share a home. Review the full name, unit and ZIP before <a href="/how-to-remove-duplicate-addresses-in-excel-before-printing-labels/">removing duplicate Excel addresses</a>.</p>
+<h2>What if only the second sheet repeats?</h2>
+<p>On a fresh Avery 5160 sheet, 30 labels fill page one. With 32 distinct selected recipients and one label per person, the second page should begin with recipient 31 and finish with 32. Check that boundary in the finished document. If it restarts at 1, check for a manually duplicated table and rebuild from one template sheet. If the finished file is correct, check page range and printer copies instead.</p>
+<h2>When identical labels are intentional</h2>
+<p>For a <a href="/how-to-print-return-address-labels-in-word/">sheet of one return address</a>, repeating the sender is the goal. For a few different labels in chosen positions, the <a href="/how-to-print-different-labels-on-one-sheet-in-word/#planner">label position planner</a> lets you place each entry without merge rules.</p>
+<h2>Microsoft references</h2>
+<ul><li><a href="https://support.microsoft.com/en-us/word/set-the-rules-for-a-mail-merge">Next Record and other mail merge rules</a></li><li><a href="https://support.microsoft.com/en-us/word/training/print-labels-for-your-mailing-list">Print labels for a mailing list</a></li><li><a href="https://support.microsoft.com/en-us/word/mail-merge-preview-results">Preview merge results</a></li></ul>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
