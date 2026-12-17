@@ -1,0 +1,26 @@
+.lead .art{display:grid;place-items:center;position:relative;border-radius:20px;background:#e5ebdc;min-height:270px;overflow:hidden}
+.art img{width:44%;height:auto;transform:translateX(29%) rotate(9deg);box-shadow:0 5px 15px #1d442729}
+.art .jar{position:absolute;left:7%;top:24%;width:42%;aspect-ratio:1;background:#fff1cb;color:#255339;border:6px solid #fffdf6;border-radius:50%;box-shadow:0 5px 14px #24372125;display:grid;place-content:center;text-align:center;transform:rotate(-8deg);container-type:inline-size}
+.jar strong{font:italic bold 19cqw Georgia,serif}
+.jar span{font:700 8cqw Georgia,serif}
+.jar small{font:700 5cqw system-ui;letter-spacing:.14em;color:#95501c;margin:6cqw 0}
+.lead .shortcuts{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.chooser select{max-width:100%}
+.chooser{flex-wrap:wrap}
+.entry .mini.circle i{border-radius:50%;background:#fce6ac}
+.entry .mini.circle i:first-child{background:#dc9e36}
+.entry .mini.merge i:nth-child(2){background:#cc9845}
+.entry .mini.merge i:nth-child(3){background:#5b83a4}
+.entry .mini.check i{background:white;border:1px solid #80927e}
+.entry .mini.check i:nth-last-child(-n+3){background:#ffebd3}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.packs a{display:block;border:1px solid var(--line);border-radius:8px;background:white;padding:12px;text-decoration:none;font-size:.92rem}
+.packs a:hover{background:var(--mint)}
+.packs strong{display:block;font-size:1rem}
+#numbers{margin:40px 0 24px}
+.jump{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.jump input{font:inherit;padding:9px 12px;width:145px;border-radius:7px;border:1px solid #7c927e}
+.jump button{border:none;font:inherit;cursor:pointer;text-decoration:underline;background:none;color:var(--green);padding:9px}
+:focus-visible{outline:3px solid #a46732;outline-offset:3px}
+@media(max-width:780px){.lead .art{width:min(100%,350px);min-height:225px;margin:auto}.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lead .art{display:none}.chooser label{width:100%}.chooser select{width:100%;margin:4px 0}.packs{grid-template-columns:1fr}.actions{min-width:0}}
