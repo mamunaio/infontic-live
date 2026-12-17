@@ -1,0 +1,21 @@
+.post{overflow-wrap:anywhere}
+#preview{padding:clamp(12px,3vw,26px);background:#eef4eb;border:1px solid #ceddcf;border-radius:18px;margin:32px 0;color:#173d30}
+#preview [hidden]{display:none}
+#preview h2{margin:12px 0;font-size:clamp(30px,5vw,44px)}
+#preview small{display:block;line-height:1.5;margin-top:16px}
+#preview label,#status{display:block;margin:22px 0 8px;font:bold 17px/1.45 Arial,sans-serif}
+#preview select,#preview textarea,#preview button{font:16px/1.4 Arial,sans-serif;color:#184832;background:white;border:1px solid #86a28d;padding:10px;border-radius:8px}
+#preview select,#preview textarea{display:block;width:100%;box-sizing:border-box}
+#preview textarea{resize:vertical;tab-size:13;font:15px/1.6 Consolas,monospace}
+#preview button{cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+#preview button:hover{outline:2px solid #b46023;outline-offset:1px}
+#preview button:disabled{cursor:default;opacity:.55}
+.gm-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#preview #fields button,#preview #copy{background:#194833;color:white}
+#preview #status{background:#d6e7da;border-radius:10px;padding:12px}
+#preview #status.warn,#preview #issues{background:#fdebdc;color:#803316;padding:12px;border-radius:10px}
+#labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,196px),1fr));gap:9px;margin:14px 0}
+#labels>div{padding:12px;border-radius:8px;background:white;font:15px/1.5 Arial,sans-serif}
+#labels small{font-size:13px;color:#435c51;border-top:1px solid #d4e3d9;padding-top:8px}
+#labels strong{display:block;color:#476752;margin-bottom:8px}
+#labels>div>div{white-space:pre-wrap}

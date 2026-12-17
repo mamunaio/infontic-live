@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Mail Merge Labels from Google Sheets to Google Docs</title>
+<meta name="description" content="Preview mailing labels from Google Sheets, check merge fields and ZIP codes, then use Labelmaker to create an editable Google Doc for printing.">
+<link rel="canonical" href="https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Mail Merge Labels from Google Sheets to Google Docs">
+<meta property="og:description" content="Preview mailing labels from Google Sheets, check merge fields and ZIP codes, then use Labelmaker to create an editable Google Doc for printing.">
+<meta property="og:url" content="https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/"><meta property="og:image" content="https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/merge.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Mail Merge Labels from Google Sheets to Google Docs", "url": "https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/", "mainEntityOfPage": "https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/", "image": "https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/merge.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Mail Merge Labels from Google Sheets to Google Docs", "item": "https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Interactive Mail Merge Preview", "url": "https://infontic.com/how-to-mail-merge-labels-from-google-sheets-to-google-docs/#preview", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="merge.css"><script defer src="merge.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> · <a href="/word-printing-guides/">Word Printing Guides</a>
+<h1>How to Mail Merge Labels from Google Sheets to Google Docs</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>To turn a Google Sheets list into mailing labels in Google Docs, put one recipient on each row, choose a label template in a merge add-on and insert the column names where the address should appear. Generate a new Google Doc and check the first, last and longest addresses before printing.</p>
+<p>This walkthrough uses <strong>Labelmaker (Create &amp; Print Labels)</strong>, a third-party add-on that starts in Sheets. You can try the preview below without installing anything. If you only need a printable PDF, use the <a href="/how-to-print-address-labels-from-google-sheets/">Sheets-to-PDF workflow</a>.</p>
+<p><a href="#preview">Try the merge preview</a> · <a href="#steps">Create the Google Doc</a> · <a href="#fix">Fix missing or repeated text</a></p>
+<h2>Set up one small test list</h2>
+<p>Put <strong>Name, Street, City, State, ZIP</strong> in cells A1 through E1, each in its own column. Put the first recipient on row 2. Keep apartment details with the street so an empty apartment field cannot add an extra line. Use a separate tab containing just the rows and columns you intend to merge.</p>
+<p>Before entering ZIP codes, select that column and choose Format → Number → Plain text. Confirm that 01234 still has five characters. If it already reads 1234, <a href="/how-to-keep-leading-zeros-in-zip-codes-in-google-sheets/">restore the missing zero</a> before merging.</p>
+<img src="merge.png" width="1200" height="630" style="width:100%;height:auto" alt="Sheets row 2 supplies Jordan Lee’s name, street and city line. Rows 3 and 4 supply Alex Morgan and Taylor Reed.">
+<section id="preview">
+<small>GOOGLE SHEETS &nbsp; / &nbsp; DIGITAL SIMULATION</small>
+<h2>Interactive Mail Merge Preview</h2>
+<p>Copy a rectangular range from Sheets including the header row. Paste it below, or try the fictional list. Use up to 200 data rows, 20 columns and 100,000 characters with one line per cell.</p>
+<noscript>Enable JavaScript to preview a merge. The written steps below work independently.</noscript>
+<label for="data">1. Sheet data · tab-separated</label>
+<textarea id="data" rows="5"  spellcheck="false" wrap="off" autocomplete="off">Name	Street	City	State	ZIP
+Jordan Lee	123 Example St Apt 4B	Sample City	MA	01234
+Alex Morgan	42 Sample Ave	Example Town	NY	10001
+Taylor Reed	PO Box 204	Sample City	CA	90210</textarea>
+<div class="gm-actions"><button id="sample">Restore sample</button><button id="clear">Clear data</button></div>
+<label for="pattern">2. Label layout</label>
+<p>Click a field to insert it at the cursor. Match spelling and capitalization exactly. Set punctuation and line breaks once for the whole list.</p>
+<div id="fields" class="gm-actions"></div>
+<textarea id="pattern" rows="4" maxlength="1000" spellcheck="false" autocomplete="off">&lt;&lt;Name&gt;&gt;
+&lt;&lt;Street&gt;&gt;
+&lt;&lt;City&gt;&gt;, &lt;&lt;State&gt;&gt; &lt;&lt;ZIP&gt;&gt;</textarea>
+<div class="gm-actions"><button id="empty">Clear layout</button><button id="copy">Copy layout</button><span id="note" role="status"></span></div>
+<label for="stock">3. US Letter sheet</label>
+<select id="stock"><option value="30">Avery 5160 · 30 per sheet</option><option value="20">Avery 5161 · 20 per sheet</option><option value="14">Avery 5162 · 14 per sheet</option><option value="10">Avery 5163 · 10 per sheet</option><option value="6">Avery 5164 · 6 per sheet</option></select>
+<p id="status" role="status"></p>
+<div id="output" hidden>
+<p id="issues"></p>
+<div id="labels"></div>
+<div class="gm-actions"><button id="prev">Previous</button><span id="range"></span><button id="next">Next</button></div>
+</div>
+<small>Preview only. Cards show the merged text, not physical size or exact wrapping in Docs. Sheet counts assume a fresh sheet and one label per row. The preview processes pasted data in this tab and does not connect to your Drive. Use sample data on shared devices.</small>
+</section>
+<h2 id="steps">Create the merged document from Sheets</h2>
+<ol><li><strong>Check the add-on.</strong> On a computer, open the spreadsheet. Under Extensions → Add-ons → Get add-ons, look for Labelmaker’s Create &amp; Print Labels. Review permissions, pricing and your organization’s rules before granting access. If you cannot install it, see the alternatives below.</li>
+<li><strong>Open the mailing tab.</strong> Reload Sheets after installation if needed. Choose Extensions → Create &amp; Print Labels and open the sidebar. Check that the fields listed match your headers.</li>
+<li><strong>Match the stock.</strong> Select a template and search the number on the package. For Avery 5160, look for three columns and ten rows on US Letter. Use the <a href="/how-to-print-avery-labels-in-google-docs/#finder">Google Docs Avery template finder</a> to compare sizes.</li>
+<li><strong>Design one label.</strong> Insert the name on line one, street on line two, then city, a comma, state and ZIP on line three. Copy the layout from the preview or insert the fields with the add-on’s controls. Verify that the field names match your active sheet. Leave Word’s Next Record rule out of this workflow.</li>
+<li><strong>Choose Create labels.</strong> Open the new Google Doc. Confirm the first three labels against the source rows. If you find an error, correct the list or layout and create a new document. Give the corrected file a distinct name so you print the right version.</li>
+<li><strong>Proof the sheet.</strong> Check File → Page setup → Pages and confirm Letter for this example. Use File → Print, one copy, one page per sheet and 100% scale. Compare a plain-paper proof with the stock before printing the batch.</li></ol>
+<h2>How many pages should the merge produce?</h2>
+<p>For 32 recipients on 5160 stock, expect one full sheet and two labels on the second. With one header row and no blanks, sheet rows 2–31 fill the first page. Row 32 starts page two and row 33 finishes it. If the second page starts earlier, look for a long address forcing a taller row. If it starts with the first person again, check for duplicated rows or pages.</p>
+<h2 id="fix">Troubleshoot with the preview</h2>
+<ul><li><strong>Every label says Jordan.</strong> Look for a typed name in the layout. Replace it with <code>&lt;&lt;Name&gt;&gt;</code>. For identical street lines, check the street field too.</li>
+<li><strong>A field stays visible as text.</strong> If the header says Postal Code, use <code>&lt;&lt;Postal Code&gt;&gt;</code> instead of <code>&lt;&lt;ZIP&gt;&gt;</code>. Click the preview field button to avoid spelling mistakes.</li>
+<li><strong>A blank line appears between name and street.</strong> Move optional unit information into the street column. For street in B2 and unit in F2, try <code>=TEXTJOIN(" ",TRUE,B2,F2)</code> in a new Address column. Fill down and use that field.</li>
+<li><strong>Two people at the same address.</strong> Compare names and apartment numbers before <a href="/how-to-remove-duplicate-addresses-in-google-sheets/">removing duplicate records</a>. Identical households can be intentional.</li></ul>
+<h2>Can I do this without an add-on?</h2>
+<p>For a few labels, <a href="/how-to-print-avery-labels-in-google-docs/">open an Avery template in Docs</a> and paste individual addresses. For a larger list, download the prepared tab as CSV and import it into a compatible <a href="/label-maker/">label maker</a>. The latter generates a PDF rather than an editable Google Doc.</p>
+<h2>Reference instructions</h2>
+<p><a href="https://labelsmerge.com/guides/how-to-print-labels-mailing-list-google-sheets">Labelmaker’s Sheets mailing list guide</a> · <a href="https://support.google.com/docs/answer/10296604?hl=en">Google Docs page settings</a> · <a href="https://support.google.com/docs/answer/143346?hl=en">Google printing instructions</a></p>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
