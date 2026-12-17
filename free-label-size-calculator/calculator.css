@@ -1,0 +1,29 @@
+#size-tool{margin:26px 0 40px}
+#size-tool .lab{display:grid;grid-template-columns:1.14fr 1fr;border:1px solid var(--line);border-radius:16px;background:#fffef9;overflow:hidden}
+#size-tool .lab>div{min-width:0;padding:clamp(14px,2.3vw,24px)}
+#size-tool .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#size-tool label{display:block;min-width:0;font-size:14px;font-weight:700}
+#size-tool [hidden]{display:none}
+#size-tool :is(input,select,button){line-height:1.35;font-family:inherit;font-size:16px;color:var(--ink);border-radius:7px;padding:10px;background:white;border:1px solid #85988b;min-height:44px}
+#size-tool :is(input,select){display:block;width:100%;margin:5px 0 13px;font-weight:400}
+#size-tool :is(button,select,summary){cursor:pointer}
+#size-tool button{background:var(--green);color:white;font-weight:600;padding:8px 14px}
+#size-tool button:hover{background:#142e23}
+#size-tool summary{font-weight:600;color:var(--green);padding:9px 0}
+#size-tool details{border-block:1px solid var(--line);margin:4px 0 16px}
+#size-tool small{display:block;margin-bottom:12px;line-height:1.5;color:var(--muted)}
+#size-tool :focus-visible{outline:3px solid #ae6725;outline-offset:3px}
+#size-tool .results{background:#e8efe1;text-align:center}
+#mode{font-weight:600;color:#385843;font-size:14px}
+#capacity{font:2.15rem/1.15 "Instrument Serif",Georgia,serif;margin:6px 0}
+#pages,#layout{font-size:14px}
+#pages{font-weight:600}
+#size-tool canvas{display:block;width:min(80%,182px);height:auto;margin:14px auto;box-shadow:0 3px 12px #213e2924}
+#size-tool dl{margin:14px 0 0;text-align:left}
+#size-tool dl div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #bfd1bb;padding:6px 0;font-size:14px}
+#size-tool dd{margin:0;font-weight:700}
+#notice{color:#903715;text-align:left}
+#related{margin-top:26px}
+#matches div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:660px){#size-tool .lab{grid-template-columns:1fr}#size-tool .results{display:flex;flex-direction:column}#size-tool canvas{width:148px}}
+@media(max-width:370px){#size-tool .pair{grid-template-columns:1fr;gap:0}}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Label Size Calculator | Paper &amp; Batch</title>
+<meta name="description" content="Convert label dimensions to inches, mm, cm and pixels. Preview US Letter or A4 grids, estimate sheet quantities and find matching Avery label templates.">
+<link rel="canonical" href="https://infontic.com/free-label-size-calculator/">
+<meta property="og:title" content="Free Label Size Calculator"><meta property="og:type" content="website">
+<meta property="og:description" content="Convert label dimensions to inches, mm, cm and pixels. Preview US Letter or A4 grids, estimate sheet quantities and find matching Avery label templates."><meta property="og:url" content="https://infontic.com/free-label-size-calculator/">
+<meta property="og:image" content="https://infontic.com/previews/label-size-calculator.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Label Size Calculator", "url": "https://infontic.com/free-label-size-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert label dimensions to inches, mm, cm and pixels. Preview US Letter or A4 grids, estimate sheet quantities and find matching Avery label templates."}</script>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="calculator.css">
+<link rel="icon" href="/favicon.png" type="image/png"><script defer src="calculator.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All guides</a><h1>Free Label Size Calculator</h1>
+<p class="intro">Enter the size of one label or choose an Avery layout. Get the dimensions in inches, millimeters, centimeters and pixels, then see how many sheets you need for a batch.</p>
+<noscript>Enable JavaScript for live calculations. The examples below show how to work out the size by hand.</noscript>
+<div id="size-tool" hidden>
+<div class="lab">
+<div>
+<label>Avery layout<select id="stock"><option value="">Custom grid</option></select></label>
+<div class="pair"><label>Units<select id="unit"><option value="in">Inches</option><option value="mm">Millimeters</option><option value="cm">Centimeters</option></select></label>
+<label>Paper<select id="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label></div>
+<label>Shape<select id="shape"><option value="rectangle">Rectangle</option><option value="square">Square</option><option value="round">Round</option></select></label>
+<div class="pair"><label><span id="width-text">Width</span><input id="w" type="text" maxlength="20" autocomplete="off"></label><label id="height-box">Height<input id="h" type="text" maxlength="20" autocomplete="off"></label></div>
+<small>Use decimals or fractions such as 2 5/8. Changing the paper, shape or size starts a custom grid with the current margins and gaps.</small>
+<div class="pair"><label>Image PPI<input id="ppi" type="number" min="1" max="2400"></label><label>Labels needed<input id="qty" type="number" min="1" max="1000000"></label></div>
+<details id="spacing"><summary>Sheet spacing</summary><small>Use the selected units. For a custom grid, the same margin applies to opposite edges. Enter 0 for labels that touch.</small>
+<div class="pair"><label>Side margin<input id="x" type="text" maxlength="20"></label><label>Top margin<input id="y" type="text" maxlength="20"></label></div>
+<div class="pair"><label>Column gap<input id="gx" type="text" maxlength="20"></label><label>Row gap<input id="gy" type="text" maxlength="20"></label></div></details>
+<button type="button" id="reset">Reset to 5160</button>
+</div>
+<div class="results">
+<div id="notice" role="alert"></div>
+<div id="answers">
+<div id="mode"></div>
+<div aria-live="polite"><div id="capacity"></div><div id="layout"></div><div id="pages"></div></div>
+<canvas id="preview" aria-label="Sheet layout with the first label highlighted"></canvas>
+<dl><div><dt>Inches</dt><dd id="imperial"></dd></div><div><dt>Millimeters</dt><dd id="metric"></dd></div><div><dt>Centimeters</dt><dd id="centimeters"></dd></div><div><dt>Artwork</dt><dd id="pixels"></dd></div></dl>
+</div></div></div>
+<div id="related"><h2>Templates near this size</h2>
+<p>Matches use the label dimensions within 0.3 PDF points (about 0.11 mm). Check the product number and spacing on the pack. Choosing a match loads its US Letter layout.</p><div id="matches"></div></div>
+</div>
+<section><h2>What size should I use in Canva?</h2>
+<p>For one design, use the size of a single label. For a round sticker, create a square canvas as wide as the diameter and keep the text inside the circle. Use the full page dimensions only when you are laying out the whole sheet.</p>
+<p>Multiply the width and height in inches by pixels per inch (PPI). The calculator rounds each result up to a whole pixel. For <a href="/avery-5160-canva-template/">Avery 5160</a>, 2⅝ × 1 inches at 300 ppi gives 787.5 × 300, so start with <strong>788 × 300 pixels</strong>. This is the cut size without extra bleed. Changing the PPI changes the image target while the physical label stays the same.</p>
+<p><a class="button" href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator">Repeat a PNG or JPG on a sheet</a></p></section>
+<section><h2>How many sheets should I buy?</h2>
+<p>Divide your quantity by the labels per sheet and round up. For 100 addresses on a 30-label sheet, use three full sheets plus ten positions on a fourth. That leaves 20 spare positions.</p>
+<p>For a custom grid, subtract both side margins from the paper width. Add one column gap, then divide by the label width plus the gap. Round down to get whole columns. Repeat vertically for rows. The preview assumes portrait paper and straight rows without rotation or staggered circles. It cannot detect your printer’s unprintable edges.</p>
+<p>For example, choose Custom grid, US Letter and Square. Enter a 2-inch side, 0.25-inch margins and zero gaps. Four columns and five rows fit on a blank page. A pre-cut <a href="/avery-22806-canva-template/">22806 sheet</a> has wider spacing and holds 12 squares. Use the preset for that stock.</p></section>
+<section><h2>Why do two labels the same size need different templates?</h2>
+<p>Both <a href="/avery-5294-canva-template/">5294</a> and <a href="/avery-22830-canva-template/">22830</a> have 2½-inch circles. One sheet has four rows and the other has three. Select each preset to see how the spacing changes. Our presets follow the site’s alignment files, including the approximate 0.66-inch height for 5195.</p>
+<p>The preview is a planning diagram. Before printing, <a href="/print-avery-labels-from-canva/#templates">find the matching alignment PDF</a> and <a href="/how-to-fix-canva-label-printing-alignment/#measure">check a plain-paper proof</a> at actual size.</p></section>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
