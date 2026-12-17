@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Mail Merge Labels from Excel to Word | Avery 5160 Example</title>
+<meta name="description" content="Merge Excel addresses into Word labels with an Avery 5160 example workbook. Try the Next Record demo, preserve ZIP codes and fix repeated addresses.">
+<link rel="canonical" href="https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Mail Merge Labels from Excel to Word">
+<meta property="og:description" content="Merge Excel addresses into Word labels with an Avery 5160 example workbook. Try the Next Record demo, preserve ZIP codes and fix repeated addresses.">
+<meta property="og:url" content="https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/"><meta property="og:image" content="https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/merge.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Mail Merge Labels from Excel to Word", "url": "https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/", "mainEntityOfPage": "https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/", "image": "https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/merge.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Mail Merge Labels from Excel to Word", "item": "https://infontic.com/how-to-mail-merge-labels-from-excel-to-word/"}]}</script><style>
+#demo,.wm-example{background:#eff4ed;padding:clamp(12px,3vw,26px);border-radius:16px;margin:24px 0}
+#demo h2{margin-top:0}
+#labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr));gap:8px;margin-top:16px}
+#labels div,.wm-example{font:16px/1.45 Arial,sans-serif;color:#163729}
+#labels div{background:white;border:1px solid #bed2bf;padding:12px;border-radius:8px}
+#labels b{display:block;margin-bottom:8px;color:#406d55;font-size:14px}
+.wm-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#demo button{cursor:pointer;color:#214d39;background:white;border:1px solid #214d39;border-radius:8px;padding:12px;font:bold 15px Arial}
+#demo button[aria-pressed=true]{background:#214d39;color:white}
+#demo input{accent-color:#214d39;width:18px;height:18px;vertical-align:middle}
+#feedback{margin-bottom:0}
+.post{overflow-wrap:anywhere}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a>
+<h1>How to Mail Merge Labels from Excel to Word</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>To print a different address on every label, open desktop Word and choose <strong>Mailings → Start Mail Merge → Labels</strong>. Pick your sheet, connect your Excel workbook, build the first label and choose <strong>Update Labels</strong>. Then preview the names across the first row before you print.</p>
+<p>This walkthrough uses Word for Microsoft 365 on Windows and an Avery 5160 US Letter sheet. For one return address repeated across a sheet, use the <a href="/how-to-print-avery-labels-in-word/">regular Word Labels dialog</a> instead.</p>
+<p><a href="#demo">Try the Next Record demo</a> · <a href="#fix">Fix a merge that looks wrong</a></p>
+<img src="merge.png" width="1200" height="630" style="width:100%;height:auto" alt="Excel rows 2, 3 and 4 become Word labels 1, 2 and 3 for Jordan Lee, Alex Morgan and Taylor Reed. Jordan’s ZIP keeps its leading zero.">
+<h2>1. Prepare one Excel row per mailing address</h2>
+<p><a download href="/downloads/avery-5160-example.xlsx">Download the practice Excel workbook (.xlsx)</a>. Open the <strong>Addresses</strong> sheet. Row 1 contains the field names. Rows 2 through 4 contain fictional addresses, including an apartment, a PO box and a ZIP starting with zero. Use these for practice only.</p>
+<p>For your own list, put the headers <strong>Name, Street, City, State, ZIP</strong> in the first row. Keep the apartment on the Street line, as in <em>123 Example St, Apt 4B</em>. Delete empty rows inside the list and move totals or notes to another sheet.</p>
+<p>Format the ZIP column as <strong>Text</strong> before entering ZIP codes. If Excel already saved 01234 as 1234, switching the cell to Text won’t restore the zero. For known five-digit US ZIPs, use <code>=TEXT(E2,"00000")</code> in a helper column, fill down and paste the results as values into the text column. Check blanks and ZIP+4 separately. See <a href="/how-to-keep-leading-zeros-in-zip-codes-in-excel/">how to keep leading zeros in Excel</a>.</p>
+<p>Save the workbook locally and close it before connecting Word.</p>
+<h2>2. Match the sheet and select the recipients</h2>
+<ol><li>In a blank desktop Word document, choose <strong>Mailings → Start Mail Merge → Labels</strong>.</li>
+<li>Under Label vendors choose <strong>Avery US Letter</strong>, then product <strong>5160</strong> and OK. Expect three columns and ten rows. For another package, <a href="/how-to-print-avery-labels-in-word/#finder">look up its Word template</a>. If the page looks blank, click inside the table and turn on <strong>Table Layout → View Gridlines</strong>.</li>
+<li>Choose <strong>Select Recipients → Use an Existing List</strong>. Open the workbook and select <strong>Addresses$</strong> if Word asks for a table. Keep the first row as headers.</li>
+<li>Open <strong>Edit Recipient List</strong>. For this exercise, select only Jordan, Alex and Taylor in workbook order. Clear any blank entries. For a real mailing, apply your filters here before counting sheets.</li></ol>
+<h2>3. Build the first label and update the others</h2>
+<p>Click in the top-left label. Choose <strong>Mailings → Insert Merge Field</strong> for each field below. Type the comma and spaces yourself. Use Shift+Enter after Name and Street to keep lines together without extra paragraph spacing.</p>
+<div class="wm-example">«Name»<br>«Street»<br>«City», «State» «ZIP»</div>
+<p>Typing the angle brackets by hand creates ordinary text. Insert the actual fields from the menu. Once the first label looks right, click <strong>Update Labels</strong>. Word copies the layout and adds a <strong>«Next Record»</strong> rule before the fields on subsequent labels. The first label starts directly with Name.</p>
+<section id="demo"><h2>Why does Word repeat the first address?</h2>
+<p>Try this simulation of the first row. Switch to field view to see where Word advances the list. Uncheck the rule and compare the names in the preview.</p>
+<div class="wm-controls"><button type="button" id="fieldsView" aria-pressed="false">Show fields</button><button type="button" id="preview" aria-pressed="true">Preview results</button></div>
+<label><input type="checkbox" id="advance" checked> Include Next Record on labels 2 and 3</label>
+<div id="labels"><div>Jordan Lee<br>123 Example St, Apt 4B<br>Sample City, MA 01234</div><div>Alex Morgan<br>42 Sample Ave<br>Example Town, NY 10001</div><div>Taylor Reed<br>PO Box 204<br>Sample City, CA 90210</div></div>
+<p id="feedback" role="status">Three labels, three recipients. Check that Jordan’s ZIP reads 01234.</p></section>
+<h2>4. Preview the merge and print a proof</h2>
+<p>Choose <strong>Mailings → Preview Results</strong>. Read across the top row. You should see Jordan, Alex and Taylor in that order. Check the apartment, the leading zero and the PO box. With your own data, inspect the longest address too. If you adjust the first label, turn off preview and run Update Labels again before reviewing.</p>
+<p>Choose <strong>Finish &amp; Merge → Edit Individual Documents → All</strong> to inspect the complete output in a new document. With 32 selected addresses on fresh 5160 sheets, expect 30 on page one and two on page two. Check that recipient 31 starts page two. Print one copy of the merged document to avoid duplicating the entire mailing.</p>
+<p>Print page one on plain US Letter paper at actual size, one page per sheet. Hold the proof behind a label sheet against a light. Compare the first and last rows before loading labels. If the error grows down the page, <a href="/avery-labels-not-lining-up/">check scaling and sheet alignment</a>.</p>
+<h2 id="fix">Fix a merge that looks wrong</h2>
+<ul><li><strong>Every label shows Jordan.</strong> Turn off preview. Check that label two begins with one Next Record rule. Rebuild from the first label with Update Labels.</li>
+<li><strong>Jordan is missing or every other name disappears.</strong> Check the recipient filters, then look for an extra Next Record in the first cell or two rules in one cell.</li>
+<li><strong>Word offers F1 and F2 instead of Name and Street.</strong> Confirm the selected worksheet starts with headers and reconnect with the first row treated as field names.</li>
+<li><strong>One address wraps onto a fourth line.</strong> Check paragraph spacing and shorten the street line where appropriate. Preview the longest entry again before printing the batch.</li></ul>
+<p>Save the original merge document to reuse the fields. Keep the workbook in the same location. The finished document contains actual mailing addresses, so share it only with the people handling the mailing.</p>
+<p>Working without desktop Word? <a href="/how-to-print-address-labels-from-excel/">Use the Excel-to-PDF label workflow</a> or browse <a href="/excel-printing-guides/">all Excel printing guides</a>.</p>
+<h2>Microsoft references</h2>
+<ul><li><a href="https://support.microsoft.com/en-us/word/prepare-your-excel-data-source-for-a-word-mail-merge">Prepare an Excel data source</a></li><li><a href="https://support.microsoft.com/en-us/word/training/print-labels-for-your-mailing-list">Print labels for a mailing list</a></li><li><a href="https://support.microsoft.com/en-us/word/set-the-rules-for-a-mail-merge">Mail merge rules</a></li><li><a href="https://support.microsoft.com/en-us/word/mail-merge-preview-results">Preview results</a></li></ul>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id),fields=by('fieldsView'),preview=by('preview'),advance=by('advance'),cells=[...by('labels').children],records=cells.map(c=>c.innerHTML);
+ function draw(showFields){
+ fields.setAttribute('aria-pressed',showFields);
+ preview.setAttribute('aria-pressed',!showFields);
+ cells.forEach((cell,i)=>{
+ const next=i>0&&advance.checked;
+ cell.innerHTML='<b>Label '+(i+1)+'</b>'+(showFields? (next?'«Next Record»<br>':'')+'«Name»<br>«Street»<br>«City», «State» «ZIP»':records[next?i:0]);
+ });
+ by('feedback').textContent=advance.checked?(showFields?'Only labels 2 and 3 advance to another row.':'Three labels, three recipients. Check that Jordan’s ZIP reads 01234.'):'Without Next Record, all three labels use Jordan Lee from Excel row 2.';
+ }
+ fields.onclick=()=>draw(true);
+ preview.onclick=()=>draw(false);
+ advance.onchange=()=>draw(fields.getAttribute('aria-pressed')==='true');
+ draw(false);
+})();
+</script>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
