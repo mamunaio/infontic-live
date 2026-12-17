@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Upload Avery Templates to Canva | Paper &amp; Batch</title>
+<meta name="description" content="Upload an editable Avery-compatible PPTX to Canva, test address fit with a live font preview, fix shifted labels and export a US Letter PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-upload-avery-templates-to-canva/">
+<meta property="og:title" content="How to Upload Avery Templates to Canva"><meta property="og:type" content="article">
+<meta property="og:description" content="Upload an editable Avery-compatible PPTX to Canva, test address fit with a live font preview, fix shifted labels and export a US Letter PDF."><meta property="og:url" content="https://infontic.com/how-to-upload-avery-templates-to-canva/">
+<meta property="og:image" content="https://infontic.com/downloads/avery-5160-fillable-pdf-example.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Upload Avery Templates to Canva", "description": "Upload an editable Avery-compatible PPTX to Canva, test address fit with a live font preview, fix shifted labels and export a US Letter PDF.", "inLanguage": "en-US", "mainEntityOfPage": "https://infontic.com/how-to-upload-avery-templates-to-canva/", "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "@id": "https://infontic.com/how-to-upload-avery-templates-to-canva/#article", "url": "https://infontic.com/how-to-upload-avery-templates-to-canva/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "image": "https://infontic.com/downloads/avery-5160-fillable-pdf-example.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17"}</script>
+<link rel="stylesheet" href="/styles.css"><style>
+#fit-demo{padding:clamp(14px,4vw,26px);margin:20px 0;background:#e8eee1;border-radius:14px}
+#fit-demo label{display:block;font-weight:600;min-width:0}
+#fit-demo :is(input,select,button){font:inherit;font-size:16px;background:white;color:var(--ink);border:1px solid #879787;border-radius:7px;padding:9px}
+#fit-demo :is(input,select){display:block;width:100%;margin-top:4px;font-weight:400}
+#fit-demo .formats{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:12px}
+#fit-demo .paper-label{background:white;box-shadow:0 3px 12px #1835201c;margin:24px auto;width:min(100%,420px);container-type:inline-size;display:grid;justify-items:center;align-items:start;border-radius:5px}
+#fit-demo .text-area{width:89.41799cqw;margin:7.407407cqw 0;position:relative;min-height:23.28042cqw}
+#fit-demo .text-area::before{content:"";position:absolute;inset:0 0 auto;pointer-events:none;height:23.28042cqw;outline:1px dashed #809685}
+#fit-demo .lines{line-height:6.349206cqw;overflow-wrap:anywhere}
+#fit-demo .actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+#fit-demo button{cursor:pointer;font-weight:600}
+#fit-demo button:first-child,#fit-demo button:hover{background:var(--green);color:white}
+#fit-demo :focus-visible{outline:3px solid #a46732;outline-offset:3px}
+#fit-demo [role=status]{color:var(--green);font-weight:600}
+#fit-demo.over [role=status]{color:#883c17}
+#fit-demo.over .text-area::before{outline-color:#aa421a}
+@media(max-width:450px){#fit-demo .formats{grid-template-columns:1fr}#fit-demo button{flex:auto}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.querySelector('#fit-demo');
+ const input=root.querySelector('input'),[font,size]=root.querySelectorAll('select');
+ const lines=root.querySelector('.lines');
+ const [long,short,reset]=root.querySelectorAll('button');
+ function render(){
+  const text=input.value.trim();
+  root.querySelector('#street').textContent=text||'—';
+  lines.style.fontFamily='"'+font.value+'", sans-serif';
+  lines.style.fontSize=(100*Number(size.value)/189)+'cqw';
+  const height=parseFloat(getComputedStyle(lines).lineHeight);
+  const count=Math.round(lines.getBoundingClientRect().height/height);
+  const overflow=count*12>44;
+  root.classList.toggle('over',overflow);
+  root.querySelector('[role=status]').textContent=!text?'Enter a street line.':count+' lines · '+count*12+' pt of 44 pt. '+(overflow?'The last line extends beyond the box.':'The address fits in this preview.');
+
+ }
+ long.onclick=()=>{input.value='123 Example Boulevard Apartment 12B';render()};
+ short.onclick=()=>{input.value='123 Example Blvd Apt 12B';render()};
+ reset.onclick=()=>{input.value=input.defaultValue;font.selectedIndex=0;size.value='10';render()};
+ root.addEventListener('input',render);
+ window.addEventListener('resize',render);
+ root.hidden=false;
+ render();
+});
+</script>
+
+<link rel="icon" href="/favicon.png" type="image/png"></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All guides</a><h1>How to Upload Avery Templates to Canva</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-17">Dec 17, 2026</time></small>
+<p class="intro">To upload an Avery-compatible template to Canva, drag the editable PowerPoint file (.pptx) onto the Canva homepage. Open the converted design and change one name before filling the sheet. If the other labels stay put, you can start editing the rest.</p>
+<nav aria-label="Article contents"><a href="#file">Choose a file</a><a href="#upload">Upload steps</a><a href="#font-check">Check text fit</a><a href="#export">Export a PDF</a><a href="#fix">Fix an import</a></nav>
+<section id="file"><h2>Which file should you upload?</h2>
+<p>For this walkthrough, use our <a href="/avery-5160-canva-template/">5160 and 8160 address template</a>. It has one US Letter page with 30 separate text boxes. The layout is an independent Paper &amp; Batch design. The <a href="https://www.avery.com/templates/5160">official Avery 5160 page</a> offers other formats, including Word, so your download may look different.</p>
+<p><a class="button" href="/downloads/avery-address-labels-canva.pptx" download>Download the practice PPTX</a></p>
+<ul>
+<li><strong>Editable PPTX.</strong> Choose this for changing fonts, text or artwork in Canva. If your pack has another number, use the <a href="/print-avery-labels-from-canva/#templates">template finder</a> to get the matching file.</li>
+<li><strong>Fillable PDF.</strong> If you just want to type addresses, open the <a href="/downloads/avery-address-labels-fillable.pdf" download>fillable version</a> in a PDF reader. Its form fields are designed for that workflow.</li>
+<li><strong>Alignment PDF.</strong> This file puts the cut lines on paper so you can check spacing. Using it as a design background can leave visible outlines on your labels.</li>
+<li><strong>Word file or screenshot.</strong> Keep a Word template in Word or get an editable PPTX for the same product number. Changing the filename extension will not convert it. A screenshot gives you a single image with no individual address boxes.</li>
+</ul></section>
+<section id="upload"><h2>Import the template from Canva’s homepage</h2>
+<ol>
+<li>Save the practice file to your computer. Look for <strong>avery-address-labels-canva.pptx</strong> in Downloads. Start with the sample text so you can check the layout before adding personal addresses.</li>
+<li>Sign in to <a href="https://www.canva.com/">Canva</a> in a desktop browser. From Home, drag the file onto the page or choose <strong>Upload</strong> and browse to it. There is no need to create a blank widescreen presentation first.</li>
+<li>Wait for the conversion. A single presentation normally opens in a new editor tab. If you stay on Home, look in <strong>Projects → Uploads</strong> and open the imported design.</li>
+<li>Check for one portrait sheet with three columns and ten rows. Double-click “Sample Recipient” in the upper-left label. Replace just those words with “Jordan Lee”. The sample street and city should stay below the name, and the other 29 names should remain unchanged.</li>
+<li>Keep a clean copy of the imported design. On a working copy, try your longest entry first. Once it fits, fill the other boxes and clear unused examples.</li>
+</ol>
+<p>For more ways to start the conversion, see <a href="https://www.canva.com/en_gb/help/powerpoint-import/">Canva’s PowerPoint import guide</a>. If you prefer to keep your address list in your browser, the <a href="/avery-5160-canva-template/#bulk-maker">CSV label maker</a> can generate the sheet locally.</p></section>
+<section id="font-check"><h2>Will the address still fit after import?</h2>
+<p>The practice file uses 10 pt Arial with 12 pt line spacing. Each text box is 169 points wide and 44 points high. Three lines take 36 points. If a different font pushes the apartment number onto a fourth line, those four lines need 48 points.</p>
+<div id="fit-demo" hidden>
+<label>Street line<input type="text" value="123 Example Street" maxlength="80" autocomplete="off"></label>
+<div class="formats"><label>Font<select><option>Arial</option><option>Georgia</option><option>Courier New</option></select></label>
+<label>Type size<select><option value="9">9 pt</option><option value="10" selected>10 pt</option><option value="11">11 pt</option></select></label></div>
+<div class="paper-label"><div class="text-area"><div class="lines"><div>Jordan Lee</div><div id="street"></div><div>Example City, ST 00000</div></div></div></div>
+<p role="status"></p>
+<div class="actions"><button type="button">Try a long line</button><button type="button">Use abbreviations</button><button type="button">Reset</button></div>
+<small>Digital estimate using your browser’s available fonts. The dotted outline marks the text box. Your input stays in this page and does not change the PPTX.</small>
+</div>
+<p>Try “123 Example Boulevard Apartment 12B” and then “123 Example Blvd Apt 12B”. Keep the apartment number. If the line still wraps, check the font and spacing in Canva before widening the box. A wider box can push text onto the next label.</p></section>
+<section id="export"><h2>Export a sheet you can check</h2>
+<p>Choose <strong>Share → Download → PDF Print</strong>. Select the working page only. For this inset address layout, leave crop marks and bleed off. Open the PDF and check the page dimensions in its properties. A full sheet should measure <strong>8.5 × 11 inches</strong> (612 × 792 points). A single 2⅝ × 1-inch page contains only one label.</p>
+<p>Look at the first and last rows for clipped text and leftover “Sample Recipient” entries. Print on plain paper at 100% and compare the sheet with the stock. The <a href="/avery-5160-canva-template/#avery-8160">four-corner check</a> helps separate an import problem from a print scaling problem. See <a href="https://www.canva.com/help/download-file-types/">Canva’s download formats</a> for export options.</p></section>
+<section id="fix"><h2>What went wrong with the upload?</h2>
+<h3>The file opens as one picture</h3>
+<p>Try placing a text cursor inside a name. If the whole page moves, undo the move. Check that you selected the original editable PPTX. A scan saved inside a presentation still behaves like a picture. If you only have one piece of artwork, <a href="/print-avery-labels-from-canva/#avery-import">repeat that design in Avery Design &amp; Print</a>.</p>
+<h3>The text changed but the grid looks right</h3>
+<p>Compare the first box with the original three lines. Restore the font and check for extra paragraph breaks. If the street stays on one line but the city is clipped, check line spacing as well as font size.</p>
+<h3>The whole page looks small or slides down the sheet</h3>
+<p>If you see a portrait sheet sitting inside a landscape canvas, import the original file from Home as its own design. If the PDF is already US Letter, compare a plain-paper print with the <a href="/downloads/avery-address-labels-alignment.pdf" download>5160 alignment test</a>. When both prints drift, follow the <a href="/avery-labels-not-lining-up/">printer alignment guide</a>.</p>
+<h3>My tent card names are upside down</h3>
+<p>For <a href="/avery-5302-canva-template/#preview">5302 folded cards</a>, the upper names should be rotated 180° and the lower names upright. Check the fold preview before changing any rotations.</p></section>
+</article></main>
+<footer><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav></div></footer>
+</body></html>
