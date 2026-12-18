@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix Barcode Scanning Problems | Free Troubleshooter</title>
+<meta name="description" content="Troubleshoot unreadable barcodes, missing zeros and scanners that beep without typing. Compare scan results and print Code 128, UPC-A, EAN-13 or QR test images.">
+<link rel="canonical" href="https://infontic.com/how-to-fix-barcode-scanning-problems/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Fix Barcode Scanning Problems"><meta property="og:url" content="https://infontic.com/how-to-fix-barcode-scanning-problems/"><meta property="og:image" content="https://infontic.com/how-to-fix-barcode-scanning-problems/sample.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Fix Barcode Scanning Problems","mainEntityOfPage":"https://infontic.com/how-to-fix-barcode-scanning-problems/","image":"https://infontic.com/how-to-fix-barcode-scanning-problems/sample.png","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"}}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="trouble.js"></script>
+<style>
+.help p,li{line-height:1.65;margin-bottom:1em}.help h2{margin-top:1.3em}#steps{padding-left:22px}
+#symbol.square{max-width:220px;margin:auto}#known{display:block;margin:10px auto;text-align:center}#try{margin-top:12px;width:100%}#counts,#reset{margin:12px 0}#ticket{margin-bottom:12px}#finding{margin-top:0}
+@media print{
+header,footer,.heroText,.editor,.help,#analysis,.output button,.downloads,.output .hint,noscript{display:none!important}
+main.wrap,.workspace,.output{display:block;width:100%;padding:0;background:white;border:0}#symbol{width:3in;margin:auto;box-shadow:none}#symbol.square{width:1.6in}#ticket{text-align:center;break-inside:avoid}
+}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/barcode-qr-code-label-generator/">Barcode maker</a> · <a href="/code-128-vs-upc-vs-ean/">Compare types</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small>PRODUCT LABELS / SCANNER TESTS</small>
+<h1>How to Fix Barcode Scanning Problems</h1>
+<p>Before you reprint a batch, scan a label that worked yesterday. Use the same reader and barcode type. If that label works, compare the two prints. If the reader beeps but the app stays blank, test where the data goes.</p></div>
+<noscript>Enable JavaScript for the interactive tests or follow the checks below.</noscript>
+<div class="workspace" id="troubleshooter">
+<div class="editor"><h2>Barcode Troubleshooter</h2>
+<label>What happens?<select id="symptom"><option value="none">No scan at all</option><option value="sometimes">Only reads sometimes</option><option value="host">Beeps but no text appears</option><option value="wrong">Wrong value or missing characters</option></select></label>
+<label>Barcode type<select id="type"><option value="CODE128">Code 128</option><option value="UPC">UPC-A</option><option value="EAN13">EAN-13</option><option value="QR">QR code</option></select></label>
+<div id="conditions">
+<label>Where is the code?<select id="medium"><option value="paper">Paper or matte stock</option><option value="gloss">Glossy, clear or curved packaging</option><option value="screen">Phone or computer screen</option></select></label>
+<label>Does a known good label of this type scan?<select id="control"><option value="unknown">Not tested yet</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+</div>
+<div id="comparison" hidden>
+<p class="hint">No reader handy? Replace both values with a practice pair.</p>
+<div class="downloads"><button id="zeros">Missing zeros</button><button id="suffix">Extra line break</button></div>
+<label>Expected value<textarea id="expected" rows="2" spellcheck="false" autocomplete="off"></textarea></label>
+<label>Received value<textarea id="actual" rows="2" spellcheck="false" autocomplete="off"></textarea></label>
+<p id="counts" class="hint"></p><p class="hint">A keyboard-mode scanner can type directly here. An Enter suffix may add a line break. Changing the barcode type clears both values.</p></div>
+<button id="reset">Reset test</button>
+<p class="hint">This tool uses your answers and pasted text in this tab. It does not access your camera, inspect the printer or grade barcode quality.</p><a class="jump" href="#output">See recommended checks ↓</a>
+</div>
+<div class="output" id="output">
+<div id="analysis" aria-live="polite"><h2 id="finding">Suggested checks</h2><ol id="steps"></ol></div>
+<div id="ticket"><h2><span id="format">Barcode</span> test</h2>
+<canvas id="symbol" aria-label="Sample barcode for scanner testing"></canvas><code id="known"></code>
+<p>Practice sample only. Keep out of live checkout and stock records.</p></div>
+<div class="downloads"><button id="save" class="primary">Download PNG</button><button id="print">Print test</button></div>
+<button id="try">Compare a scan with this sample</button>
+<p class="hint">Use a separate reader or print the sample first. A phone camera may open a QR link instead of typing the URL.</p>
+</div></div>
+<section class="help">
+<h2>1. Separate a printing fault from a reader issue</h2>
+<p>Take one failing label and one working label of the same type. Try each with the same reader, then repeat with a second compatible device if available. Keep a record of which combinations work.</p>
+<ul><li><strong>One label fails on both readers.</strong> Compare the original artwork with the print. Look for cropped ends, a fold through the bars or a streak down the sheet.</li>
+<li><strong>Both labels fail on one reader.</strong> Check power, pairing and which formats the device supports. A reader that handles UPC-A might have Code 128 disabled. A QR code needs a reader that supports two-dimensional symbols.</li>
+<li><strong>Both labels work in a text editor.</strong> Check the receiving app’s field, item lookup rules and accepted identifier length before changing the artwork.</li></ul>
+<h2>2. Check the clear space and print scale</h2>
+<p>The blank area around a barcode is its quiet zone. A border, price sticker or neighboring code can intrude even when the bars look sharp. Keep both ends clear on a linear barcode. For a QR code, leave at least four small squares of blank space on every side. See <a href="https://www.qrcode.com/en/howto/code.html">DENSO WAVE’s margin diagram</a>.</p>
+<p>For a quick comparison, print the original PDF at Actual Size or 100% on plain paper. Turn off Fit. Try black on white before introducing color or clear film. If the matte proof reads and the glossy package fails, change the angle to reduce glare or try an opaque white backing. On a bottle, compare the flat proof with the same design wrapped around the curve.</p>
+<p>If the symbol is too dense, give it more space on a wider label. Never shorten an assigned retail number to make it fit. For internal codes, compare layouts in the <a href="/how-to-print-barcode-labels-in-word/">Word template finder</a>. For square codes, use the <a href="/how-to-create-qr-code-labels-in-canva/">QR label designer</a>.</p>
+<h2>3. Find out where the characters changed</h2>
+<p>Use <strong>Wrong value or missing characters</strong> in the <a href="#troubleshooter">troubleshooter</a>. Compare the intended scan value with the text sent by the reader. A caption can differ from the encoded value, especially if you supplied a separate value column in the <a href="/barcode-qr-code-label-generator/">barcode maker</a>.</p>
+<ul><li><strong>000427 becomes 427.</strong> If a plain text editor shows all six digits, check spreadsheet conversion. Format the target column as text and reimport the original data. The <a href="/how-to-print-barcode-labels-from-google-sheets/">CSV validator</a> flags leading zeros that are still present.</li>
+<li><strong>036000291452 becomes 0036000291452.</strong> Some scanners report UPC-A in EAN-13 form. Check the required length before removing any zeros. Review the <a href="/code-128-vs-upc-vs-ean/">barcode type comparison</a>.</li>
+<li><strong>BIN-0042 looks right but search fails.</strong> Compare the lengths. A trailing space or a line break can change a lookup. If punctuation changes, check the reader’s keyboard country and the computer’s input language.</li></ul>
+<h2>4. Confirm the fix before a full print run</h2>
+<p>Change one setting at a time and save the original configuration. Test a short code and the longest one you use. Scan labels from the first and last rows in the actual app’s test environment. Confirm the correct item appears and that a single scan creates only one entry.</p>
+<p>A readable test image confirms only that particular scan. For a retailer’s print quality requirement, follow its verification procedure. For device-specific advice, consult your model’s manual. See <a href="https://docs.zebra.com/us/en/scanners/general/ds8-series/ds82-qsg/r-ds4678-qrg-troubleshooting.html">Zebra’s troubleshooting example</a> and <a href="https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/GS1-2DRetailPOS-Guideline-i1.1-r-2025-12-15#page=42">GS1’s retail guidance on contrast and quiet zones</a>.</p>
+</section></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
