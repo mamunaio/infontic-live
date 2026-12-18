@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code 128 vs UPC vs EAN | Free Barcode Type Selector</title>
+<meta name="description" content="Choose a barcode for internal SKUs or retail checkout. Compare Code 128, UPC-A and EAN-13, check a GTIN check digit and preview your barcode online.">
+<link rel="canonical" href="https://infontic.com/code-128-vs-upc-vs-ean/">
+<meta property="og:type" content="article"><meta property="og:title" content="Code 128 vs UPC vs EAN"><meta property="og:url" content="https://infontic.com/code-128-vs-upc-vs-ean/"><meta property="og:image" content="https://infontic.com/code-128-vs-upc-vs-ean/comparison.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Code 128 vs UPC vs EAN","mainEntityOfPage":"https://infontic.com/code-128-vs-upc-vs-ean/","image":"https://infontic.com/code-128-vs-upc-vs-ean/comparison.png","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"}}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="selector.js"></script>
+<style>
+.help p,.help li{line-height:1.7;margin:0 0 1em}.help h2{margin-top:1.3em}.examples{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 15px}.examples button{font-size:.94rem}
+#selector{scroll-margin-top:18px}#art{margin:18px 0 10px}#symbol{max-width:390px;margin:auto}#readout{white-space:pre-wrap}#reason,#extra,#calc,#readout{margin:12px 0}#calc:not(:empty){font-weight:bold}#result{margin-top:6px}.output small{letter-spacing:.12em;font-weight:bold}.output a{display:block;margin-top:15px}
+.scroll{overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;background:white}th,td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:normal}thead{background:#e7eee3}tbody th{white-space:nowrap}
+.help img{display:block;width:100%;height:auto;border-radius:14px;margin:18px auto}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/barcode-qr-code-label-generator/">Barcode maker</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small>PRODUCT LABELS / BARCODE GUIDE</small>
+<h1>Code 128 vs UPC vs EAN</h1>
+<p>For an internal SKU like BIN-0042, try <strong>Code 128</strong>. For retail checkout, start with the product’s assigned number and the store’s requirements. <strong>UPC-A</strong> carries a GTIN-12 and <strong>EAN-13</strong> carries a GTIN-13. <a href="#compare">Compare the three formats ↓</a></p></div>
+<noscript>Enable JavaScript for the selector or use the comparison below.</noscript>
+<div class="workspace" id="selector">
+<div class="editor">
+<h2>Barcode Type Selector</h2>
+<label>Where will you scan it?<select id="use"><option value="stock">Internal inventory or bins</option><option value="retail">Retail checkout, format unknown</option><option value="upc">Retailer requests UPC-A</option><option value="ean">Retailer requests EAN-13</option><option value="partner">Partner requests GS1-128</option></select></label>
+<label id="input"><span id="label">Internal SKU or bin code</span><input id="code" value="BIN-0042" maxlength="100" autocomplete="off" spellcheck="false"></label>
+<strong>Try an example</strong><div class="examples"><button data-case="stock">Bin SKU</button><button data-case="upc">UPC-A</button><button data-case="ean">EAN-13</button><button data-case="retail">No GTIN yet</button></div>
+<p class="hint">Examples replace the current entry. Use them for practice only. Your input stays in this browser. The check covers number structure and the final digit. It cannot assign a GTIN or verify ownership.</p>
+</div>
+<div class="output"><small>YOUR RESULT</small>
+<div aria-live="polite"><h2 id="result">Choose a use</h2><p id="reason"></p><p id="calc"></p><p id="extra"></p></div>
+<div id="art" hidden><canvas id="symbol"></canvas><p id="readout"></p><button class="primary" id="save" disabled>Download preview PNG</button></div>
+<p class="hint">Preview images illustrate encoding. Retail packaging needs a separate size, print quality and acceptance check.</p>
+<a id="stockLink" href="/barcode-qr-code-label-generator/">Make Code 128 label sheets →</a>
+<a id="gsLink" href="https://www2.gs1.org/services/verified-by-gs1" hidden>Look up the number at Verified by GS1 →</a>
+</div></div>
+<section class="help" id="compare">
+<h2>What changes between the three barcodes?</h2>
+<p>A SKU is a code your business uses to track stock. A Global Trade Item Number (GTIN) identifies a trade item across businesses. The barcode is the pattern of bars that a scanner reads. The same product can have an internal SKU and a separate retail GTIN.</p>
+<img src="comparison.png" width="1200" height="430" loading="lazy" alt="Three example symbols showing BIN-0042 in Code 128, a 12-digit UPC-A and a 13-digit EAN-13.">
+<div class="scroll" tabindex="0" role="region" aria-label="Barcode comparison"><table><thead><tr><th>Format</th><th>What it carries</th><th>Typical use</th><th>What to check</th></tr></thead><tbody>
+<tr><th scope="row">Code 128</th><td>Variable-length text or digits</td><td>Bin, asset or stock labels</td><td>Reader support and exact SKU</td></tr>
+<tr><th scope="row">UPC-A</th><td>12 digits including the check digit</td><td>Checkout for a GTIN-12</td><td>Full number, including any initial zero</td></tr>
+<tr><th scope="row">EAN-13</th><td>13 digits including the check digit</td><td>Checkout for a GTIN-13</td><td>Assigned GTIN and retailer requirements</td></tr>
+</tbody></table></div>
+<p>This comparison focuses on UPC-A and EAN-13. Shorter symbols such as UPC-E and EAN-8 need their own checks. A 14-digit number on a case also needs a separate review. Keep the full identifier when asking the trading partner which symbol to use.</p>
+<h2>Three decisions for a small shop</h2>
+<p><strong>Restocking a shelf.</strong> A shop uses <code>TEA-MINT-50</code> for a 50 g pouch. Its inventory app searches for that exact string. Choose Code 128 and scan into a blank text field first. Confirm the hyphens and case match. For multiple items, use <a href="/how-to-create-barcode-labels-in-excel/">Excel</a> or the <a href="/how-to-print-barcode-labels-from-google-sheets/">Google Sheets CSV validator</a>.</p>
+<p><strong>Sending the pouch to a retailer.</strong> Ask for the required barcode format. If you resell the product, look up the existing GTIN on its packaging or in the supplier record. If you own the brand and need a new number, start with <a href="https://www2.gs1.org/standards/get-barcodes">GS1’s barcode guidance</a>. Typing a 12-digit SKU into a Code 128 generator still produces a Code 128 symbol.</p>
+<p><strong>Labeling a carton.</strong> A partner may require GS1-128 with a batch number or expiration date. GS1-128 uses a special FNC1 character after the start and standardized application identifiers. Printing parentheses around a lot number in ordinary Code 128 cannot add that structure. Request the partner’s label specification before making a batch.</p>
+<h2>How to check the last digit</h2>
+<p>Choose the UPC-A example above. For <code>036000291452</code>, set aside the final 2. Starting at the right of the remaining 11 digits, multiply alternately by 3 and 1. The weighted sum is 58. Adding 2 brings it to 60, the next multiple of ten. When the sum is already a multiple of ten, the check digit is zero.</p>
+<p>Change the last digit to 3. The selector stops the preview and flags the mismatch. Check every digit against the original record before correcting anything. Code 128 uses its own internal symbol check, which the encoder adds automatically. Keep the SKU as entered.</p>
+<h2>Why did my scanner add a zero?</h2>
+<p>Some scanner configurations report a UPC-A value in 13-digit form with a leading zero. Compare <code>036000291452</code> with <code>0036000291452</code>. They can represent the same identifier. Check the scanner output setting and the format your inventory software expects before editing your catalog.</p>
+<p>For internal printing, follow the <a href="/how-to-print-barcode-labels-in-word/">Word barcode guide</a>. For a link customers open on a phone, see <a href="/how-to-create-qr-code-labels-in-canva/">QR labels in Canva</a>.</p>
+<h2>Standards and verification</h2>
+<p>See GS1’s <a href="https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/GS1-2DRetailPOS-Guideline-i1.1-r-2025-12-15#page=27">retail barcode examples</a>, <a href="https://www2.gs1.org/services/check-digit-calculator">check digit calculator</a> and <a href="https://support.gs1.org/support/solutions/articles/43000734455-what-is-the-format-of-gs1-128-">GS1-128 format guide</a>. Use <a href="https://www2.gs1.org/services/verified-by-gs1">Verified by GS1</a> to check assignment details separately.</p>
+</section></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
