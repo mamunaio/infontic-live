@@ -1,0 +1,40 @@
+[hidden]{display:none!important}
+.nav{flex-wrap:wrap;gap:8px}
+main.wrap{max-width:1060px;padding:42px 0 62px;overflow-wrap:anywhere}
+.heroText small{font-weight:700;letter-spacing:.12em;color:var(--green)}
+.heroText h1{font-size:clamp(2.7rem,4.6vw,4rem);line-height:1.03;margin:12px 0}
+.heroText p{margin:12px 0 28px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:24px}
+.editor,.output{border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,30px);min-width:0;background:#fffdf8}
+.output{background:#e7eee3}
+.workspace h2,.help h2{font-size:2.25rem;line-height:1.1;margin:26px 0 16px}
+.workspace h2:first-child{margin-top:0}
+.workspace label{display:block;font-size:.95rem;font-weight:650;margin:12px 0;min-width:0}
+input,select,textarea,button{font:inherit;font-size:16px;color:#173e30;padding:10px 12px;border-radius:9px;background:white;border:1px solid #98ac9c;max-width:100%}
+input,select,textarea{display:block;margin-top:4px;font-weight:400;width:100%;min-width:0}
+button{cursor:pointer;line-height:1.4;font-weight:600}
+button:disabled{cursor:default;opacity:.48}
+button:hover:not(:disabled),:is(button,select,textarea,input):focus-visible{outline:2px solid #c08632;outline-offset:2px}
+.primary,.switch [aria-pressed=true],#grid button[aria-pressed=true]{color:white;background:#214d39}
+.switch,.pair,.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair label{margin:0}
+.hint,#note,#encoded,#bulk p{font-size:.91rem;color:#43594c;line-height:1.5}
+#grid{display:grid;gap:5px}
+#grid button{padding:6px;min-height:36px;font-size:14px}
+.used{background:#d9e9d8}
+.link{margin-top:18px;border:none;font-size:14px;text-decoration:underline;background:none}
+#art{padding:16px;border-radius:12px;background:#cfdcca}
+canvas{display:block;width:100%;height:auto;background:white;box-shadow:0 3px 12px #153c2817}
+#summary{font-weight:700;margin-bottom:16px}
+#error{color:#80350d;background:#ffeedc;padding:14px;border-radius:9px}
+.paging{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.paging button{padding:6px 16px}
+#sheet{max-width:320px;margin:0 auto 14px}
+#sheetPng{display:block;margin:auto}
+.help{max-width:800px;margin:40px auto}
+footer.wrap{padding:28px 0}
+@media(max-width:740px){.workspace{grid-template-columns:100%;gap:16px}.nav nav{font-size:14px}main.wrap{width:calc(100% - 30px);padding-top:24px}.switch button,.downloads button{font-size:14px;padding:10px 5px}.workspace h2{font-size:2rem}.editor{display:flex;flex-direction:column}.editor .link{align-self:start}}
+
+
+.jump{display:none}#details,#preview{scroll-margin-top:16px}
+@media(max-width:740px){.jump{display:block;margin:14px 0;font-weight:bold}}

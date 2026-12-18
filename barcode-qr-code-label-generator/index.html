@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Barcode &amp; QR Code Label Generator | Paper &amp; Batch</title>
+<meta name="description" content="Make Code 128 and QR labels with a product name, SKU and price. Import CSV, choose an Avery starting position and download printable PDF sheets or PNG images.">
+<link rel="canonical" href="https://infontic.com/barcode-qr-code-label-generator/">
+<meta property="og:title" content="Free Barcode &amp; QR Code Label Generator">
+<meta property="og:url" content="https://infontic.com/barcode-qr-code-label-generator/">
+<meta property="og:type" content="website"><meta property="og:image" content="https://infontic.com/barcode-qr-code-label-generator/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="maker.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Barcode & QR Code Label Generator","url":"https://infontic.com/barcode-qr-code-label-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="libraries.js"></script><script defer src="maker.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap">
+<div class="heroText"><small>PRODUCT LABELS &nbsp; / &nbsp; US LETTER</small>
+<h1>Free Barcode &amp; QR Code Label Generator</h1>
+<p>Design one label or import a product list. Your entries and files are processed in this tab.</p></div>
+<noscript>Enable JavaScript to generate codes and print sheets.</noscript>
+<div class="workspace" id="work">
+<div class="editor">
+<h2 id="details">1. Product details</h2>
+<div class="switch"><button id="single" aria-pressed="true">One product</button><button id="batch" aria-pressed="false">CSV import</button></div>
+<div id="manual">
+<label>Product name<input id="product" value="Cedar &amp; Sage" autocomplete="off"></label>
+<div class="pair"><label>SKU<input id="sku" value="CS-001" autocomplete="off"></label><label>Price<input id="price" value="$12.00" autocomplete="off"></label></div>
+<label>Value to encode<input id="value" placeholder="Defaults to SKU" autocomplete="off"></label>
+<label>Quantity<input id="qty" type="number" min="1" max="500" value="6"></label>
+</div>
+<div id="bulk" hidden>
+<label>UTF-8 CSV file<input id="upload" type="file" accept=".csv,text/csv"></label>
+<p><a href="products.csv" download>Download sample CSV</a> · <a href="#csv">Column guide</a></p>
+<label>Or paste CSV<textarea id="csvText" rows="6" spellcheck="false" placeholder="product,sku,price,value,quantity"></textarea></label>
+</div>
+<label>Code type<select id="type"><option value="bar">Code 128 barcode</option><option value="qr">QR code</option></select></label>
+<p class="hint" id="typeHelp"></p>
+<a class="jump" href="#preview">Jump to preview and downloads ↓</a>
+<h2>2. Sheet layout</h2>
+<label>Avery template<select id="stock">
+<option value="5160">5160 / 8160 · 2⅝ × 1 in · 30</option>
+<option value="5161">5161 / 8161 · 4 × 1 in · 20</option>
+<option value="5162">5162 / 8162 · 4 × 1⅓ in · 14</option>
+<option value="5163">5163 / 8163 · 4 × 2 in · 10</option>
+<option value="5164">5164 · 4 × 3⅓ in · 6</option>
+</select></label>
+<label>First position on sheet 1<select id="start"></select></label>
+<p class="hint">Count across from the top left. Click a spot to move the start. Later sheets begin at position 1.</p>
+<div id="grid" role="group" aria-label="Choose the first label position"></div>
+<button class="link" id="clear">Clear product data</button>
+</div>
+<div class="output" id="preview">
+<h2>Live label preview</h2>
+<label id="rowPicker" hidden>Preview product<select id="row"></select></label>
+<p id="error" role="alert" hidden></p>
+<div id="art"><canvas id="label" aria-label="Selected product label"></canvas></div>
+<p id="encoded"></p>
+<div id="summary" role="status"></div>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging" id="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<canvas id="sheet" width="1224" height="1584" aria-label="Current printable sheet"></canvas>
+<button id="sheetPng">Current sheet PNG</button>
+<a class="jump" href="#details">↑ Edit product details</a><p class="hint">PDF includes every sheet. Label PNG saves one product. Sheet PNG saves the displayed page at 2448 × 3168 pixels. Use PDF for actual-size printing.</p>
+</div></div>
+<section class="help"><h2>What should the code contain?</h2>
+<p>For inventory, choose Code 128 and enter a short SKU such as CS-001. For a product page, choose QR and enter the full https:// address. The value field overrides the SKU. Product name and price are printed separately. Changing the price does not change what scans.</p>
+<p>Code 128 here is for ordinary text identifiers. It does not issue retail UPCs, EANs or GS1 identifiers. QR codes are static. Check your destination before printing.</p>
+<h2 id="csv">Make a batch from CSV</h2>
+<p>Save a comma-separated UTF-8 file. Start with <code>product,sku,price,value,quantity</code>. Include a SKU or value for each product. Other fields are optional. Enclose names containing commas in double quotes. Use a text column for SKUs to preserve leading zeros. One code type applies to the whole batch.</p>
+<p>Quantity defaults to one when omitted. Import up to 100 products and 500 labels in total. Rows stay in file order, with copies grouped together. For example, start at 29 on Avery 5160 with three copies of one product and two of another. Sheet one gets two labels. Sheet two gets the remaining three.</p>
+<h2>Print and check a sample</h2>
+<p>Download the PDF, choose US Letter and print at Actual Size or 100% on plain paper. Turn off Fit. Compare the corners with a fresh sheet, then scan one printed code and compare it with the displayed value. Keep the white space around the code clear. Do not feed partially used sheets unless your printer and stock instructions permit it.</p>
+<p>If a value is too dense, shorten it or choose a wider label. For sizing help, use the <a href="/avery-label-number-finder-by-dimensions/">Avery number finder</a> or the <a href="/avery-labels-not-lining-up/">alignment guide</a>. For mailing addresses, open the <a href="/label-maker/">Free Label Maker</a>.</p>
+<p><a href="libraries.js">Bundled software and license notices</a></p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
