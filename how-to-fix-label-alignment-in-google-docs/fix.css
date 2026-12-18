@@ -1,0 +1,16 @@
+.post{overflow-wrap:anywhere}
+#troubleshooter{padding:clamp(12px,3vw,28px);background:#eff4eb;border:1px solid #ceddcf;border-radius:18px;margin:32px 0;color:#173d30}
+#troubleshooter h2{margin:12px 0;font-size:clamp(31px,5vw,46px)}
+#troubleshooter label,#sequence{display:block;margin:16px 0 6px;font:bold 16px/1.5 Arial,sans-serif}
+#troubleshooter input,#troubleshooter select,#troubleshooter button{font:16px/1.4 Arial,sans-serif;background:white;color:#174635;border:1px solid #89a390;border-radius:8px;padding:11px}
+#troubleshooter select{width:100%;box-sizing:border-box;white-space:normal}
+
+#troubleshooter [hidden]{display:none}
+#troubleshooter input{width:100%;box-sizing:border-box}
+.diagnosis,.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.diagnosis{margin:22px 0;grid-template-columns:2fr 3fr;align-items:center}
+#troubleshooter h3{margin:0;font-size:1.7rem}
+#diagram{width:100%;height:auto;border-radius:10px}
+#troubleshooter #estimate{padding:15px;background:#1c4939;color:white;border-radius:10px}
+#troubleshooter button{margin-top:14px;cursor:pointer}
+@media(max-width:610px){.diagnosis,.inputs{grid-template-columns:100%;gap:6px}#diagram{display:block;max-width:190px;margin:0 auto}}

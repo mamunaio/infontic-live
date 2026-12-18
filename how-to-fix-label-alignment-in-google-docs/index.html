@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix Label Alignment in Google Docs</title>
+<meta name="description" content="Fix Google Docs label printing problems. Compare seven alignment patterns, measure drift across rows or columns and check table settings before printing.">
+<link rel="canonical" href="https://infontic.com/how-to-fix-label-alignment-in-google-docs/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Fix Label Alignment in Google Docs">
+<meta property="og:description" content="Fix Google Docs label printing problems. Compare seven alignment patterns, measure drift across rows or columns and check table settings before printing.">
+<meta property="og:url" content="https://infontic.com/how-to-fix-label-alignment-in-google-docs/"><meta property="og:image" content="https://infontic.com/how-to-fix-label-alignment-in-google-docs/proof.png">
+<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Fix Label Alignment in Google Docs", "url": "https://infontic.com/how-to-fix-label-alignment-in-google-docs/", "mainEntityOfPage": "https://infontic.com/how-to-fix-label-alignment-in-google-docs/", "image": "https://infontic.com/how-to-fix-label-alignment-in-google-docs/proof.png", "inLanguage": "en-US", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/about/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://infontic.com/"}, {"@type": "ListItem", "position": 2, "name": "How to Fix Label Alignment in Google Docs", "item": "https://infontic.com/how-to-fix-label-alignment-in-google-docs/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Interactive Alignment Troubleshooter", "url": "https://infontic.com/how-to-fix-label-alignment-in-google-docs/#troubleshooter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="fix.css"><script defer src="fix.js"></script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/templates/">Templates</a> · <a href="/label-maker/">Label Maker</a></nav></div></header>
+<main class="wrap"><article class="post">
+<a href="/#guides">All printing guides</a> · <a href="/word-printing-guides/">Word Printing Guides</a>
+<h1>How to Fix Label Alignment in Google Docs</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-18">Dec 18, 2026</time></small>
+<p>For labels that look right in Google Docs but print off-center, check <strong>File → Page setup → Pages</strong>, match the paper size to your stock and print at <strong>100% or Actual Size</strong>. Compare the first and last rows on plain paper. If they miss by the same amount, check the starting position. If the error grows, check scaling and table spacing.</p>
+<p><a href="#troubleshooter">Diagnose my sheet</a> · <a href="#measure">Measure a proof</a> · <a href="#table">Fix the table</a> · <a href="#print">Check the final print</a></p>
+<section id="troubleshooter">
+<small>GOOGLE DOCS &nbsp; / &nbsp; PRINT DIAGNOSTICS</small>
+<h2>Interactive Alignment Troubleshooter</h2>
+<p>Choose the closest pattern and where you first noticed it. The diagram exaggerates the error so you can compare it with your sheet.</p>
+<noscript>Enable JavaScript for the interactive checks or follow the written guide below.</noscript>
+<label for="pattern">1. What do you see?</label>
+<select id="pattern">
+<option value="shift">All labels shift together</option>
+<option value="down">Each row drifts farther</option>
+<option value="across">Each column drifts farther</option>
+<option value="scale">Edges pull toward the center</option>
+<option value="wrap">Only one address wraps or clips</option>
+<option value="page">A second page appears</option>
+<option value="skew">The sheet tilts or shifts between prints</option>
+</select>
+<label for="stage">2. Where does it first appear?</label>
+<select id="stage"><option value="unknown">I haven’t compared yet</option><option value="docs">In the document or exported PDF</option><option value="paper">Only on the printed sheet</option></select>
+<div class="diagnosis">
+<div><canvas id="diagram" width="450" height="560" role="img" aria-label="Simulated label alignment"></canvas><small>Simulation · crosses mark targets and orange marks show the chosen symptom.</small></div>
+<div aria-live="polite"><h3 id="title"></h3><p id="first"></p><p id="fix"></p><strong>Check the result</strong><p id="verify"></p></div>
+</div>
+<div id="meter">
+<h3>Measure a single direction</h3>
+<p>Use millimeters. Enter positive values for right or down and negative values for left or up. A centered mark is 0.</p>
+<div class="inputs">
+<label>Direction<select id="axis"><option value="v">Vertical</option><option value="h">Horizontal</option></select></label>
+<label><span id="units">Label rows</span><input id="n" type="number" min="2" step="1" value="10"></label>
+<label>First mark (mm)<input id="start" type="number" step="any" value="1"></label>
+<label>Last mark (mm)<input id="end" type="number" step="any" value="1"></label>
+</div>
+<p id="estimate" role="status"></p>
+<small>Example values reset when you change the pattern or direction. Measure between matching points on the same row or column. Count the label positions from the first measured mark through the last, including both endpoints. Exclude spacer cells. The estimate assumes steady drift.</small>
+</div>
+<button id="reset">Reset example</button>
+</section>
+<h2 id="measure">Make a proof that isolates the error</h2>
+<ol><li><strong>Keep the original.</strong> Make a copy of the document. In File → Page setup, choose Pages. Check the paper size and orientation against the packaging. US Letter is 8.5 × 11 inches. A4 is 210 × 297 mm. Switching between them changes the available space.</li>
+<li><strong>Check a fixed version.</strong> Download a PDF from File → Download. Count the rows and pages. If the last row is missing in the PDF, work on the document before changing the printer.</li>
+<li><strong>Test identical marks.</strong> In a duplicate blank layout, place a centered plus sign in the four corner labels and one middle cell. Use the same font, alignment and padding. Print on plain paper at 100% and line its edges up with an unused label sheet against a light.</li>
+<li><strong>Measure from the intended center.</strong> Compare top left with bottom left for vertical drift. Compare top left with top right for horizontal drift. If opposite corners tilt in different directions, check the feed before calculating a correction.</li></ol>
+<img src="proof.png" width="1200" height="630" style="width:100%;height:auto" alt="Simulated first and last row marks. A uniform shift stays 1 mm low. With drift the first row is centered and the tenth row is 1.8 mm low.">
+<h2>Two proofs that call for different fixes</h2>
+<h3>Every row lands 1 mm too low</h3>
+<p>First check for an empty paragraph above the table. If the table itself starts too low, reduce the top margin by 1 mm on a copy. A 12.7 mm margin would become 11.7 mm. Keep row heights unchanged. If the grid is correct but the text sits low inside each cell, adjust vertical alignment or padding instead.</p>
+<h3>Row 1 fits and row 10 is 1.8 mm low</h3>
+<p>Ten rows have nine intervals. The extra distance is 1.8 ÷ 9 = <strong>0.2 mm per interval</strong>. Compare the intended row spacing with the actual spacing. If a custom table advances 25.6 mm where the stock needs 25.4 mm, inspect what added that 0.2 mm. Moving the whole table up would spoil the first row.</p>
+<h2 id="table">Fix the table in Google Docs</h2>
+<ul><li><strong>Columns drift sideways.</strong> In Format → Table → Table options, check the width of both label and spacer columns. On a manual Avery 5160 layout, omitting two 0.125-inch gaps puts the third label 0.25 inch too far left. Compare the <a href="/how-to-print-avery-labels-in-google-docs/#manual">five-column example</a>.</li>
+<li><strong>Rows grow after you paste addresses.</strong> Inspect the first row where the error starts. A minimum height lets a tall cell expand. Remove extra paragraph spacing and unintended blank lines. Under Cell, compare padding and vertical alignment with the row above.</li>
+<li><strong>Only one cell is wrong.</strong> Paste its text without formatting. Check for a long street wrapping onto an extra line or an oversized inline image. For a misplaced address, <a href="/how-to-print-different-labels-on-one-sheet-in-google-docs/#planner">check its table coordinates</a>.</li>
+<li><strong>There is a second page.</strong> If it is blank, inspect the paragraph after the table. If it contains labels, compare the total row heights and gaps with the usable page height in the <a href="/how-to-create-custom-label-sizes-in-google-docs/#calculator">table settings calculator</a>.</li></ul>
+<h2 id="print">When the PDF looks right but the paper does not</h2>
+<p>In File → Print or the PDF print dialog, select the same stock size, one page per sheet and Actual Size or 100%. Disable Fit, Shrink and borderless enlargement where available. If a known 100 mm distance prints as 97 mm, check the <a href="/avery-labels-not-lining-up/">97% scaling example</a> before editing widths.</p>
+<p>Print a second plain-paper proof from the same tray. If the offset changes between attempts, square the paper stack and adjust the guides. Follow the printer’s instructions for label media. Once the corners and middle agree, try one fresh sheet before starting the batch.</p>
+<h2>Reference instructions</h2>
+<p>Google Help covers <a href="https://support.google.com/docs/answer/10296604?hl=en">page setup</a>, <a href="https://support.google.com/docs/answer/1696711?hl=en">table options</a> and <a href="https://support.google.com/docs/answer/143346?hl=en">printing</a>. See also <a href="https://www.avery.com/help/article/recommended-printer-settings-specific-printer-settings">Avery’s printer settings</a>.</p>
+</article></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
