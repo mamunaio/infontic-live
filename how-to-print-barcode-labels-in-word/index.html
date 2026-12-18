@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Barcode Labels in Word | Avery Template Finder</title>
+<meta name="description" content="Find a Word template for your Avery sheet, preview a Code 128 barcode and download a PNG. Print one SKU or merge an Excel list in desktop Word for Windows.">
+<link rel="canonical" href="https://infontic.com/how-to-print-barcode-labels-in-word/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Barcode Labels in Word"><meta property="og:url" content="https://infontic.com/how-to-print-barcode-labels-in-word/"><meta property="og:image" content="https://infontic.com/how-to-print-barcode-labels-in-word/sample.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Print Barcode Labels in Word","mainEntityOfPage":"https://infontic.com/how-to-print-barcode-labels-in-word/","image":"https://infontic.com/how-to-print-barcode-labels-in-word/sample.png","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"}}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="finder.js"></script>
+<style>
+.help p,.help li{line-height:1.7;margin-bottom:1em}.help h2{margin-top:1.3em}#finder{scroll-margin-top:18px}#warning{color:#832b10;background:#fff2d8;padding:12px}#grid{margin:14px 0}#field,.help code{background:white;padding:4px;white-space:pre-wrap;overflow-wrap:anywhere}#field{display:block;padding:12px;margin:10px 0;user-select:all}#spec,#where,#notice,#width{margin:14px 0}#official,#guide{display:block;margin:16px 0}.pair{margin-bottom:12px}#download{margin-bottom:16px}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/word-printing-guides/">Word guides</a> · <a href="/barcode-qr-code-label-generator/">Barcode maker</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small>WORD PRINTING GUIDES / INVENTORY</small>
+<h1>How to Print Barcode Labels in Word</h1>
+<p>Match your Avery sheet, insert a Code 128 image into a label cell and print at 100%. For a different SKU in each cell, use <a href="#merge">a barcode mail merge</a>. The steps below use desktop Word for Windows.</p></div>
+<noscript>Enable JavaScript to preview a code or go directly to the instructions below.</noscript>
+<div class="workspace" id="finder">
+<div class="editor"><h2>Word Template Finder</h2>
+<p>Search 10 rectangular Avery US Letter products. Match the number and printer on your pack.</p>
+<label>Avery number<input id="number" type="search" placeholder="Try 5160 or 8163" maxlength="32"></label>
+<div class="pair"><label>Printer<select id="printer"><option value="">Any printer</option><option>Laser</option><option>Inkjet</option></select></label>
+<label>Labels per sheet<select id="count"><option value="">Any count</option><option>30</option><option>20</option><option>14</option><option>10</option><option>6</option></select></label></div>
+<button id="reset">Reset filters</button><p id="notice" role="status"></p>
+<div id="selection" hidden><label>Matching template<select id="match"></select></label>
+<p id="spec"></p><a id="official" href="https://www.avery.com/templates/5160"></a>
+<label>SKU or inventory code<input id="sku" value="BIN-0042" maxlength="100" spellcheck="false" autocomplete="off"></label>
+<p class="hint">Preview and export happen in your browser. The Avery link opens the template page. Choose Microsoft Word there.</p>
+<a class="jump" href="#output">Preview the barcode ↓</a></div></div>
+<div class="output" id="output" hidden><h2>Code 128 preview</h2>
+<p id="warning" role="alert" hidden></p>
+<div id="picture"><div id="art"><canvas id="barcode" aria-label="Barcode image with human-readable value"></canvas></div>
+<p id="width"></p><button class="primary" id="download">Download barcode PNG</button>
+<p>Prefer a <a href="#native">Word field</a>? Use this text inside field braces.</p><code id="field"></code></div>
+<h2>Choose a label position</h2><p class="hint">Select a cell to locate it in Word. The PNG contains just the barcode.</p>
+<strong id="where" role="status"></strong><div id="grid" role="group" aria-label="Label positions"></div>
+<a id="guide" href="/how-to-print-avery-labels-in-word/#finder">Open this position in the Word layout guide →</a></div></div>
+<section class="help">
+<h2>1. Match your sheet in Word</h2>
+<p>For a laser printer and Avery 5160, choose <strong>Mailings → Labels → Options</strong>. Select Avery US Letter under Label vendors, then 5160 under Product number. Choose OK, leave the address blank, select Full page of the same label and click <strong>New Document</strong>. If the product is missing, use the <a href="#finder">finder</a> to open its official template page and download the Word file instead.</p>
+<p>Click inside the table and choose <strong>Table Layout → View Gridlines</strong>. A 5160 sheet has three label columns and ten rows. The narrow spaces between labels are gutters. To put a code in position 8, count down to row 3 and across to the middle label. Skip the gutter cells.</p>
+<h2>2. Insert a barcode PNG</h2>
+<ol><li>Type <strong>BIN-0042</strong> into the finder and download the PNG. It includes the digits beneath the bars and clear space at both ends. No barcode font is required.</li>
+<li>Click the target cell in Word. Choose <strong>Insert → Pictures → This Device</strong> and select the PNG. Set Wrap Text to In Line with Text.</li>
+<li>Under Picture Format, lock the aspect ratio and set the width shown above. For 5160, a 2.25-inch image leaves 0.375 inch of horizontal room across the label before cell margins. Center the paragraph and set spacing before and after to zero. Confirm the table still fits on one page.</li>
+<li>Copy the image into the other label cells for identical copies. For different images, follow the <a href="/how-to-print-different-labels-on-one-sheet-in-word/">mixed label layout guide</a>. For a whole batch without manual copying, use the <a href="/barcode-qr-code-label-generator/">barcode sheet generator</a>.</li></ol>
+<h2 id="native">Alternative for one code in desktop Word</h2>
+<p>Press <strong>Ctrl+F9</strong> in the label cell to insert a real field. Between the braces, enter <code>DISPLAYBARCODE "BIN-0042" CODE128 \t</code>. Press F9 to update it. If the instruction still appears, press Alt+F9 to switch views. The <code>\t</code> switch adds the readable text. Word renders this field independently, so check its size in Print Preview. The finder’s width setting applies to the PNG.</p>
+<h2 id="merge">3. Print a different barcode for each Excel row</h2>
+<p>Create a column named <strong>SKU</strong>. Format it as Text before entering <code>000427</code>, <code>CS-001</code> and <code>MT-03</code>. Save the workbook. These three distinct values make a useful test for lost zeros and repeated records.</p>
+<ol><li>In a new Word document, choose Mailings → Start Mail Merge → Labels. Pick your template. Choose Select Recipients → Use an Existing List and select the worksheet.</li>
+<li>In the first label, press Ctrl+F9 and enter <code>MERGEBARCODE SKU CODE128 \t</code> inside the field. Use your exact column heading in place of SKU. Choose <strong>Update Labels</strong> to propagate the layout and advance records.</li>
+<li>Preview Results, then use Finish &amp; Merge → Edit Individual Documents. Compare the first three codes with the source rows. If all three show 000427, check the <a href="/how-to-fix-mail-merge-labels-repeating-the-same-address/">Next Record rules</a> and make sure you used a merge field rather than a fixed image.</li></ol>
+<p>See Microsoft’s <a href="https://support.microsoft.com/en-us/word/field-codes-displaybarcode">DisplayBarcode syntax</a>, <a href="https://support.microsoft.com/en-us/word/field-codes-mergebarcode">MergeBarcode reference</a> and <a href="https://support.microsoft.com/en-us/word/add-barcodes-to-labels">barcode label instructions</a>. For help preparing the list, see <a href="/how-to-create-barcode-labels-in-excel/">barcode labels in Excel</a>.</p>
+<h2>4. Check the first and last rows</h2>
+<p>Choose US Letter and print one plain-paper proof at Actual Size or 100%. Hold it against a fresh sheet. If the bottom row drifts, check scaling and the <a href="/how-to-fix-avery-labels-not-aligning-in-word/">Word alignment calculator</a>. If the bars touch the edge, restore the white space instead of cropping the image.</p>
+<p>Scan a printed sample into a plain text editor and compare every character with the SKU. The finder checks digital fit. Your printer, label material and scanner still affect readability. Code 128 here encodes existing identifiers and does not assign retail UPCs or EANs.</p>
+</section></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
