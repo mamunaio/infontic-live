@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:image" content="https://infontic.com/barcode-qr-code-label-generator/example.png">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="maker.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Barcode & QR Code Label Generator","url":"https://infontic.com/barcode-qr-code-label-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script defer src="libraries.js"></script><script defer src="maker.js"></script></head>
+<script defer src="libraries.js"></script><script defer src="maker.js?v=sku1"></script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
 <main class="wrap">
 <div class="heroText"><small>PRODUCT LABELS &nbsp; / &nbsp; US LETTER</small>
@@ -25,7 +25,7 @@
 <label>Value to encode<input id="value" placeholder="Defaults to SKU" autocomplete="off"></label>
 <label>Quantity<input id="qty" type="number" min="1" max="500" value="6"></label>
 </div>
-<div id="bulk" hidden>
+<div id="bulk" data-sku-import="true" hidden>
 <label>UTF-8 CSV file<input id="upload" type="file" accept=".csv,text/csv"></label>
 <p><a href="products.csv" download>Download sample CSV</a> · <a href="#csv">Column guide</a></p>
 <label>Or paste CSV<textarea id="csvText" rows="6" spellcheck="false" placeholder="product,sku,price,value,quantity"></textarea></label>
@@ -64,6 +64,7 @@
 <p>For inventory, choose Code 128 and enter a short SKU such as CS-001. For a product page, choose QR and enter the full https:// address. The value field overrides the SKU. Product name and price are printed separately. Changing the price does not change what scans.</p>
 <p>Code 128 here is for ordinary text identifiers. It does not issue retail UPCs, EANs or GS1 identifiers. QR codes are static. Check your destination before printing.</p>
 <p>Preparing a product for checkout? <a href="/code-128-vs-upc-vs-ean/">Compare Code 128, UPC and EAN</a> and check the final digit of a retail number.</p>
+<p>Need codes for a new product line? <a href="/how-to-create-sku-numbers-for-small-business/">Create SKUs for colors and sizes</a> and check them against your inventory list.</p>
 <h2 id="csv">Make a batch from CSV</h2>
 <p><a href="/how-to-create-barcode-labels-in-excel/">Create barcode labels in Excel</a> with a sample workbook, live preview and duplicate SKU check.</p>
 <p><a href="/how-to-print-barcode-labels-from-google-sheets/">Print barcode labels from Google Sheets</a> and validate product rows before printing.</p>

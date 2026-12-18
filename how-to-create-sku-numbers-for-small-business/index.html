@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create SKU Numbers for Small Business | SKU Generator</title>
+<meta name="description" content="Create SKU numbers for product colors and sizes, check for duplicates and download a CSV. Use the free SKU generator to turn your list into printable barcode labels.">
+<link rel="canonical" href="https://infontic.com/how-to-create-sku-numbers-for-small-business/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create SKU Numbers for Small Business"><meta property="og:url" content="https://infontic.com/how-to-create-sku-numbers-for-small-business/"><meta property="og:image" content="https://infontic.com/how-to-create-sku-numbers-for-small-business/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Create SKU Numbers for Small Business","mainEntityOfPage":"https://infontic.com/how-to-create-sku-numbers-for-small-business/","image":"https://infontic.com/how-to-create-sku-numbers-for-small-business/example.png","datePublished":"2026-12-18","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"}}</script>
+<script defer src="generator.js"></script>
+<style>
+.help p,.help li{line-height:1.7;margin-bottom:1em}.help h2{margin-top:1.3em}
+#sample{font:bold clamp(20px,2.2vw,28px) monospace;color:#18432e;display:block;margin:12px 0}
+#problem,.conflict{color:#902d0a;background:#fff0dc}#problem{padding:12px;border-radius:8px;margin:12px 0}
+#rows{max-height:350px;overflow:auto;margin:16px 0;background:white;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.91rem;text-align:left}
+th,td{padding:10px 7px;border-bottom:1px solid #e0e6db}
+th{position:sticky;top:0;background:#d5e4d3}td:last-child{font-family:monospace;font-weight:bold}
+#rows input{width:19px;height:19px;margin:0;accent-color:#204837;cursor:pointer}
+.off{opacity:.6}#send{width:100%;margin:12px 0}#notice{font-size:.93rem}#all{margin:6px 0;padding:6px 0}.help img{width:100%;height:auto;border-radius:14px;margin-bottom:18px}
+@media(max-width:450px){table{font-size:13px}th,td{padding:9px 5px}.pair{display:block}.pair label{margin:10px 0}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/barcode-qr-code-label-generator/">Barcode maker</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small>INVENTORY / PRODUCT LABELS</small>
+<h1>How to Create SKU Numbers for Small Business</h1>
+<p>Give each product style a short code, then add the details that distinguish one sellable variant from another. A navy tee in medium might be <strong>TEE-042-NVY-M</strong>. Another copy of that same tee gets the same SKU. <a href="#steps">See the worked example ↓</a></p></div>
+<noscript>Enable JavaScript to generate SKUs or read the steps below.</noscript>
+<div class="workspace" id="generator">
+<form class="editor" id="fields">
+<h2>Free SKU Generator</h2>
+<label>Short product name (up to 24 characters)<input id="product" value="Classic Tee" autocomplete="off"></label>
+<div class="pair"><label>Product prefix<input id="prefix" value="TEE" spellcheck="false"></label><label>Style number<input id="series" value="042" inputmode="numeric"></label></div>
+<label>Color codes<input id="colors" value="NVY, OAT" spellcheck="false"></label>
+<label>Size codes<input id="sizes" value="S, M, L" spellcheck="false"></label>
+<p class="hint">Separate codes with commas. Use up to five letters or digits per code. Leave either list blank if it does not apply.</p>
+<label>Labels per variant<input id="copies" type="number" min="1" max="500" value="1"></label>
+<label>Existing SKUs (optional)<textarea id="existing" rows="3" placeholder="Paste your SKU column here, one per line" spellcheck="false"></textarea></label>
+<p class="hint">Only the list you paste is checked. Your data stays in this browser.</p>
+<button type="button" id="example">Reset example</button><a class="jump" href="#results">See your SKUs ↓</a>
+</form>
+<div class="output" id="results"><h2>Variant list</h2>
+<div aria-live="polite"><strong id="sample"></strong><div id="total"></div></div>
+<p id="problem" role="alert" hidden></p>
+<div id="rows"><table aria-label="Generated product codes"><thead><tr><th>Use</th><th>Product</th><th>SKU</th></tr></thead><tbody id="variants"></tbody></table></div>
+<button id="all" class="link">Select all variants</button>
+<div class="downloads"><button id="copy" disabled>Copy SKUs</button><button id="csv" disabled>Download CSV</button></div>
+<button id="send" class="primary" disabled>Make barcode labels →</button>
+<p id="notice" role="status"></p>
+<p class="hint">Uncheck combinations you do not sell. Export up to 100 variants and 500 labels. The barcode maker opens in this tab with your selected rows and Avery 5163 as the starting layout. Download the CSV first to keep a copy.</p>
+</div></div>
+<section class="help" id="steps">
+<h2>1. Decide what gets its own SKU</h2>
+<p>A stock keeping unit (SKU) is an internal identifier for an item you track. Ask one question at the packing table. If a customer orders this item, could I ship the other one without asking? A navy medium tee and an oatmeal medium tee need separate codes. Ten identical navy medium tees share one code and have a stock count of ten.</p>
+<p>If you sell a single candle and a boxed set of three, track each sellable pack separately. Give the set its own style number. The generator’s label quantity controls how many stickers to print. It does not track stock or subtract the candles used in a set.</p>
+<h2>2. Write down a pattern you can reuse</h2>
+<img src="example.png" width="1200" height="380" loading="lazy" alt="TEE is the product prefix, 042 the style, NVY the color and M the size.">
+<p>Start with four columns in a product register. Keep the prefix and style number stable, then add color and size in that order.</p>
+<ul>
+<li><strong>TEE</strong> groups shirts. Use a different prefix such as MUG for mugs.</li>
+<li><strong>042</strong> identifies the cut or model. The tool pads 42 to 042. Choose the next unused number from your register when you add a new style.</li>
+<li><strong>NVY</strong> means navy. Keep a short glossary so that navy blue never becomes both NVY and NBL.</li>
+<li><strong>M</strong> means medium. For a mug you might use 12OZ instead. For a product without variants, leave both lists blank to get a code like MUG-007.</li>
+</ul>
+<p>Keep changing details such as a sale price, supplier or shelf location in separate columns. If a navy shirt moves from shelf B to shelf D, the SKU on the shirt should still match its sales history.</p>
+<h2>3. Build and check a real batch</h2>
+<p>Try the <a href="#generator">generator</a> with the default two colors and three sizes. You get six variants. Uncheck OAT in size L if you do not sell that combination. Set labels per variant to 2. The result should show five SKUs and ten labels.</p>
+<p>Paste <code>TEE-042-NVY-M</code> into Existing SKUs. The matching row blocks export until you resolve it. If it is already the same item, keep its original code and exclude it from this new batch. To reprint an existing code, enter it directly in the <a href="/barcode-qr-code-label-generator/">barcode maker</a>. If a different item owns that code, assign the new style an unused number.</p>
+<p>The generator compares codes without regard to case. It cannot check records you leave out. Keep discontinued codes in your register so an old return never gets booked against a new product. Save the CSV and add approved rows to the register before starting another style.</p>
+<h2>4. Turn the list into barcode labels</h2>
+<p>Select <strong>Make barcode labels</strong> to move the selected rows into the label maker. Choose the Avery number on your pack. Check a short and a long SKU in the preview. If the text is too wide, shorten the product caption or choose wider stock. Keep the identifier unchanged once you have assigned it.</p>
+<p>The CSV contains <code>product</code>, <code>sku</code> and <code>quantity</code>. To change quantities per product, edit the last column in <a href="/how-to-create-barcode-labels-in-excel/">Excel</a> or check the edited file in the <a href="/how-to-print-barcode-labels-from-google-sheets/">Google Sheets CSV validator</a>. Scan a sample label and compare every character with your register before printing the rest.</p>
+<h2>Can I use my SKU as a UPC?</h2>
+<p>A SKU works inside your inventory system. A retailer may require an assigned GTIN for checkout. Printing your SKU as a Code 128 barcode does not issue a retail number. Use the <a href="/code-128-vs-upc-vs-ean/">barcode type selector</a> to compare the formats.</p>
+</section></main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>

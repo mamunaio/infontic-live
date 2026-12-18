@@ -266,6 +266,17 @@ async function save(kind){
 }
 $('pdf').onclick=()=>save('pdf');$('png').onclick=()=>save('label');$('sheetPng').onclick=()=>save('sheet');
 layout();
+if(location.hash==='#sku-list'&&$('bulk').dataset.skuImport){
+ try{
+  const data=sessionStorage.getItem('paperBatchSku');
+  if(data){
+   sessionStorage.removeItem('paperBatchSku');
+   $('csvText').value=data;
+   $('stock').value='5163';
+   layout();mode(true);
+  }
+ }catch{ $('note').textContent='Storage unavailable. Import your SKU CSV manually.' }
+}
 if($('restore')){
  $('restore').onclick=()=>{
   $('csvText').value=$('csvText').defaultValue;
