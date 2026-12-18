@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Print Barcode Labels from Google Sheets | Paper &amp; Batch</title>
+<meta name="description" content="Paste Google Sheets rows or upload CSV to check missing codes, duplicate SKUs and quantities. Preview Code 128 labels and download a printable Avery PDF."><link rel="canonical" href="https://infontic.com/how-to-print-barcode-labels-from-google-sheets/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Print Barcode Labels from Google Sheets"><meta property="og:url" content="https://infontic.com/how-to-print-barcode-labels-from-google-sheets/"><meta property="og:image" content="https://infontic.com/barcode-qr-code-label-generator/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Print Barcode Labels from Google Sheets", "description": "Paste Google Sheets rows or upload CSV to check missing codes, duplicate SKUs and quantities. Preview Code 128 labels and download a printable Avery PDF.", "mainEntityOfPage": "https://infontic.com/how-to-print-barcode-labels-from-google-sheets/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-18", "image": "https://infontic.com/barcode-qr-code-label-generator/example.png"}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="validate.js"></script><script defer src="/barcode-qr-code-label-generator/maker.js?v=sheets1"></script>
+<style>
+#checks button{color:inherit;font-size:inherit;background:none;border:0;padding:3px 0;text-decoration:underline}
+#checks ul{max-height:15rem;overflow:auto;padding:4px}
+.help p,.help li{line-height:1.7;margin:0 0 1em}.help code{background:#efece2;padding:2px 4px}.help h2{margin-top:1.35em}
+#checks:not(:empty){background:#fffdf8;padding:14px;border-radius:10px;margin:12px 0;font-size:.95rem}#checks ul{padding-left:20px;margin:8px 0 0}#checks li{margin:6px 0}.fix{color:#952806}.check{color:#724a00}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{background:#e7eee3}#broken{margin-top:6px}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:0 0 26px}.actions .primary{border-radius:9px;padding:13px 20px;text-decoration:none;font-weight:600}
+#csvText{font:14px/1.55 monospace;white-space:pre;overflow:auto}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap">
+<div class="heroText"><small><a href="/google-sheets-printing-guides/">GOOGLE SHEETS PRINTING GUIDES</a> / INVENTORY</small>
+<h1>How to Print Barcode Labels from Google Sheets</h1>
+<p>Copy your product list from Sheets or download it as CSV. Check each scan value here, choose your Avery sheet and print the PDF. Your list stays in this browser tab.</p></div>
+<div class="actions"><a class="primary" href="products.csv" download>Download sample CSV</a><a href="#csv">Read the four steps</a></div>
+<noscript>Enable JavaScript to generate codes and print sheets.</noscript>
+<div class="workspace" id="work">
+<div class="editor">
+<h2 id="details">1. Google Sheets data</h2>
+<div class="switch"><button id="single" aria-pressed="true">One product</button><button id="batch" aria-pressed="false">Paste or import</button></div>
+<div id="manual">
+<label>Product name<input id="product" value="Cedar &amp; Sage" autocomplete="off"></label>
+<div class="pair"><label>SKU<input id="sku" value="CS-001" autocomplete="off"></label><label>Price<input id="price" value="$12.00" autocomplete="off"></label></div>
+<label>Value to encode<input id="value" placeholder="Defaults to SKU" autocomplete="off"></label>
+<label>Quantity<input id="qty" type="number" min="1" max="500" value="6"></label>
+</div>
+<div id="bulk" hidden>
+<label>UTF-8 CSV file<input id="upload" type="file" accept=".csv,text/csv"></label>
+<p><a href="products.csv" download>Download sample CSV</a> · <a href="#csv">Column guide</a></p>
+<label>Paste Sheets cells or CSV with headers<textarea id="csvText" rows="5" spellcheck="false" placeholder="product,sku,price,value,quantity">product,sku,price,value,quantity
+"Tea, Mint",00127,$8.00,,4
+Blue Mug,MUG-B,$12.00,,2
+Gift Box,BOX-7,$3.00,BIN-07,1</textarea></label>
+<button id="restore">Reload example</button> <button id="broken">Load errors</button>
+</div>
+<label>Code type<select id="type"><option value="bar">Code 128 barcode</option><option value="qr">QR code</option></select></label>
+<p class="hint" id="typeHelp"></p>
+<a class="jump" href="#preview">Jump to preview and downloads ↓</a>
+<h2>2. Sheet layout</h2>
+<label>Avery template<select id="stock">
+<option value="5160">5160 / 8160 · 2⅝ × 1 in · 30</option>
+<option value="5161">5161 / 8161 · 4 × 1 in · 20</option>
+<option value="5162">5162 / 8162 · 4 × 1⅓ in · 14</option>
+<option value="5163">5163 / 8163 · 4 × 2 in · 10</option>
+<option value="5164">5164 · 4 × 3⅓ in · 6</option>
+</select></label>
+<label>First position on sheet 1<select id="start"></select></label>
+<p class="hint">Count across from the top left. Click a spot to move the start. Later sheets begin at position 1.</p>
+<div id="grid" role="group" aria-label="Choose the first label position"></div>
+<button class="link" id="clear">Clear product data</button>
+</div>
+<div class="output" id="preview">
+<h2 id="validator">CSV Barcode Validator</h2>
+<div id="checks" role="status"></div>
+<label id="rowPicker" hidden>Preview product<select id="row"></select></label>
+<p id="error" role="alert" hidden></p>
+<div id="art"><canvas id="label" aria-label="Selected product label"></canvas></div>
+<p id="encoded"></p>
+<div id="summary" role="status"></div>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging" id="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<canvas id="sheet" width="1224" height="1584" aria-label="Current printable sheet"></canvas>
+<button id="sheetPng">Current sheet PNG</button>
+<a class="jump" href="#details">↑ Edit product details</a><p class="hint">PDF includes every sheet. Label PNG saves one product. Sheet PNG saves the displayed page at 2448 × 3168 pixels. Use PDF for actual-size printing.</p>
+</div></div>
+<section class="help" id="csv">
+<h2>1. Prepare a product tab in Google Sheets</h2>
+<p>Suppose you need four labels for a tea blend, two for a mug and one for a gift box. Create a tab called <strong>Print</strong> and put one product on each row. Use the quantity column to turn those three rows into seven labels.</p>
+<p>Before you type identifiers, select columns B and D and choose <strong>Format → Number → Plain text</strong>. Enter the headings below in row 1. You can also <a href="products.csv" download>download the sample CSV</a> and use <strong>File → Import</strong>. If offered, switch off automatic conversion of text to numbers, dates and formulas. Check that B2 still reads <code>00127</code>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Example product list"><table><thead><tr><th>product</th><th>sku</th><th>price</th><th>value</th><th>quantity</th></tr></thead>
+<tbody><tr><td>Tea, Mint</td><td>00127</td><td>$8.00</td><td></td><td>4</td></tr>
+<tr><td>Blue Mug</td><td>MUG-B</td><td>$12.00</td><td></td><td>2</td></tr>
+<tr><td>Gift Box</td><td>BOX-7</td><td>$3.00</td><td>BIN-07</td><td>1</td></tr></tbody></table></div>
+<p>Leave <strong>value</strong> blank to encode the SKU. The gift box illustrates an exception. Its printed SKU is BOX-7, but a warehouse scanner should read BIN-07 for its storage location. Clear D4 if your inventory system expects BOX-7. A price change alone leaves the barcode unchanged.</p>
+<h2>2. Copy cells or export the current sheet</h2>
+<p>For a quick run, select <strong>A1:E4</strong>, copy the cells and replace the text in the <a href="#validator">CSV Barcode Validator</a>. Google Sheets separates copied columns with tabs, so the comma in Tea, Mint stays inside the product name.</p>
+<p>For a file you can reuse, open the Print tab and choose <strong>File → Download → Comma-separated values (.csv)</strong>. Choose that file above. A CSV export includes the current sheet, so keep notes, totals and unrelated columns on a separate tab. Open the CSV in a text editor to check the raw digits. The first product name should appear as <code>"Tea, Mint"</code> with quotes around it.</p>
+<p>Only <strong>sku</strong> or <strong>value</strong> is required. A blank quantity gives one copy. Use a UTF-8 file under 250 KB with up to 100 products and 500 labels. For help with sheet settings, see Google’s <a href="https://support.google.com/docs/answer/56470">number formatting instructions</a> and <a href="https://support.google.com/docs/answer/49114">file download guide</a>.</p>
+<h2>3. Read the validation results</h2>
+<p>Select an underlined row number to highlight that record in the editor. Edit the text to recheck it instantly. Changes here stay in the editor, so make the same corrections in your original sheet.</p>
+<p>Try <strong>Load errors</strong> before entering your own data. Rows 2 and 3 share 00127. Row 4 needs a SKU or value. Row 5 needs a positive whole quantity. Give the tea a unique SKU, enter TIN-3 for the tin and replace 0 with 1. The summary should now show five labels. Choose <strong>Reload example</strong> for the seven-label print run.</p>
+<ul>
+<li><strong>Fix</strong> marks problems that prevent export. Check the column count, missing scan values, quantity and whether the barcode fits the selected label. Code 128 here accepts printable ASCII characters. For a non-Latin scan value, switch the batch to QR if your scanner supports it.</li>
+<li><strong>Check</strong> marks a possible mismatch. Two different SKUs can scan identically when both have the same value override. Compare the scan value under the preview with your inventory system before you print.</li>
+<li><strong>Missing zeros</strong> cannot be inferred from a shortened number. If Sheets already changed 00127 to 127, restore the original digits from the source after setting Plain text. See the <a href="/how-to-fix-csv-import-errors-in-google-sheets/">Google Sheets CSV guide</a> for other import problems.</li>
+</ul>
+<h2>4. Place seven labels and verify the PDF</h2>
+<p>Choose Avery 5160 and start at position 1. On this three-column sheet, the first row holds three tea labels. Row two holds the last tea label and both mugs. The gift box starts row three. Try position 29 in the preview to see two tea labels on page one and five labels on page two.</p>
+<p>Choose <strong>Download PDF</strong>. Print the PDF on US Letter at Actual Size or 100% with Fit disabled. Test on plain paper and compare the corners against a fresh sheet. Scan one of each product into a plain text editor. Expect <code>00127</code>, <code>MUG-B</code> and <code>BIN-07</code>. A successful file check cannot predict your printer’s alignment or your scanner’s settings.</p>
+<p>For a single product, open the <a href="/barcode-qr-code-label-generator/">Barcode &amp; QR Code Label Generator</a>. These Code 128 labels work with internal identifiers and do not assign retail UPCs or EANs. For other workflows, see <a href="/how-to-create-barcode-labels-in-excel/">barcode labels in Excel</a> or <a href="/google-sheets-tools/">Google Sheets tools</a>.</p>
+</section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>

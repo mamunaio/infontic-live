@@ -23,7 +23,7 @@ function product(raw,i){
  if(value.length>400||[name,sku,price].some(t=>t.length>150))error(prefix+'Shorten the code or product details.');
  return {name,sku,price,value,qty:+qty,prefix};
 }
-function parse(){
+function parse(qr,w,h){
  if(!csv)return [product({product:$('product').value,sku:$('sku').value,price:$('price').value,value:$('value').value,quantity:$('qty').value},0)];
  if(loading)error('Reading CSV…');
  if(fileError)error(fileError);
@@ -31,6 +31,16 @@ function parse(){
  if(!text.trim())error('Choose a CSV or paste the sample data to preview labels.');
  if(text.length>250000)error('Use a CSV of up to 250 KB.');
  const delimiter=text.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+ if($('checks')){
+  if(!window.validateBarcodeRows)error('Reload the page to load the CSV validator.');
+  const test=document.createElement('canvas');
+  return window.validateBarcodeRows(text,delimiter,(raw,index)=>{
+   const item=product(raw,index);
+   prepare(item,w,h,qr);
+   paint(item,w,h,qr,test);
+   return item;
+  });
+ }
  const {data,errors}=Papa.parse(text,{delimiter,skipEmptyLines:'greedy',preview:102});
  if(errors.length)error('Check the CSV quotes and delimiters.');
  const headers=(data.shift()||[]).map(s=>s.trim().toLowerCase().replace(/product[ _]name/,'product'));
@@ -162,10 +172,11 @@ function refresh(){
  $('error').hidden=true;$('note').textContent='';
  $('typeHelp').textContent=qr?'Encode a URL, text or SKU. Include https:// for web links.':'Encode a short SKU or other printable ASCII text.';
  try{
-  const items=parse(),order=[],scratch=document.createElement('canvas');
+  if($('checks'))$('checks').replaceChildren();
+  const items=parse(qr,w,h),order=[],scratch=document.createElement('canvas');
   items.forEach((p,i)=>{
    if(order.length+p.qty>500)error('Choose no more than 500 labels in total.');
-   prepare(p,w,h,qr);paint(p,w,h,qr,scratch);
+   if(!p.code){prepare(p,w,h,qr);paint(p,w,h,qr,scratch)}
    for(let k=0;k<p.qty;k++)order.push(i);
   });
   const pages=Math.ceil((start+order.length)/capacity);
