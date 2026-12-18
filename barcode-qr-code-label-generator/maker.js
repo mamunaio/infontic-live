@@ -30,7 +30,8 @@ function parse(){
  const text=$('csvText').value.replace(/^\uFEFF/,'');
  if(!text.trim())error('Choose a CSV or paste the sample data to preview labels.');
  if(text.length>250000)error('Use a CSV of up to 250 KB.');
- const {data,errors}=Papa.parse(text,{delimiter:',',skipEmptyLines:'greedy',preview:102});
+ const delimiter=text.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+ const {data,errors}=Papa.parse(text,{delimiter,skipEmptyLines:'greedy',preview:102});
  if(errors.length)error('Check the CSV quotes and delimiters.');
  const headers=(data.shift()||[]).map(s=>s.trim().toLowerCase().replace(/product[ _]name/,'product'));
  if(!headers.includes('sku')&&!headers.includes('value'))error('Include a sku or value column.');
@@ -134,6 +135,26 @@ function showPage(){
  $('page').textContent='Sheet '+(current+1)+' of '+job.pages;
  $('prev').disabled=current===0;$('next').disabled=current+1===job.pages;
 }
+function review(items){
+ const box=$('review');
+ if(!box)return;
+ box.replaceChildren();
+ const seen=new Map(),zeros=[],duplicates=[],scientific=[];
+ items.forEach(({sku,value},i)=>{
+  const row=i+2;
+  if([sku,value].some(v=>/^0\d/.test(v)))zeros.push(row);
+  if([sku,value].some(v=>/^\d+(\.\d+)?e[+-]\d+$/i.test(v)))scientific.push(row);
+  if(!sku)return;
+  if(seen.has(sku))duplicates.push(seen.get(sku)+' and '+row);
+  else seen.set(sku,row);
+ });
+ function note(message){
+  const p=document.createElement('p');p.textContent=message;box.append(p);
+ }
+ if(duplicates.length)note('Duplicate SKU in rows '+duplicates.join(', ')+'. Check the products or combine copies using quantity.');
+ if(zeros.length)note('Leading zeros preserved'+(csv?' in row(s) '+zeros.join(', '):'')+'. Keep identifiers as Text in Excel and check the scan value.');
+ if(scientific.length)note('Possible scientific notation. Check the original identifier before printing.');
+}
 function refresh(){
  const qr=$('type').value==='qr',start=+$('start').value,stock=$('stock').value,geometry=sheets[stock];
  const [cols,rows,w,h]=geometry,capacity=cols*rows;
@@ -153,9 +174,9 @@ function refresh(){
   $('row').selectedIndex=Math.max(0,Math.min(previous,items.length-1));
   job={items,geometry,stock,qr,order,pages,start,capacity};
   $('summary').textContent=order.length+(order.length===1?' label · ':' labels · ')+pages+(pages===1?' sheet':' sheets')+' · Start at '+(start+1);
-  showRow();showPage();
+  review(items);showRow();showPage();
  }catch(e){
-  job=null;$('error').textContent=e.message||'Check your product details.';$('error').hidden=false;
+  review([]);job=null;$('error').textContent=e.message||'Check your product details.';$('error').hidden=false;
  }
  $('rowPicker').hidden=!csv||!job;
  for(const id of ['art','encoded','summary','sheet','paging'])$(id).hidden=!job;
@@ -234,4 +255,11 @@ async function save(kind){
 }
 $('pdf').onclick=()=>save('pdf');$('png').onclick=()=>save('label');$('sheetPng').onclick=()=>save('sheet');
 layout();
+if($('restore')){
+ $('restore').onclick=()=>{
+  $('csvText').value=$('csvText').defaultValue;
+  $('csvText').dispatchEvent(new Event('input'));
+ };
+ mode(true);
+}
 })();

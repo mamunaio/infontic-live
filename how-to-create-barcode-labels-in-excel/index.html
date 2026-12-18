@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Barcode Labels in Excel Without a Font | Paper &amp; Batch</title>
+<meta name="description" content="Paste Excel rows, check duplicate SKUs and leading zeros, then print Code 128 labels on Avery sheets. Includes a free Excel workbook and live barcode preview."><link rel="canonical" href="https://infontic.com/how-to-create-barcode-labels-in-excel/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Barcode Labels in Excel"><meta property="og:url" content="https://infontic.com/how-to-create-barcode-labels-in-excel/"><meta property="og:image" content="https://infontic.com/barcode-qr-code-label-generator/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Create Barcode Labels in Excel", "description": "Paste Excel rows, check duplicate SKUs and leading zeros, then print Code 128 labels on Avery sheets. Includes a free Excel workbook and live barcode preview.", "mainEntityOfPage": "https://infontic.com/how-to-create-barcode-labels-in-excel/", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-18", "image": "https://infontic.com/barcode-qr-code-label-generator/example.png"}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="/barcode-qr-code-label-generator/maker.js?v=excel1"></script>
+<style>
+.help p,.help li{line-height:1.7;margin:0 0 1em}.help code{background:#efece2;padding:2px 4px}.help h2{margin-top:1.35em}
+#review p{color:#763c10;background:#fff2d7;padding:12px 15px;border-radius:9px;font-size:.95rem}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:0 0 26px}.actions .primary{border-radius:9px;padding:13px 20px;text-decoration:none;font-weight:600}
+#csvText{font:14px/1.55 monospace;white-space:pre;overflow:auto}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/#guides">Guides</a></nav></div></header>
+<main class="wrap">
+<div class="heroText"><small><a href="/excel-printing-guides/">EXCEL PRINTING GUIDES</a> / INVENTORY</small>
+<h1>How to Create Barcode Labels in Excel</h1>
+<p>Keep your product list in Excel and copy it here to turn each SKU into a Code 128 barcode. The browser draws the bars and builds a printable PDF. You can use this workflow without installing a barcode font or an Excel add-in.</p></div>
+<div class="actions"><a class="primary" href="barcode-products.xlsx" download>Download sample Excel file (.xlsx)</a><a href="#csv">Read the steps</a></div>
+<p>Try the three sample products below, or replace the example with your own rows. Processing stays in this tab.</p>
+<noscript>Enable JavaScript to generate codes and print sheets.</noscript>
+<div class="workspace" id="work">
+<div class="editor">
+<h2 id="details">1. Excel product list</h2>
+<div class="switch"><button id="single" aria-pressed="true">One product</button><button id="batch" aria-pressed="false">Paste or import</button></div>
+<div id="manual">
+<label>Product name<input id="product" value="Cedar &amp; Sage" autocomplete="off"></label>
+<div class="pair"><label>SKU<input id="sku" value="CS-001" autocomplete="off"></label><label>Price<input id="price" value="$12.00" autocomplete="off"></label></div>
+<label>Value to encode<input id="value" placeholder="Defaults to SKU" autocomplete="off"></label>
+<label>Quantity<input id="qty" type="number" min="1" max="500" value="6"></label>
+</div>
+<div id="bulk" hidden>
+<label>UTF-8 CSV file<input id="upload" type="file" accept=".csv,text/csv"></label>
+<p><a href="products.csv" download>Download sample CSV</a> · <a href="#csv">Column guide</a></p>
+<label>Paste Excel cells or CSV with headers<textarea id="csvText" rows="5" spellcheck="false" placeholder="product,sku,price,value,quantity">product,sku,price,value,quantity
+Lemon Soap,000427,$8.50,,2
+"Cedar, Sage",CS-001,$12.00,,3
+Mint Tin,MT-03,$6.00,MINT-03,1</textarea></label>
+<button id="restore">Reload example</button>
+</div>
+<label>Code type<select id="type"><option value="bar">Code 128 barcode</option><option value="qr">QR code</option></select></label>
+<p class="hint" id="typeHelp"></p>
+<a class="jump" href="#preview">Jump to preview and downloads ↓</a>
+<h2>2. Sheet layout</h2>
+<label>Avery template<select id="stock">
+<option value="5160">5160 / 8160 · 2⅝ × 1 in · 30</option>
+<option value="5161">5161 / 8161 · 4 × 1 in · 20</option>
+<option value="5162">5162 / 8162 · 4 × 1⅓ in · 14</option>
+<option value="5163">5163 / 8163 · 4 × 2 in · 10</option>
+<option value="5164">5164 · 4 × 3⅓ in · 6</option>
+</select></label>
+<label>First position on sheet 1<select id="start"></select></label>
+<p class="hint">Count across from the top left. Click a spot to move the start. Later sheets begin at position 1.</p>
+<div id="grid" role="group" aria-label="Choose the first label position"></div>
+<button class="link" id="clear">Clear product data</button>
+</div>
+<div class="output" id="preview">
+<h2>Interactive barcode preview</h2>
+<label id="rowPicker" hidden>Preview product<select id="row"></select></label>
+<p id="error" role="alert" hidden></p>
+<div id="art"><canvas id="label" aria-label="Selected product label"></canvas></div>
+<p id="encoded"></p>
+<div id="summary" role="status"></div>
+<div id="review" role="status"></div><div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging" id="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<canvas id="sheet" width="1224" height="1584" aria-label="Current printable sheet"></canvas>
+<button id="sheetPng">Current sheet PNG</button>
+<a class="jump" href="#details">↑ Edit product details</a><p class="hint">PDF includes every sheet. Label PNG saves one product. Sheet PNG saves the displayed page at 2448 × 3168 pixels. Use PDF for actual-size printing.</p>
+</div></div>
+<section class="help" id="csv">
+<h2>1. Set up one Excel row per product</h2>
+<p>Open the <a href="barcode-products.xlsx" download>sample workbook</a> and select the Products sheet. Start with Lemon Soap in row 2. Its SKU is <strong>000427</strong>, its price is $8.50 and you need two copies. Changing the price changes the printed caption. Scanning either copy should still return <strong>000427</strong>.</p>
+<p>In a new workbook, put these five headings in A1 through E1. Keep the header row when you copy the list.</p>
+<ul>
+<li><strong>A / product</strong> prints the name above the bars. Keep it short enough to share the line with the price.</li>
+<li><strong>B / sku</strong> holds your inventory identifier. Before typing, select column B and choose <strong>Home → Number Format → Text</strong>. Do the same for column D.</li>
+<li><strong>C / price</strong> is optional. Check the currency symbol in the preview if you use a custom Excel format.</li>
+<li><strong>D / value</strong> overrides the SKU when you need a different scan result. Leave it empty for ordinary SKU labels. In row 4, Mint Tin shows MT-03 on the label but scans as MINT-03.</li>
+<li><strong>E / quantity</strong> controls copies. Enter a whole number or leave it blank for one. Keep each batch within 100 product rows and 500 labels.</li>
+</ul>
+<h2>2. Preview the barcodes without a font</h2>
+<p>Select <strong>A1:E4</strong> in Excel and copy. In <a href="#details">Paste or import</a>, select all the example text and paste over it. Leave Code 128 selected. Use <strong>Preview product</strong> to compare the scan value with each original record. The sample makes six labels in order, two for Lemon Soap, three for “Cedar, Sage” and one for Mint Tin.</p>
+<p>Prefer a file? Keep the original workbook, then save a copy of the active Products sheet as <strong>CSV UTF-8 (Comma delimited)</strong>. Select the CSV in the file picker. If your Excel uses semicolons as separators, copy cells directly instead. When typing comma-separated rows by hand, enclose a name like <code>"Cedar, Sage"</code> in quotes so it stays in one field.</p>
+<p>The preview uses our <a href="/barcode-qr-code-label-generator/">Barcode &amp; QR Code Label Generator</a>. The workbook stores the list. The generator encodes the scan value and draws the bars outside Excel. Use Code 128 for internal identifiers accepted by your scanner. If a retailer asks for a UPC or EAN, this workflow does not assign one.</p>
+<h2>3. Catch a lost zero or a repeated SKU</h2>
+<p>Try changing <code>CS-001</code> to <code>000427</code> in the example. The warning identifies both rows. Check whether two products share an ID by mistake. If you simply need extra copies, keep one row and increase its quantity. Select <strong>Reload example</strong> to reset the sample.</p>
+<p>The preview flags leading zeros that are still present. It cannot infer how many digits disappeared earlier. If you see <code>427</code>, compare it with your inventory record. Formatting an existing number as Text cannot restore missing digits. When your source confirms that every numeric SKU uses six digits, enter <code>=TEXT(B2,"000000")</code> in a spare cell, verify the result, then paste it as a value into the text-formatted SKU column. Exclude the helper column from the export.</p>
+<p>For an existing CSV, use <strong>Data → From Text/CSV → Transform Data</strong> and keep SKU and value as Text before numeric conversion. If the preview has already dropped zeros, remove the automatic type conversion step and check the source again. See Microsoft’s guidance on <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">leading zeros</a> and <a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">CSV import and export</a>.</p>
+<h2>4. Print a test sheet and scan it</h2>
+<p>Choose the number on your label pack. For <a href="/avery-5160-canva-template/">Avery 5160</a>, select position 1 for a fresh sheet. Try position 29 in the preview to see the two soap labels finish the first page and the other four start the next. Follow the stock and printer instructions before reusing any sheet.</p>
+<p>Choose <strong>Download PDF</strong>. Select US Letter, Actual Size or 100% and turn off Fit. Print on plain paper first. Hold it against the sheet to check alignment. Scan each product into a plain text editor and compare every character. If a barcode is too wide, try a four-inch layout such as Avery 5163. Keep the blank space on both ends of the bars intact.</p>
+<p>For more help, see <a href="/how-to-print-multiple-copies-of-each-label-from-excel/">multiple copies from Excel</a>, <a href="/how-to-fix-csv-import-errors-when-printing-labels/">CSV import fixes</a> or the <a href="/excel-tools/">Excel tools</a>.</p>
+</section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>

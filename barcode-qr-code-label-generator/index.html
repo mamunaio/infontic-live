@@ -64,6 +64,7 @@
 <p>For inventory, choose Code 128 and enter a short SKU such as CS-001. For a product page, choose QR and enter the full https:// address. The value field overrides the SKU. Product name and price are printed separately. Changing the price does not change what scans.</p>
 <p>Code 128 here is for ordinary text identifiers. It does not issue retail UPCs, EANs or GS1 identifiers. QR codes are static. Check your destination before printing.</p>
 <h2 id="csv">Make a batch from CSV</h2>
+<p><a href="/how-to-create-barcode-labels-in-excel/">Create barcode labels in Excel</a> with a sample workbook, live preview and duplicate SKU check.</p>
 <p>Save a comma-separated UTF-8 file. Start with <code>product,sku,price,value,quantity</code>. Include a SKU or value for each product. Other fields are optional. Enclose names containing commas in double quotes. Use a text column for SKUs to preserve leading zeros. One code type applies to the whole batch.</p>
 <p>Quantity defaults to one when omitted. Import up to 100 products and 500 labels in total. Rows stay in file order, with copies grouped together. For example, start at 29 on Avery 5160 with three copies of one product and two of another. Sheet one gets two labels. Sheet two gets the remaining three.</p>
 <h2>Print and check a sample</h2>
