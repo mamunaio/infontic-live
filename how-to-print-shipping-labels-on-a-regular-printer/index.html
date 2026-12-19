@@ -7,8 +7,8 @@
 <meta property="og:description" content="Print one or two 4×6 shipping labels on US Letter or A4 paper with a regular inkjet or laser printer. Preview the layout and download a free PDF with cut marks.">
 <meta property="og:url" content="https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/">
 <meta property="og:image" content="https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/example.png">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="generator.css">
-<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="generator.js"></script>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="generator.css?v=2">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="generator.js?v=2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Print Shipping Labels on a Regular Printer","mainEntityOfPage":"https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/","image":"https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/example.png","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/#generator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/#generator","url":"https://infontic.com/how-to-print-shipping-labels-on-a-regular-printer/#generator","name":"Free Shipping Label Print Layout Generator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head><body>
 <header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
@@ -28,19 +28,23 @@
 <label>Paper size<select id="paper"><option value="letter">US Letter · 8.5 × 11 in</option><option value="a4">A4 · 210 × 297 mm</option></select></label>
 <label>Layout<select id="layout"><option value="2">Two labels · landscape</option><option value="1">One label · portrait</option></select></label>
 <label>Labels to include<select id="range"><option value="all">All labels</option></select></label>
+<div id="custom" hidden><small>Check the labels to include. Use the arrows to set their print order.</small>
+<div id="orderList"></div><div class="pair"><button id="reverse">Reverse order</button><button id="restore">Restore all</button></div></div>
+<label id="startField">First sheet starts on<select id="start"><option value="left">Left · fill both positions</option><option value="right">Right · leave first spot blank</option></select></label>
 <label>Cut marks<select id="marks"><option value="yes">Show corner marks</option><option value="no">No marks</option></select></label>
 <label>Preview sheet<select id="sheet"></select></label>
 <p id="summary" aria-live="polite"></p>
-<button id="save">Download print PDF</button>
+<button id="save">Download all sheets</button><button id="saveSheet">Download preview sheet only</button>
 <small>Print at 100% · One PDF page per sheet · Single-sided</small>
-</div><div class="result"><h3>Sheet preview</h3><canvas id="preview" aria-label="Preview of the selected sheet"></canvas><p id="positions"></p><small>Each label stays 4 × 6 inches. This layout is for blank sheets, not precut label stock.</small></div></div></fieldset></section>
+</div><div class="result"><h3>Sheet preview</h3><canvas id="preview" aria-label="Preview of the selected sheet"></canvas><p id="positions"></p><div id="sheetMap" role="group" aria-label="Jump to sheet"></div><small>Each label stays 4 × 6 inches. This layout is for blank sheets, not precut label stock.</small></div></div></fieldset></section>
 <div class="copy">
 <h2>1. Start with a shipping label PDF</h2>
 <p>Download the file from the order or postage screen. Use the original PDF instead of a screenshot. Check that the destination, service and tracking details match the parcel. The generator arranges existing labels. It cannot buy postage or turn an address list into tracking codes.</p>
 <ul><li><strong>A single Letter or A4 sheet with a receipt.</strong> Print it as supplied if the label is already the correct size. To remove the receipt, follow the <a href="/how-to-convert-a4-shipping-labels-to-4x6/">A4 crop guide</a> before combining orders.</li>
-<li><strong>One 4 × 6 label per page.</strong> Load the PDF above. You can also select separate PDFs together. The generator uses file selection order and then page order within each file. A sideways 6 × 4 page turns a quarter turn to fit.</li>
+<li><strong>One 4 × 6 label per page.</strong> Load the PDF above. You can also select separate PDFs together. By default, the generator uses file selection order and then page order within each file. A sideways 6 × 4 page turns a quarter turn to fit.</li>
 <li><strong>Two labels already arranged on a sheet.</strong> Print one PDF page per physical sheet. Using the printer’s two-pages-per-sheet option again makes both labels smaller.</li></ul>
 <h2>2. Choose a layout for your orders</h2>
+<p>Need to skip labels, change the order or begin on the right? Follow the <a href="/how-to-print-multiple-shipping-labels-on-one-page/">multiple shipping labels guide</a> for a three-order example.</p>
 <p>Click <strong>Try 3 sample labels</strong> and leave the two-label layout selected. Sheet one shows sample 1 on the left and sample 2 on the right. Select sheet two to see sample 3 by itself. The empty spot stays blank, so the last tracking label is never repeated automatically.</p>
 <p>Two 4-inch widths plus a half-inch cutting gap use 8½ inches. Across an 11-inch landscape Letter sheet, that leaves 1¼ inches at each side. A 6-inch label also leaves 1¼ inches above and below. On landscape A4 the same two labels fit with about 1.60 inches on each side and 1.13 inches above and below.</p>
 <p>For one parcel, choose the centered portrait layout. To replace a damaged print, choose the specific label under <strong>Labels to include</strong> and check its order details. Keep only the correct copy with the matching parcel.</p>
