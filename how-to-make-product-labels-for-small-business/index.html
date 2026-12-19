@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Product Labels for Small Business | Free Designer</title>
+<meta name="description" content="Design a product label with your logo, price, weight, SKU and barcode or QR code. Download a PNG or print a custom quantity on Avery sheets with a free PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-make-product-labels-for-small-business/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Product Labels for Small Business">
+<meta property="og:description" content="Add a logo, price and scannable code to a product label. Preview your Avery sheet and download a PDF or PNG.">
+<meta property="og:url" content="https://infontic.com/how-to-make-product-labels-for-small-business/">
+<meta property="og:image" content="https://infontic.com/how-to-make-product-labels-for-small-business/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="designer.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="designer.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Make Product Labels for Small Business","mainEntityOfPage":"https://infontic.com/how-to-make-product-labels-for-small-business/","image":"https://infontic.com/how-to-make-product-labels-for-small-business/example.png","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-make-product-labels-for-small-business/#designer"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-make-product-labels-for-small-business/#designer","url":"https://infontic.com/how-to-make-product-labels-for-small-business/#designer","name":"Free Product Label Designer","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / Product packaging
+<h1>How to Make Product Labels for Small Business</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-19">Dec 19, 2026</time></small>
+<p class="intro">Measure the flat part of your package, choose a label that clears the seams and put the product name and variant where a shopper can read them together. Add a SKU for picking orders, then test one sheet before printing a batch.</p>
+<nav aria-label="On this page"><a href="#designer">Design a label</a> · <a href="#size">Compare sizes</a> · <a href="#example">Work through an order</a> · <a href="#print">Print settings</a></nav></div>
+<section id="designer" aria-labelledby="design-title">
+<h2 id="design-title">Free Product Label Designer</h2>
+<p>Start with the sample or replace it with your own details. Your logo and label data stay in this browser tab. Download your files before leaving.</p>
+<noscript>Enable JavaScript to use the designer. The sizing and printing instructions below work without it.</noscript>
+<div id="studio" hidden>
+<div class="fields" id="details">
+<div class="mini"><canvas id="small" width="480" height="240" aria-hidden="true"></canvas><a href="#preview">Preview &amp; save ↑</a><span id="feedback"></span></div>
+<fieldset><legend>1. Product details</legend>
+<label>Brand name<input id="brand" maxlength="64" value="Willow Paper Co."></label>
+<label>Product name (required)<input id="product" required maxlength="90" value="Botanical Note Cards"></label>
+<label>Variant or short description<input id="variant" maxlength="75" value="Olive • Set of 8"></label>
+<div class="pair"><label>Price<input id="price" maxlength="22" value="$14.00"></label><label>Weight with unit<input id="weight" maxlength="30" placeholder="e.g. 120 g"></label></div>
+<label>SKU<input id="sku" maxlength="60" value="NC-OLV-08"></label>
+<label>Code<select id="code"><option value="bar">Code 128 barcode from SKU</option><option value="qr">QR code from link or text</option><option value="none">No code</option></select></label>
+<label id="qrBox" hidden>QR destination or text<input id="payload" maxlength="400" placeholder="https://yourshop.com/cards"></label>
+</fieldset>
+<fieldset><legend>2. Design</legend>
+<label>Logo • PNG or JPEG, up to 5 MB<input id="logo" type="file" accept="image/png,image/jpeg"></label>
+<button id="remove" hidden>Remove logo</button>
+<div class="pair"><label>Template<select id="style"><option value="classic">Botanical</option><option value="band">Color band</option><option value="plain">Minimal</option></select></label>
+<label>Heading font<select id="font"><option>Georgia</option><option>Arial</option><option>Courier New</option><option>Verdana</option></select></label></div>
+<div class="pair"><label>Accent color<input type="color" id="accent" value="#275540"></label><label>Paper color<input type="color" id="paper" value="#fffaf0"></label></div>
+</fieldset>
+<fieldset><legend>3. Print layout</legend>
+<label>Avery sheet · US Letter<select id="stock">
+<option value="5163">5163 · 4 × 2 in · 10</option><option value="8163">8163 · 4 × 2 in · 10</option><option value="5164">5164 · 4 × 3⅓ in · 6</option><option value="5162">5162 · 4 × 1⅓ in · 14</option></select></label>
+<div class="pair"><label>Copies (1–500)<input type="number" min="1" max="500" id="qty" value="10"></label><label>Start position<select id="start"></select></label></div>
+</fieldset>
+<p><a href="#preview">Review label and download ↑</a></p><button id="reset">Restore sample</button></div>
+<div class="proof" id="preview">
+<div class="preview-top"><strong>Live preview</strong><span id="dimensions"></span></div>
+<div class="stage"><canvas id="label" aria-label="Product label preview"></canvas></div>
+<a class="mobile-link" href="#details">Edit product details ↓</a><p id="notice" role="status"></p>
+<div class="downloads"><button id="pdf" disabled>Download PDF</button><button id="png" disabled>Save label PNG</button></div>
+<div class="plan"><div id="sheet" aria-label="First sheet positions"></div>
+<div><h3>First sheet</h3><p id="summary"></p><p>Choose a cell to start there. Green cells will print. Positions run left to right, then down.</p><small>Diagram only. Numbers and guide lines stay off your PDF.</small></div></div>
+</div></div></section>
+<div class="story">
+<section id="size"><h2>1. Fit the label to the package</h2>
+<p>Cut a 4 × 2-inch rectangle from scrap paper and place it on your package. A 4¼-inch-wide box leaves only ⅛ inch on either side. If the box has a raised rim, measure inside it. On a pouch, fill it first and check for wrinkles near the seal.</p>
+<table><thead><tr><th>Sheet</th><th>Label size</th><th>When to use it</th></tr></thead><tbody>
+<tr><td><a href="/avery-5162-canva-template/">5162</a></td><td>4 × 1⅓ in<br>14 per sheet</td><td>A narrow box edge with a short name and SKU.</td></tr>
+<tr><td><a href="/avery-5163-8163-canva-template/">5163 / 8163</a></td><td>4 × 2 in<br>10 per sheet</td><td>A flat pouch or card sleeve with a price and code.</td></tr>
+<tr><td><a href="/avery-5164-canva-template/">5164</a></td><td>4 × 3⅓ in<br>6 per sheet</td><td>A larger box with room for a logo and longer variant.</td></tr></tbody></table>
+<p>Check the stock against your printer and the package number. See Avery’s layouts for <a href="https://www.avery.com/templates/5162">5162</a>, <a href="https://www.avery.com/templates/5163">5163</a>, <a href="https://www.avery.com/templates/8163">8163</a> and <a href="https://www.avery.com/templates/5164">5164</a>. For circular lids, try the <a href="/avery-22807-canva-template/">2-inch round sticker maker</a>.</p></section>
+<section><h2>2. Decide what the reader needs first</h2>
+<p>Put two similar products beside each other. Cover the SKU with a finger. Can a customer still tell which is which? For a pair of note card packs, “Olive • Set of 8” and “Clay • Set of 12” say more than “Classic” and “Deluxe.” Keep those differences in the variant line.</p>
+<p>Use a transparent PNG for a logo on a colored background. Choose white paper color to leave the background unprinted on a white sheet. Clear the price if the same packaging goes to stores with different prices. Enter weight with its unit if you need it. The tool prints your wording as entered and does not check product-specific labeling requirements.</p>
+<h3>Barcode or QR code?</h3>
+<p>For stock picking, choose Code 128. A scanner reading the sample should return <strong>NC-OLV-08</strong>, including both hyphens. For a customer care page, choose QR and paste its full HTTPS address. The printed SKU can stay on the label while the QR opens a different destination.</p>
+<p>Use the <a href="/how-to-create-sku-numbers-for-small-business/">SKU generator</a> to assign variant codes. If a retailer requests a UPC or EAN, <a href="/code-128-vs-upc-vs-ean/">check the required barcode type</a> before printing. Encoding an internal SKU does not assign a retail identifier.</p></section>
+<section id="example"><h2>3. Plan a 13-pack order</h2>
+<p>Suppose you need 13 olive packs. On a 5163 sheet with positions 1–3 unavailable, choose <strong>13 copies</strong> and <strong>start at 4</strong>. Position 4 is the right label in row two. The first page fills positions 4–10 (seven copies). Page two fills 1–6 (six copies). Check both pages in the PDF viewer.</p>
+<p>Changing from olive to clay? Change the variant and SKU together, then export a second file. Each download repeats one design. To print different stock codes from a spreadsheet, use the <a href="/barcode-qr-code-label-generator/">CSV barcode label generator</a>.</p>
+<p>Use a fresh sheet for a new print pass. Check the stock and printer instructions before feeding a partially used sheet. A start position leaves cells blank in the file but cannot prevent a loose label from peeling inside a printer.</p></section>
+<section id="print"><h2>4. Check one sheet before printing more</h2>
+<ol><li>Download the <strong>PDF</strong> for full sheets. The <strong>PNG</strong> contains one label for a mockup or another editor. Set its width to 4 inches and keep the proportions locked.</li>
+<li>Choose US Letter, portrait, one page per sheet and <strong>Actual Size (100%)</strong>. Disable Fit and borderless enlargement. Print the first page on plain paper.</li>
+<li>Line it up behind the label stock against a light. Compare the first and last occupied rows. If the lower row drifts, <a href="/avery-labels-not-lining-up/">check the scaling and sheet layout</a>.</li>
+<li>Apply one sample to the filled package. Read it at arm’s length and scan it under normal lighting. If a seam or glossy reflection interrupts the code, move the label to a flatter area and <a href="/how-to-fix-barcode-scanning-problems/">troubleshoot the scan</a>.</li></ol>
+<p>Need artwork across the entire sheet? <a href="/print-avery-labels-from-canva/">Use a Canva template</a> to edit each position individually.</p>
+<small>Digital examples only. Physical print and scan results depend on your equipment. <a href="/barcode-qr-code-label-generator/libraries.js">Software and license notices</a></small></section></div>
+</article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
