@@ -10,7 +10,7 @@ function lock(v){
  for(const id of ['demo','file','clear','editor'])$(id).disabled=v
 }
 function clear(){
- task?.destroy();task=null;pages=[];drag=null
+ task?.destroy();task=null;pages=[];drag=null;$('preset').selectedIndex=0
  $('page').replaceChildren();$('editor').hidden=true;$('file').value=''
  source.width=out.width=480;$('range').selectedIndex=$('fit').selectedIndex=0
  status('Choose a file or try the sample.')
@@ -154,3 +154,40 @@ $('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])}
 $('demo').onclick=()=>load()
 $('clear').onclick=clear
 clear()
+
+// Measure visible ink only inside the chosen region of the rendered page.
+function applyPreset(key){
+ const p=current(),W=p.W,H=p.H
+ const fixed=['nw','ne','sw','se','center'].includes(key)
+ if(fixed){
+  if(W<288||H<432){status('This page cannot hold a portrait 4 × 6 box. Rotate or use a region preset.');return}
+  const dx=W-288,dy=H-432,mx=Math.min(36,dx/2),my=Math.min(36,dy/2)
+  p.crop={x:key==='center'?dx/2:key.endsWith('e')?dx-mx:mx,y:key==='center'?dy/2:key.startsWith('s')?dy-my:my,w:288,h:432}
+  sync();status('4 × 6 box positioned. Adjust the selection to match your actual label.')
+  return
+ }
+ const w=source.width,h=source.height
+ const [a,b,u,v]={auto:[0,0,1,1],top:[0,0,1,.5],bottom:[0,.5,1,.5],left:[0,0,.5,1],right:[.5,0,.5,1],tl:[0,0,.5,.5],tr:[.5,0,.5,.5],bl:[0,.5,.5,.5],br:[.5,.5,.5,.5]}[key]
+ const x0=Math.round(a*w),y0=Math.round(b*h),rw=Math.round((a+u)*w)-x0,rh=Math.round((b+v)*h)-y0
+ if(!rw||!rh){status('Region too narrow. Use the manual crop.');return}
+ const data=source.getContext('2d').getImageData(x0,y0,rw,rh).data
+ let l=rw,t=rh,r=-1,d=-1
+ for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){
+ const k=(y*rw+x)*4
+ if(data[k+3]>64&&Math.min(data[k],data[k+1],data[k+2])<220){
+ l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);d=Math.max(d,y)
+ }
+ }
+ if(r<0){
+ status('No content detected here. Selection unchanged. Choose another region or crop manually.')
+ return
+ }
+ const sx=W/w,sy=H/h
+ const x=Math.max(x0*sx,(x0+l)*sx-9),y=Math.max(y0*sy,(y0+t)*sy-9)
+ const endX=Math.min((x0+rw)*sx,(x0+r+1)*sx+9),endY=Math.min((y0+rh)*sy,(y0+d+1)*sy+9)
+ const cut=l*sx<9||t*sy<9||(rw-r-1)*sx<9||(rh-d-1)*sy<9
+ p.crop={x,y,w:endX-x,h:endY-y}
+ sync()
+ status(cut?'Content near the region edge. Check for clipping and expand the box if needed.':'White margins trimmed. Check every edge and the blank space around barcodes.')
+}
+$('applyPreset').onclick=()=>applyPreset($('preset').value)

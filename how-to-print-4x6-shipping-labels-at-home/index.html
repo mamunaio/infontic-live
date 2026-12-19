@@ -7,8 +7,8 @@
 <meta property="og:description" content="Crop and rotate a shipping label PDF from A4 or US Letter to 4×6 inches. Preview each page, download a print-ready PDF and check home printer settings.">
 <meta property="og:url" content="https://infontic.com/how-to-print-4x6-shipping-labels-at-home/">
 <meta property="og:image" content="https://infontic.com/how-to-print-4x6-shipping-labels-at-home/example.png">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="converter.css">
-<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="converter.js"></script>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="converter.css?v=2">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="converter.js?v=2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Print 4×6 Shipping Labels at Home","mainEntityOfPage":"https://infontic.com/how-to-print-4x6-shipping-labels-at-home/","image":"https://infontic.com/how-to-print-4x6-shipping-labels-at-home/example.png","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-print-4x6-shipping-labels-at-home/#converter"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-print-4x6-shipping-labels-at-home/#converter","url":"https://infontic.com/how-to-print-4x6-shipping-labels-at-home/#converter","name":"Free Shipping Label PDF Converter","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head><body>
 <header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
@@ -16,7 +16,7 @@
 <div class="copy intro"><a href="/guides/">All guides</a> / Shipping
 <h1>How to Print 4×6 Shipping Labels at Home</h1>
 <p>Choose a 4 × 6 inch PDF when you buy postage. If the file already fits, print it directly at Actual size. If the label sits beside a receipt or in one corner of a larger page, isolate the label before you print. Shrinking the entire sheet will shrink the barcode too.</p>
-<p>Use the free converter below to select one label per PDF page. Try the sample first to see how the crop affects the final size.</p></div>
+<p>Use the free converter below to select one label per PDF page. <a href="/how-to-convert-a4-shipping-labels-to-4x6/">Follow the A4 crop guide</a> or try the sample first to see how the crop affects the final size.</p></div>
 <section id="converter" aria-labelledby="tool">
 <h2 id="tool">Free Shipping Label PDF Converter</h2>
 <p>Choose a PDF from your device. File processing runs in this browser. Up to 20 pages and 20 MB per file. No password-protected files.</p>
@@ -25,6 +25,7 @@
 <div id="status" role="status">Loading converter…</div>
 <fieldset id="editor" disabled hidden><legend>Adjust the selected page</legend>
 <div class="toolbar"><label>Source page<select id="page"></select></label><button id="rotate">Rotate 90° ↻</button><button id="whole">Full page</button><button id="exact">4 × 6 box</button></div>
+<div class="presets"><label>Smart Crop Presets<select id="preset"><option value="nw">4 × 6 · Top left</option><option value="ne">4 × 6 · Top right</option><option value="sw">4 × 6 · Bottom left</option><option value="se">4 × 6 · Bottom right</option><option value="center">4 × 6 · Center</option><option value="auto">Auto trim · Full page</option><option value="top">Trim · Top half</option><option value="bottom">Trim · Bottom half</option><option value="left">Trim · Left half</option><option value="right">Trim · Right half</option><option value="tl">Trim · Top left quarter</option><option value="tr">Trim · Top right quarter</option><option value="bl">Trim · Bottom left quarter</option><option value="br">Trim · Bottom right quarter</option></select></label><button id="applyPreset">Apply preset</button></div><p class="hint">Fixed boxes on A4 start ½ inch from the nearest edges or at the center. Trim looks for visible marks within a region. Check for cut-off content. <a href="/how-to-convert-a4-shipping-labels-to-4x6/">See the A4 example</a>.</p>
 <div class="workspace"><div>
 <h3 id="sourceSize">Source</h3>
 <div id="stage"><canvas id="source" aria-label="Original page"></canvas><div id="box"><span></span></div></div>

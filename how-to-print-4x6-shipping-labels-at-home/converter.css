@@ -19,3 +19,5 @@
 #status,#scale,.hint,.result small{display:block;margin:12px 0;font-size:14px;line-height:1.55}#status,#scale{font-weight:bold}#converter #copy,#converter #save,.result label{display:block;margin-top:14px}
 @media(max-width:800px){.upload,.toolbar,.coords{grid-template-columns:repeat(2,minmax(0,1fr))}.upload label{grid-column:1/-1}.workspace{grid-template-columns:100%}}
 #converter .workspace h3{font-family:inherit;font-weight:600;letter-spacing:normal;line-height:1.4}#converter input:focus-visible,#converter button:focus-visible,#converter select:focus-visible{outline:3px solid #ba612a;outline-offset:2px}
+
+#converter .presets{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:end;margin-top:14px}#converter #applyPreset{background:#214d39;color:white}@media(max-width:550px){#converter .presets{grid-template-columns:100%}}
