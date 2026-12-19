@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Does It Cost to Print Your Own Labels? | Calculator</title>
+<meta name="description" content="Estimate batch costs and price per label. Include ink, waste and labor, compare a print shop quote and download your calculation as a CSV.">
+<link rel="canonical" href="https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Much Does It Cost to Print Your Own Labels?">
+<meta property="og:description" content="Estimate batch costs and price per label. Include ink, waste and labor, compare a print shop quote and download your calculation as a CSV.">
+<meta property="og:url" content="https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/">
+<meta property="og:image" content="https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="calculator.css">
+<script defer src="calculator.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Much Does It Cost to Print Your Own Labels?","mainEntityOfPage":"https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/","image":"https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/example.png","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/#calculator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/#calculator","url":"https://infontic.com/how-much-does-it-cost-to-print-your-own-labels/#calculator","name":"Label Printing Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="copy intro"><a href="/guides/">All guides</a> / Product packaging
+<h1>How Much Does It Cost to Print Your Own Labels?</h1>
+<p>In our example, 100 round stickers cost <strong>$7.20 for label stock and ink</strong>. Add $1 for setup supplies and $4 for 15 minutes of work, and the total becomes <strong>$12.20, or 12.2 cents per requested sticker</strong>. A shop quoting $16 delivered costs $3.80 more for this order.</p>
+<p>Those are sample inputs, not market prices. Use your own receipts and a quote for the same job to see how the comparison changes.</p></div>
+<section id="calculator" aria-labelledby="tool">
+<h2 id="tool">Label Printing Cost Calculator</h2>
+<p>Enter one batch in a single currency. The example assumes you already own a printer. All calculations run in your browser.</p>
+<noscript>Enable JavaScript for live results or use the worked example below.</noscript>
+<div class="workspace"><div class="controls">
+<label>Labels needed<input id="qty" type="number" min="1" max="1000000" value="100"></label>
+<label>Currency<select id="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option><option>AUD</option><option>BDT</option><option>INR</option></select></label>
+<label class="wide">Sheet layout<select id="layout"><option value="12">Avery 22807 / 22806 · 12 per sheet</option><option value="30">Avery 5160 · 30 per sheet</option><option value="10">Avery 5163 · 10 per sheet</option><option value="6">Avery 5164 · 6 per sheet</option><option value="custom">Custom layout</option></select></label>
+<label>Labels per sheet<input id="yield" type="number" min="1" max="10000" value="12"></label>
+<label>Expected waste (%)<input id="waste" type="number" min="0" max="99" step="0.01" value="5"></label>
+<label>Pack price<input id="price" type="number" min="0" step="any" value="15"></label>
+<label>Sheets in pack<input id="pack" type="number" min="1" max="100000" value="25"></label>
+<label>Ink per sheet<input id="ink" type="number" min="0" step="any" value="0.20"></label>
+<label>Other batch costs<input id="other" type="number" min="0" step="any" value="1"></label>
+<label>Work time (minutes)<input id="minutes" type="number" min="0" step="any" value="15"></label>
+<label>Hourly rate<input id="rate" type="number" min="0" step="any" value="16"></label>
+<label class="wide">Delivered shop quote for this batch (optional)<input id="quote" type="number" min="0" step="any" value="16" placeholder="Leave blank to skip comparison"></label>
+<small class="wide">Changing currency changes the display only. Enter zero for costs you want to exclude.</small>
+<button id="reset" class="wide">Reset example</button></div>
+<div class="result"><div id="error" role="alert"></div><div id="results">
+<div id="proof" aria-live="polite"><small id="kind">Estimated home cost</small><strong id="total"></strong><div id="unit"></div></div>
+<div id="volume"></div>
+<div id="bar" aria-hidden="true"></div>
+<dl id="breakdown"></dl>
+<div id="compare" role="status"></div>
+<p id="buy"></p>
+<button id="csv">Download cost breakdown (CSV)</button></div></div></div></section>
+<div class="copy">
+<h2>How to calculate cost per label</h2>
+<p>Start with the number you need to deliver. Divide that quantity by the expected usable labels per sheet and round up to a whole sheet. Then calculate the cost of the sheets you print. Here’s the math for the <a href="/how-to-make-thank-you-stickers-for-small-business/#maker">12-up thank you sticker</a> example.</p>
+<ol><li><strong>Find the sheet cost.</strong> A $15 pack of 25 sheets costs $0.60 per sheet. Add $0.20 for ink to get $0.80 per printed sheet.</li>
+<li><strong>Allow for rejects.</strong> At 5% waste, each 12-up sheet yields 11.4 usable stickers on average. Divide 100 by 11.4 and round up to 9 sheets. That provides 108 positions and an estimated 102 whole usable stickers across the run.</li>
+<li><strong>Add the batch costs.</strong> Nine sheets cost $5.40 in stock and $1.80 in ink. Add $1 for other supplies. Fifteen minutes at $16 per hour adds $4.</li>
+<li><strong>Divide by the order size.</strong> $12.20 ÷ 100 = $0.122 per sticker. The two estimated extras do not reduce the cost assigned to this order.</li></ol>
+<h2>Why one extra label can change the price</h2>
+<p>Keep the same 12-up sheet, 5% waste and $5 combined setup and labor charge. Try these quantities in the calculator.</p>
+<div class="tablewrap"><table><thead><tr><th>Order</th><th>Sheets</th><th>Batch total</th><th>Per label</th></tr></thead><tbody>
+<tr><td>24</td><td>3</td><td>$7.40</td><td>$0.308</td></tr>
+<tr><td>102</td><td>9</td><td>$12.20</td><td>$0.120</td></tr>
+<tr><td>103</td><td>10</td><td>$13.00</td><td>$0.126</td></tr>
+<tr><td>250</td><td>22</td><td>$22.60</td><td>$0.090</td></tr>
+</tbody></table></div>
+<p>Sticker 103 pushes the job onto a tenth sheet. If you regularly use the same design, print the spare positions for your next order. For a dated promotion, leave them blank. The model charges for each full sheet used and assumes the same ink estimate even on a partial last sheet.</p>
+<h2>What will you actually spend today?</h2>
+<p>If you start with no stock, the example requires buying one $15 pack. You use nine sheets and keep 16, worth $9.60 at the original price. The calculator shows the whole-pack purchase separately so you can plan cash for supplies without charging the same paper twice.</p>
+<p>For a one-off event, consider whether you will ever use those remaining sheets. If they have no future use, add their $9.60 cost to the $12.20 estimate. That makes the batch $21.80 and changes which option is cheaper.</p>
+<h2>Estimate ink, time and waste from your own runs</h2>
+<ul><li><strong>Ink or toner.</strong> Track how many comparable sheets you print between replacements. If a $36 set is used entirely for 180 similar sheets, enter $0.20. Keep separate estimates for a dark full-color design and a mostly white address label.</li>
+<li><strong>Waste.</strong> If 6 of 120 printed stickers smear or shift, enter 5%. Count intentional blanks separately from defects. If one failed feed ruins an entire sheet, a guaranteed spare may be more useful than an average. Add its stock and ink cost under other costs if it is outside your waste estimate.</li>
+<li><strong>Time.</strong> Include file setup, cutting and checking alignment. Count only work that differs between options. If you apply every sticker yourself either way, leave that time out of both estimates.</li>
+<li><strong>Other costs.</strong> Include proof paper, laminate or a share of equipment expense. For example, allocating $200 across 100 expected jobs adds $2 per batch. The tool includes only expenses you enter.</li></ul>
+<h2>When is a print shop cheaper?</h2>
+<p>Compare the same quantity, dimensions, adhesive and finish. Include shipping, taxes and setup in the shop quote. For the example, $16 minus $8.20 in home costs before labor leaves $7.80 for your time. At $16 per hour, that buys about 29 minutes. If the job takes 30 minutes, home printing costs $16.20.</p>
+<p>Check quality before choosing the lower number. For a chilled bottle, compare <a href="/how-to-print-waterproof-labels-at-home/">moisture-resistant stock</a> with an equivalent finish. For a paper band, use the <a href="/how-to-make-soap-labels-at-home/#designer">Soap Label Designer</a> to find the number that fit on a sheet and enter a custom layout. For a new package, <a href="/free-label-size-calculator/">measure the label area</a> before ordering stock.</p>
+<p><small>Illustrative calculations only. Actual yield, supply prices and print quality vary. CSV exports contain the current inputs and estimates.</small></p>
+</div></article></main>
+
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
