@@ -24,3 +24,32 @@
 }
 #finder .paper:is(.round,.square) i{aspect-ratio:1;width:95%;place-self:center}#finder .paper[data-code="22807"] i,#finder .paper.square i{width:76%}
 @media(max-width:400px){#finder .filters{grid-template-columns:1fr}#finder #layout{font-size:14px}}
+
+/* Canva guide downloads and illustrated export steps */
+.quick-path,.export-demo{margin:22px 0;padding:clamp(16px,3vw,24px);background:#edf2e8;border-radius:16px}
+.quick-path p:last-child{margin:0}
+.download-grid,.export-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.template-download{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:18px;padding:20px;background:#fffef9;border:1px solid var(--line);border-radius:14px;font-size:15px}
+.template-download p{margin:0 0 6px}
+.file-pair{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-self:end}
+.file-pair a{flex:1 0 auto;text-align:center;font-weight:700;background:var(--mint);border-radius:8px;text-decoration:none;padding:11px 8px}
+.file-pair a:first-child{background:var(--green);color:white}
+.file-pair a:hover{text-decoration:underline}
+.mini-sheet{display:block;width:76px;height:98px;border:5px solid white;box-shadow:0 3px 10px #142b2030;background:linear-gradient(to right,#fff 2px,transparent 2px),linear-gradient(to bottom,#fff 1px,#729786 1px);background-size:33.333% 10%}
+.mini-sheet.shipping{background-size:50% 20%}
+.mini-sheet.circle{background:radial-gradient(circle,#b26041 0 57%,white 60%) 0 0/33.333% 25%}
+.mini-sheet.tent{background:linear-gradient(to right,white 2px,transparent 2px),linear-gradient(white 2px,#ecd19e 2px 50%,#a16527 50% 53%,#ecd19e 53%);background-size:50% 50%}
+.export-steps{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 16px}
+.export-steps>div{display:grid;grid-template-rows:auto 124px auto;place-items:center;text-align:center;background:#fffef9;border-radius:10px;padding:14px 8px;font-size:15px}
+.mock-settings{width:94%;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mock-settings b,.mock-settings span{display:block;padding:9px 3px}
+.mock-settings b{background:var(--green);color:white}
+.export-demo figcaption{font-size:15px}
+@media(max-width:720px){
+ .download-grid,.export-steps{grid-template-columns:minmax(0,1fr)}
+ .template-download{padding:15px;gap:12px}
+ .compare-labels{font-size:14px;overflow-wrap:anywhere}
+ .compare-labels :is(td,th){padding:9px 4px}
+ .compare-labels td:first-child{width:23%}
+ .file-pair a{font-size:14px}
+}
