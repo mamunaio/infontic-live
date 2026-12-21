@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Rotate Shipping Labels in PDF | Free Batch PDF Rotator</title>
+<meta name="description" content="Turn sideways or upside-down shipping labels by 90° or 180°. Preview selected pages and save one PDF or a ZIP of rotated files in your browser.">
+<link rel="canonical" href="https://infontic.com/how-to-rotate-shipping-labels-in-pdf/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Rotate Shipping Labels in PDF">
+<meta property="og:description" content="Turn sideways or upside-down shipping labels by 90° or 180°. Preview selected pages and save one PDF or a ZIP of rotated files in your browser.">
+<meta property="og:url" content="https://infontic.com/how-to-rotate-shipping-labels-in-pdf/">
+<meta property="og:image" content="https://infontic.com/how-to-rotate-shipping-labels-in-pdf/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="rotator.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="rotator.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Rotate Shipping Labels in PDF","mainEntityOfPage":"https://infontic.com/how-to-rotate-shipping-labels-in-pdf/","image":"https://infontic.com/how-to-rotate-shipping-labels-in-pdf/example.png","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-rotate-shipping-labels-in-pdf/#rotator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-rotate-shipping-labels-in-pdf/#rotator","url":"https://infontic.com/how-to-rotate-shipping-labels-in-pdf/#rotator","name":"Free Batch PDF Rotator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="copy intro"><a href="/guides/">All guides</a> / <a href="/shipping-label-printing-guides/">Shipping labels</a>
+<h1>How to Rotate Shipping Labels in PDF</h1>
+<p>Open the shipping PDF, check which way the top of the address points and rotate the affected pages. If the top points left, turn right 90°. If it points right, turn left 90°. For an upside-down label, use 180°. Save a new PDF and reopen it before printing.</p>
+<p>When the PDF already looks upright and only the paper comes out sideways, check <a href="#driver">the printer settings</a> first. Rotating a correct file can leave you with two changes to undo.</p></div>
+<section id="rotator" aria-labelledby="tool">
+<h2 id="tool">Free Batch PDF Rotator</h2>
+<p>Rotate shipping labels locally in your browser. Add up to 20 unlocked PDFs, 50 pages and 30 MB in total. Use finished files from a trusted source.</p>
+<noscript>Enable JavaScript to rotate a batch. The direction guide below works without it.</noscript>
+<fieldset id="batch" disabled>
+<div class="barrow"><label id="drop"><span>Add PDFs or drop them here</span><input type="file" id="files" multiple accept="application/pdf,.pdf"></label><button id="demo">Try sample files</button><button id="clear">Clear all</button></div>
+<p id="status" role="status">Loading PDF tools…</p>
+<div id="editor" hidden>
+<div class="studio">
+<div><h3>Pages to rotate</h3>
+<label class="scope">Select pages<select id="scope">
+<option value="current">Previewed page only</option><option value="all">All pages</option><option value="file">All in previewed file</option><option value="wide">Landscape pages</option><option value="odd">Odd pages in each file</option><option value="even">Even pages in each file</option><option value="none">Clear selection</option><option value="custom" disabled>Custom selection</option>
+</select></label>
+<small>Check pages to turn them together. Click a page name to preview it.</small>
+<ol id="queue" aria-label="Batch pages"></ol></div>
+<div class="preview"><h3>Check the address</h3><p id="caption"></p>
+<div class="pair"><figure><figcaption>Original</figcaption><div><canvas id="before" aria-label="Original page"></canvas></div><small id="original"></small></figure>
+<figure><figcaption>After rotation</figcaption><div><canvas id="after" aria-label="Output page"></canvas></div><small id="final"></small></figure></div>
+<div class="barrow"><button id="prev">Previous</button><button id="next">Next</button></div>
+<p id="hint"></p>
+</div></div>
+<strong id="summary" aria-live="polite"></strong>
+<div class="barrow turns"><button id="left">↶ Left 90°</button><button id="right">↷ Right 90°</button><button id="flip">Turn 180°</button><button id="reset">Reset selected</button><button id="undo">Undo</button></div>
+<p id="notice" role="status"></p>
+<div class="barrow save"><button id="download">Download one PDF</button><button id="zip">ZIP · One PDF per file</button></div>
+<small>Every page is saved in its original order. Checkboxes control rotation only. Use the <a href="/how-to-merge-multiple-shipping-labels-into-one-pdf/#merger">PDF Merger</a> to remove receipts or change the order.</small>
+</div></fieldset></section>
+<div class="copy">
+<h2>Which direction should I choose?</h2>
+<p>Use the recipient’s name or a line such as “Ship to” as the reference. A barcode may run vertically even on a correctly oriented label.</p>
+<ul><li><strong>Top edge on the left.</strong> Click Right 90°. A landscape 6 × 4 inch page now displays as portrait 4 × 6.</li>
+<li><strong>Top edge on the right.</strong> Click Left 90°. Check that the sender and recipient both read upright.</li>
+<li><strong>Top edge at the bottom.</strong> Click Turn 180°. The width and height stay the same.</li></ul>
+<h2>Try a four-page batch with mixed orientations</h2>
+<p>Choose <strong>Try sample files</strong>. The sample has two fictional orders in each PDF. Only the first page is selected initially.</p>
+<ol><li>Order 101 points left. Click <strong>Right 90°</strong>. Compare the original with the result.</li>
+<li>Click Next. Order 102 is already upright. Leave it alone.</li>
+<li>Click Next again. Order 103 points right. Choose <strong>Left 90°</strong>.</li>
+<li>For order 104, choose <strong>Turn 180°</strong>. The summary should show three changed pages. All four pages should now display as 4 × 6 inches.</li>
+<li>Download one PDF for a single four-page print job or use ZIP to keep the two source files separate. Open the saved files and check the order numbers before printing.</li></ol>
+<p>If all sideways pages face the same way, choose Landscape pages and turn them together. This selection uses the current page dimensions when you choose it. It cannot tell which way the address reads. Check a few pages first. For alternating pages, odd and even numbering restarts at page 1 in each file.</p>
+<h2>Why does the label still look small?</h2>
+<p>Rotation turns the whole PDF page. A 4 × 6 label sitting in the corner of a US Letter page is still surrounded by paper after a turn. The displayed page changes from 8½ × 11 to 11 × 8½ inches. The label itself stays the same size.</p>
+<ul><li>For one label and a receipt, <a href="/how-to-print-4x6-shipping-labels-at-home/#converter">crop the label to a 4 × 6 page</a>.</li>
+<li>For several labels on the same sheet, <a href="/how-to-split-shipping-labels-into-separate-4x6-pdfs/#splitter">split the sheet and rotate individual crops</a>.</li>
+<li>For two 4 × 6 pages on office paper, <a href="/how-to-print-shipping-labels-on-a-regular-printer/#generator">arrange the pages on Letter or A4</a>.</li></ul>
+<h2 id="driver">The PDF looks right but the printer turns it sideways</h2>
+<p>Reopen the saved PDF in a fresh viewer. If the address is upright, check the paper size and orientation in both the print dialog and the printer driver. Select the actual loaded stock, then Actual Size or 100%. Compare the print preview with automatic rotation on and off if available. Change one setting at a time.</p>
+<p>Print one sample. If the saved file is upright but your label application still shows it sideways, that application may ignore PDF page rotation. Try a desktop PDF reader before turning the file a second time.</p>
+<h2>Does rotating reduce barcode quality?</h2>
+<p>The preview uses a screen image. The exported PDF copies the source pages and sets their rotation without converting the artwork into screenshots. Existing text and vector bars stay in the PDF. A blurry scan stays blurry. Check the full barcode and surrounding white space, then test a real scan before shipping.</p>
+<h2>What happens to the original PDFs?</h2>
+<p>The tool downloads new files. Keep your originals, particularly signed documents. Use completed shipping PDFs without live form fields. Identical files are skipped within a batch, but the tool does not compare tracking numbers. Clear all releases the working batch from the tool.</p>
+<small>Digital samples only. Rotation does not create postage or verify carrier acceptance.</small>
+</div></article></main>
+
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
