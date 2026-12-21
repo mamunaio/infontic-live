@@ -1,0 +1,35 @@
+[hidden]{display:none!important}
+.nav,.foot{flex-wrap:wrap;gap:8px}
+.copy{max-width:760px;margin:44px auto;font-size:1.1rem;line-height:1.75}
+.intro h1{font-size:clamp(3rem,6vw,4.9rem);line-height:1.02;margin:18px 0}
+article h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:1em 0 .35em}
+.copy h3,#plan h3{font-size:1.45rem;margin:1em 0 .4em}
+.copy li{margin:.6em 0}
+#finder{max-width:990px;margin:auto;background:#fffef9;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,36px)}
+#finder>small:first-child{color:var(--green);letter-spacing:.12em;font-weight:700}
+#finder h2{margin-top:6px}
+.panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.panel label{font-weight:700;font-size:.94rem}
+select,button,.btn{font:inherit;border:1px solid #9eb2a2;border-radius:8px;background:white;color:var(--green);padding:11px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px;font-weight:400}
+.summary{background:#e6eee1;padding:18px;border-radius:12px;color:#214d39}
+.summary strong{font-size:1.25rem}
+#advice{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+#finder .btn,button:hover{color:white;background:#214d39;font-weight:700;text-decoration:none}
+#finder .btn:hover{background:#123d2c}
+
+
+input[type=number]{width:100%;display:block;font:inherit;margin-top:4px;color:var(--green);padding:10px;border-radius:8px;border:1px solid #9eb2a2}
+#turn{accent-color:#214d39}
+#view{width:100%}
+.summary{margin-top:20px;display:grid;grid-template-columns:32% 1fr;align-items:center;gap:24px}
+#state{font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
+#pick{font-size:clamp(1.4rem,3vw,2rem);margin:4px 0;line-height:1.25}
+#key{font-size:.9rem;color:var(--muted)}
+#choices{display:flex;gap:8px;flex-wrap:wrap}
+#choices button[aria-pressed=true],#save{background:#214d39;color:white}
+#error{color:#892717}
+#save:disabled{opacity:.5;cursor:default}
+@media(max-width:940px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.summary{grid-template-columns:1fr;gap:8px}#view{max-width:220px;margin:auto}.wrap{width:calc(100% - 28px)}.nav nav{font-size:.86rem}.panel{gap:10px}.panel label{font-size:.87rem}.panel label:first-child,.panel label:nth-child(2){grid-column:1/-1}}
