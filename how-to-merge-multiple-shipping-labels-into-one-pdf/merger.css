@@ -1,0 +1,45 @@
+.copy{max-width:740px;margin:48px auto;font-size:18px;line-height:1.75}.copy h1,.copy h2,#tool{font:normal clamp(34px,5vw,50px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:42px 0 16px;color:#214d39}.intro h1{font-size:clamp(44px,6vw,72px);margin-top:20px}.copy li{margin-bottom:12px}.copy a:not(.button),#stock a{color:#20563e;text-decoration:underline;text-underline-offset:3px}#merger{background:#f1f3e9;border:1px solid #ccd7ca;border-radius:24px;padding:clamp(16px,3vw,36px);max-width:990px;margin:auto;scroll-margin-top:80px}#tool{margin:0}
+#merger{max-width:1060px;color:#183e31;line-height:1.55}
+#merger *{box-sizing:border-box;min-width:0}
+#merger [hidden]{display:none!important}
+#batch{border:0;margin:0;padding:0}
+.barrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.barrow strong{margin-right:auto}
+.barrow label{font-weight:700;font-size:15px;flex:1 1 290px}
+#drop{background:#fffef9;border:1px dashed #688c73;padding:14px;border-radius:12px}
+#merger :is(button,input){font:inherit;font-size:15px}
+#merger button,#filename{border:1px solid #93a990;padding:10px 13px;color:#214d39;background:#fff;border-radius:8px;min-height:44px;font-weight:600}
+#merger button,#merger input{cursor:pointer}
+#merger input:not([type=checkbox]){width:100%;display:block;margin-top:6px}
+#merger #filename{cursor:text}
+#merger button:is(#demo,#download){background:#214d39;color:white}
+#merger button:disabled{cursor:default;opacity:.5}
+#merger button:enabled:hover{border-color:#214d39;box-shadow:0 1px 4px #214d3933}
+#merger :focus-visible{outline:3px solid #ac5024;outline-offset:2px}
+#status:empty{display:none}
+#status,.warn{color:#894221;font-weight:600}
+#notice{margin:8px 0 16px}
+.studio{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.studio>div{padding:18px;background:#fffefa;border:1px solid #ced9ca;border-radius:14px}
+.studio h3{margin:0;font:normal 32px/1.1 "Instrument Serif",Georgia,serif}
+.studio small,#caption{font-size:14px;display:block;margin:6px 0;overflow-wrap:anywhere}
+#queue{padding:0;list-style:none;margin:16px 0 0;max-height:420px;overflow:auto}
+#queue li{display:grid;align-items:center;grid-template-columns:24px 1fr 42px 42px;gap:7px;padding:6px;border-radius:10px;cursor:grab}
+#queue li:has([aria-pressed=true]){background:#e4eee2}
+#queue li .pick{line-height:1.3}
+#queue input{width:19px;height:19px;accent-color:#21593d}
+#queue button{padding:6px;font-size:19px}
+#queue .pick{font-size:15px;text-align:left;overflow-wrap:anywhere;background:none;border:1px solid transparent}
+#queue .pick small{font-weight:400;margin:4px 0 0}
+#queue .pick[aria-pressed=true]{border-color:#528365}
+#view{display:block;width:auto;max-width:100%;height:auto;max-height:335px;margin:15px auto;box-shadow:0 3px 14px #102c2530}
+.preview .barrow{justify-content:center;margin-bottom:0}
+.save{align-items:flex-end}
+@media(max-width:880px){.studio{grid-template-columns:1fr}#queue{max-height:288px}}
+@media(max-width:540px){#merger{padding:12px}.studio>div{padding:10px}#queue li{grid-template-columns:20px 1fr 33px 33px;gap:4px;padding:4px}#queue .pick{font-size:14px}#merger .barrow button{flex:auto;font-size:14px;padding:9px}#merger .save button{width:100%}}
+
+#merger #files{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#drop{position:relative;text-align:center;color:#204d38;cursor:pointer}
+#drop:focus-within{outline:3px solid #ac5024;outline-offset:2px}
+#drop:hover{background:#ecf5ea}
+#drop[hidden],#demo[hidden]{display:none}
