@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Warehouse Bin Labels | Free Bin Label Designer</title>
+<meta name="description" content="Make warehouse bin labels with sequential location IDs, Code 128 or QR codes and directional arrows. Download a PDF for Avery sheets or thermal rolls."><link rel="canonical" href="https://infontic.com/how-to-make-warehouse-bin-labels/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Warehouse Bin Labels"><meta property="og:description" content="Make warehouse bin labels with sequential location IDs, Code 128 or QR codes and directional arrows. Download a PDF for Avery sheets or thermal rolls."><meta property="og:url" content="https://infontic.com/how-to-make-warehouse-bin-labels/"><meta property="og:image" content="https://infontic.com/how-to-make-warehouse-bin-labels/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Warehouse Bin Labels", "description": "Make warehouse bin labels with sequential location IDs, Code 128 or QR codes and directional arrows. Download a PDF for Avery sheets or thermal rolls.", "mainEntityOfPage": "https://infontic.com/how-to-make-warehouse-bin-labels/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-warehouse-bin-labels/example.png"}, {"@type": "WebApplication", "name": "Interactive Bin Label Designer", "url": "https://infontic.com/how-to-make-warehouse-bin-labels/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="designer.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Make Warehouse Bin Labels</h1><p>Give each physical bin a permanent location code, print it in large type and encode that same text for scanning. Start with one rack. A picker should be able to find a bin, scan its label and confirm the exact location before you print the rest of the aisle.</p></div>
+<section id="work" aria-labelledby="designer">
+<h2 id="designer">Interactive Bin Label Designer</h2>
+<p>Build one location or a numbered run. The example starts at aisle A, rack 03, level 02, bin 01. Use letters and digits for the first three fields. Keep any leading zeros you need.</p>
+<div class="workspace">
+<form class="editor" id="settings">
+<h2>1. Location codes</h2>
+<div class="pair">
+<label>Aisle<input id="aisle" value="A" maxlength="6"></label>
+<label>Rack<input id="rack" value="03" maxlength="6"></label>
+<label>Level<input id="level" value="02" maxlength="6"></label>
+<label>First bin<input id="bin" value="01" maxlength="6" inputmode="numeric"></label>
+<label>Number of bins<input id="count" type="number" min="1" max="60" value="6"></label>
+<label>Copies per bin<input id="copies" type="number" min="1" max="10" value="1"></label>
+</div>
+<p class="hint">The first bin sets the minimum digit count. Use 001 for three digits. Up to 60 locations and 120 labels per PDF.</p>
+<h2>2. Label design</h2>
+<div class="pair">
+<label>Scan format<select id="type"><option value="bar">Code 128</option><option value="qr">QR code</option></select></label>
+<label>Header color<select id="tone"><option value="#111111">Thermal black</option><option value="#214d39">Forest</option><option value="#213f73">Navy</option><option value="#863619">Rust</option></select></label>
+<label>Bin direction<select id="arrow"><option>None</option><option>Up</option><option>Down</option><option>Left</option><option>Right</option></select></label>
+<label>Separator<select id="sep"><option value="-">Dash</option><option value=".">Dot</option><option value="/">Slash</option></select></label></div>
+<label>Header text<input id="zone" value="PICK FACE" maxlength="22"></label>
+<label>Print stock<select id="stock"><option value="5163">Avery 5163 / 8163 · 4 × 2 in</option><option value="5164">Avery 5164 · 4 × 3⅓ in</option><option value="3">Thermal · 3 × 2 in</option><option value="4">Thermal · 4 × 2 in</option><option value="5">Thermal · 4 × 3 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<button type="reset">Reset example</button>
+</form>
+<div class="output" id="preview">
+<h2>Live bin preview</h2>
+<p id="error" role="alert" hidden></p>
+<div id="valid">
+<label>Preview location<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Bin label preview"></canvas></div>
+<p id="encoded"></p>
+<p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Printable page preview"></canvas>
+<p class="hint">The PDF includes all labels in order. The PNG contains the selected location only. Gray slot outlines are preview guides. Print at actual size and verify a scan before mounting.</p></div></div></div></section>
+<section class="help">
+<h2>1. Mark the location before naming the product</h2>
+<p>Suppose the left bin holds blue gloves today and spare parts next month. Keep the bin code on the shelf. Update the item assigned to it in your stock records. A <a href="/how-to-create-inventory-labels-in-excel/">product label</a> travels with the goods. The location label stays with the space.</p>
+<p>Walk the aisle from the usual entry point. Decide which end starts the rack numbers, whether levels count from the floor up, and which side of a shelf is bin 01. Put those decisions on the aisle map. If the warehouse already uses a location list, copy its conventions before making new signs.</p>
+<h2>2. Read the four parts of a bin code</h2>
+<p>In <strong>A-03-02-01</strong>, A identifies the aisle, 03 the rack, 02 the shelf level and 01 the bin on that level. The next bin is A-03-02-02. The same position one level higher might be A-03-03-01. Start a new run when the rack or level changes.</p>
+<p>If two buildings share an aisle A, use distinct aisle IDs such as W1A and W2A if your system accepts them. Changing the colored header alone would leave the scanned values identical. The designer preserves case, punctuation between fields and zero padding. It does not check your warehouse database for conflicts.</p>
+<h2>3. Choose a size and a scanner format</h2>
+<ul><li><strong>3 × 2 inches</strong> can fit a compact parts bin. Measure the flat label holder before choosing the roll. A raised lip can cover part of the code.</li>
+<li><strong>4 × 2 inches</strong> gives a longer Code 128 symbol more horizontal space. Try this when printing on Avery 5163 sheets or a four-inch thermal roll.</li>
+<li><strong>4 × 3 or 4 × 3⅓ inches</strong> gives larger type and more space for the symbol. Check the <a href="/how-to-choose-the-right-thermal-label-size/#finder">roll width and surface fit</a> before buying stock.</li></ul>
+<p>Choose Code 128 for a linear scanner that accepts it. Choose QR if the receiving device reads two-dimensional codes. Both options encode the location alone. A QR label here returns plain text. It does not open a stock record or update inventory automatically.</p>
+<h2>4. Print a short run and check the order</h2>
+<p>Try first bin <strong>08</strong>, three bins and two copies per bin. The sequence should be 08, 08, 09, 09, 10, 10. With Avery 5163 and a starting slot of 9, the first pair goes in the last row. The next sheet begins with both copies of 09, followed by both copies of 10. The start offset applies only to sheet one.</p>
+<p>Check alignment with plain paper against a fresh label sheet. Follow your printer and stock instructions for partially used sheets. For rolls, select the actual roll size in the driver and disable Fit. See the <a href="/thermal-printer-guides/">thermal printer guides</a> for calibration help. Each thermal PDF page holds one label.</p>
+<h2>5. Test at the shelf</h2>
+<p>Place one sample at normal picking height. Use an up arrow if a tag on the lower rail points to the bin above it. Stand where a picker would stand and confirm that the arrow points to only one opening. Use black for a monochrome printer. On color sheets, keep the zone name visible so staff can identify it without relying on color.</p>
+<p>Scan the first, middle and last bins into a text field. Compare each result character by character with the authorized location record. Check that scanning from one side does not catch the neighboring label. If it does, adjust spacing or placement and repeat the test. For unreadable codes, try the <a href="/how-to-fix-barcode-scanning-problems/#troubleshooter">barcode troubleshooter</a>.</p>
+<h2>What if two bins hold the same SKU?</h2>
+<p>Give each bin its own location ID. For example, A-03-02-01 can be the active pick bin while A-03-02-02 holds reserve stock. Keep the same <a href="/how-to-create-sku-numbers-for-small-business/">product SKU</a> in both records. Printing two copies of one location is useful for two sides of the same bin, but would make those two distinct spaces indistinguishable to a scanner.</p>
+</section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
