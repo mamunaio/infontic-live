@@ -1,0 +1,34 @@
+[hidden]{display:none!important}
+.nav,.foot{flex-wrap:wrap;gap:8px}
+.copy{max-width:760px;margin:44px auto;font-size:1.1rem;line-height:1.75}
+.intro h1{font-size:clamp(3rem,6vw,4.9rem);line-height:1.02;margin:18px 0}
+article h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:1em 0 .35em}
+.copy h3,#plan h3{font-size:1.45rem;margin:1em 0 .4em}
+.copy li{margin:.6em 0}
+#simulator{max-width:990px;margin:auto;background:#fffef9;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,36px)}
+#simulator>small:first-child{color:var(--green);letter-spacing:.12em;font-weight:700}
+#simulator h2{margin-top:6px}
+.panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.panel label{font-weight:700;font-size:.94rem}
+select,button,.btn{font:inherit;border:1px solid #9eb2a2;border-radius:8px;background:white;color:var(--green);padding:11px;cursor:pointer}
+select{display:block;width:100%;margin-top:4px;font-weight:400}
+.summary{background:#e6eee1;padding:18px;border-radius:12px;color:#214d39}
+.summary strong{font-size:1.25rem}
+#advice{margin-top:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+#simulator .btn,button:hover{color:white;background:#214d39;font-weight:700;text-decoration:none}
+#simulator .btn:hover{background:#123d2c}
+
+#custom,.pair{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#custom{grid-template-columns:repeat(3,minmax(0,1fr))}
+input{width:100%;display:block;font:inherit;padding:10px;border:1px solid #9eb2a2;border-radius:8px;margin-top:4px}
+.pair section{background:#f4efe3;padding:16px;border-radius:12px}
+.pair section+section{background:#e5ebdc}
+.pair h3{margin:0 0 10px;font-size:1.5rem;color:#214d39}
+.pair p{margin:12px 0 0;font-size:.95rem}
+.sample{overflow:hidden;background:white;border-radius:5px}
+canvas{display:block;width:100%;aspect-ratio:2/1;image-rendering:pixelated}
+#save{background:#214d39;color:white}
+#save:disabled{opacity:.55;cursor:default}
+@media(max-width:850px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}.nav nav{font-size:.87rem}.copy{margin:28px auto}.panel,#custom{gap:8px}.panel label{font-size:.87rem}select{padding:8px}}
