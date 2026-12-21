@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Storage Bin Labels | Free Storage Bin Label Maker</title>
+<meta name="description" content="Make printable storage bin labels with room colors, icons, contents and optional QR codes. Paste a list, preview matching pairs and download a free PDF or PNG."><link rel="canonical" href="https://infontic.com/how-to-make-storage-bin-labels/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Storage Bin Labels"><meta property="og:description" content="Make printable storage bin labels with room colors, icons, contents and optional QR codes. Paste a list, preview matching pairs and download a free PDF or PNG."><meta property="og:url" content="https://infontic.com/how-to-make-storage-bin-labels/"><meta property="og:image" content="https://infontic.com/how-to-make-storage-bin-labels/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Storage Bin Labels", "description": "Make printable storage bin labels with room colors, icons, contents and optional QR codes. Paste a list, preview matching pairs and download a free PDF or PNG.", "mainEntityOfPage": "https://infontic.com/how-to-make-storage-bin-labels/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-storage-bin-labels/example.png"}, {"@type": "WebApplication", "name": "Free Interactive Storage Bin Label Maker", "url": "https://infontic.com/how-to-make-storage-bin-labels/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+#tone{height:46px;padding:4px}#encoded{white-space:pre-line}</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Make Storage Bin Labels</h1><p>Give each bin a short category name, a home and a stable ID. Print two copies so you can read the front when bins are stacked and the lid when they sit in a drawer. Before printing a whole set, tape one paper sample in place and try finding the right bin from the doorway.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Free Interactive Storage Bin Label Maker</h2>
+<p>Design one label or paste a list. Choose a room color, add an icon and preview the sheet. Download all copies as a PDF or save the selected bin as a PNG. Your list stays in this browser tab.</p>
+<div class="workspace"><form id="settings" class="editor">
+<h2>1. Organize your bins</h2>
+<label>Input mode<select id="mode"><option>One bin</option><option>Paste CSV or spreadsheet cells</option></select></label>
+<div id="manual">
+<label>Category<input id="category" maxlength="40" value="Winter gear"></label>
+<div class="pair"><label>Room or shelf<input id="room" maxlength="32" value="Hall closet"></label><label>Bin ID<input id="bin" maxlength="20" value="HC-01"></label></div>
+<label>Contents (one line per group, up to three)<textarea rows="3" id="contents">Hats &amp; scarves
+Gloves &amp; mittens</textarea></label>
+<div class="pair"><label>Icon<select id="icon"><option>Shirt</option><option>Box</option><option>Book</option><option>Star</option><option>House</option><option>None</option></select></label>
+<label>Copies<input id="copies" type="number" min="1" max="120" value="2"></label></div></div>
+<div id="bulk" hidden><label>Paste rows with the header<textarea rows="9" id="list" spellcheck="false">category,room,bin,contents,icon,copies
+Winter gear,Hall closet,HC-01,Hats &amp; scarves|Gloves &amp; mittens,Shirt,2
+Art supplies,Playroom,PL-02,Paints|Brushes|Paper,Star,2
+Travel books,Office,OF-03,Maps|Guidebooks,Book,2</textarea></label>
+<p class="hint">Keep all six columns. Use | between groups. Choose Shirt, Box, Book, Star, House or None. Up to 60 bins and 120 labels. Quote CSV fields containing commas.</p></div>
+<h2>2. Style and printing</h2>
+<div class="pair"><label>Design<select id="design"><option>Color band</option><option>Low ink</option><option>Bold border</option></select></label>
+<label>Accent color<input type="color" id="tone" value="#21564c"></label></div>
+<label>QR code<select id="symbol"><option>Bin ID only</option><option>ID, room, category and contents</option><option>No QR code</option></select></label>
+<p class="hint">Anyone scanning a code can read its text. Leave private details off shared bins.</p>
+<label>Print stock<select id="stock"><option value="5163">Avery 5163 / 8163 · 4 × 2 in</option><option value="5164">Avery 5164 · 4 × 3⅓ in</option><option value="3">Thermal · 3 × 2 in</option><option value="4">Thermal · 4 × 2 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<p class="hint">Thermal layouts use black. The first slot only affects the first sheet.</p>
+<button type="reset">Reset example</button></form>
+<div class="output" id="preview"><h2>Live bin label</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><label>Preview bin<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Storage bin label"></canvas></div>
+<p id="encoded" aria-live="polite"></p><p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Sheet or roll preview"></canvas>
+<p class="hint">PDF includes every copy in row order. PNG saves the selected bin. Preview guides stay off the print. No bin data is uploaded.</p></div></div></div>
+<noscript>Enable JavaScript to preview and export shelf labels.</noscript></section>
+
+<section class="help"><h2>Choose words that tell you where things go</h2>
+<p>Empty one bin on a table. Ask someone who uses it what they would search for. If the answer is “gloves,” a label that says “Accessories” may send them to the wrong shelf. Use a familiar heading such as “Winter gear” and put “Gloves &amp; mittens” underneath. A short list gives people a way to put things back too.</p>
+<div class="scroll"><table><thead><tr><th>Where the bin lives</th><th>Heading</th><th>Contents</th><th>Where to attach</th></tr></thead><tbody>
+<tr><td>Hall closet</td><td>Winter gear</td><td>Hats, gloves, scarves</td><td>Narrow end facing the door</td></tr>
+<tr><td>Playroom</td><td>Art supplies</td><td>Brushes, paint, paper</td><td>Front, below the handle</td></tr>
+<tr><td>Under the bed</td><td>Guest bedding</td><td>Queen sheets, pillowcases</td><td>Pull end and lid</td></tr>
+<tr><td>Garage</td><td>Camping kitchen</td><td>Plates, cups, utensils</td><td>Both visible ends</td></tr></tbody></table></div>
+<h2>Measure the flat space before choosing a size</h2>
+<p>Measure between the raised ribs, handle and lower edge. A bin can be 12 inches wide but have only 3½ inches of flat space under its handle. Try the 3 × 2 inch layout there if you have matching roll stock. For a 4-inch-wide sleeve, check the inside opening with a paper strip. Leave room to slide the insert out again.</p>
+<p>For a smooth tote, try an adhesive sample on a small area first. On a woven basket, use a clip-on sleeve with a trimmed paper insert. For a clear bin, slip a card inside facing out and check that the contents do not cover it. The PDF leaves off the preview grid, so mark the insert size before cutting plain paper.</p>
+<h2>Use the same ID on the lid and front</h2>
+<p>Give one bin the ID HC-01 and set copies to two. Use HC-02 for the next bin. If you have a row of identical totes, match lids by ID before stacking them. For an existing numbering scheme, use the <a href="/how-to-create-sequentially-numbered-labels/#work">sequential label generator</a> to print spare IDs. For fixed rack coordinates, use the <a href="/how-to-make-warehouse-bin-labels/#work">warehouse bin designer</a>.</p>
+<p>Use a color for each room and repeat the room name in print. For example, print all playroom rows in one batch with a blue accent, then change the accent for the hall closet. Icons help distinguish categories when the labels are printed in black. Try the low-ink design if the bins are already brightly colored.</p>
+<h2>Decide what a scan should reveal</h2>
+<p>Choose ID only for bins that change often. Scanning HC-01 gives you text to look up in your own list. It does not open a tracking system. Choose the contents option for a stable collection such as holiday decorations. The code stores a snapshot, so print a replacement when the list changes. For a link to a record you can edit later, try the <a href="/how-to-create-asset-tags-with-qr-codes/#work">QR asset tag generator</a>.</p>
+<h2>Print a batch without losing track of pairs</h2>
+<ol><li>Switch to the spreadsheet option. The sample contains three bins with two copies each. Keep the bin column as text to preserve IDs like 003.</li>
+<li>Choose Avery 5163 and start at slot 9. The two winter labels occupy the last row. The next sheet starts with two art labels and two book labels. Use partial sheets only when the printer and stock instructions allow it.</li>
+<li>Print the PDF at Actual size on plain US Letter paper. Compare it with the label sheet against a light. For rolls, set the printer page size to the selected label dimensions.</li>
+<li>Check the first scan against the bin, attach the matching pair and stand back. If the heading is hard to read, shorten it or turn off the QR code to give the words more space.</li></ol></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
