@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Shelf Labels for Retail Stores | Free Maker</title>
+<meta name="description" content="Make retail shelf labels with prices, unit costs and SKU barcodes. Paste a product list, preview sale tags and download a free PDF for Avery sheets or thermal rolls."><link rel="canonical" href="https://infontic.com/how-to-make-shelf-labels-for-retail-stores/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Shelf Labels for Retail Stores"><meta property="og:description" content="Make retail shelf labels with prices, unit costs and SKU barcodes. Paste a product list, preview sale tags and download a free PDF for Avery sheets or thermal rolls."><meta property="og:url" content="https://infontic.com/how-to-make-shelf-labels-for-retail-stores/"><meta property="og:image" content="https://infontic.com/how-to-make-shelf-labels-for-retail-stores/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Shelf Labels for Retail Stores", "description": "Make retail shelf labels with prices, unit costs and SKU barcodes. Paste a product list, preview sale tags and download a free PDF for Avery sheets or thermal rolls.", "mainEntityOfPage": "https://infontic.com/how-to-make-shelf-labels-for-retail-stores/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-shelf-labels-for-retail-stores/example.png"}, {"@type": "WebApplication", "name": "Interactive Shelf Label Maker", "url": "https://infontic.com/how-to-make-shelf-labels-for-retail-stores/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="shelf.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Make Shelf Labels for Retail Stores</h1><p>Measure the visible opening of your shelf rail, match each product to its checkout price and print one test strip. Give the current price the most space. Keep the variant and pack size close to the name so shoppers can tell neighboring products apart.</p></div>
+<section id="work" aria-labelledby="designer">
+<h2 id="designer">Interactive Shelf Label Maker</h2>
+<p>Try a regular price or enter a lower sale price. The unit price follows the current selling price. Print a batch on Avery sheets or thermal rolls, or save a single label as a PNG.</p>
+<div class="workspace">
+<form id="settings" class="editor">
+<h2>1. Products and prices</h2>
+<div class="pair"><label>Input mode<select id="mode"><option>One product</option><option>Paste a list</option></select></label>
+<label>Currency<select id="currency"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option><option value="CA$">CAD (CA$)</option><option value="A$">AUD (A$)</option><option value="৳">BDT (৳)</option></select></label></div>
+<div id="manual">
+<label>Product and variant<input id="product" maxlength="45" value="House Blend Coffee"></label>
+<div class="pair"><label>Regular price<input id="regular" inputmode="decimal" value="12.50"></label><label>Sale price (optional)<input id="sale" inputmode="decimal" value="9.99"></label></div>
+<div class="pair"><label>Pack amount<input id="amount" inputmode="decimal" value="250"></label>
+<label>Pack unit<select id="unit"><option>g</option><option>kg</option><option>ml</option><option>L</option><option>oz</option><option>lb</option><option>ct</option></select></label></div>
+<div class="pair"><label>SKU (optional)<input id="sku" maxlength="24" value="CF-0250"></label><label>Copies<input id="copies" type="number" min="1" max="120" value="3"></label></div></div>
+<div id="bulk" hidden><label>Paste Excel cells or CSV with these headers<textarea id="list" spellcheck="false" rows="7" maxlength="30000">product,regular,sale,amount,unit,sku,copies
+House Blend Coffee,12.50,9.99,250,g,CF-0250,2
+House Blend Coffee,18.50,,500,g,CF-0500,2
+Paper Filters,4.50,,100,ct,PF-0100,2</textarea></label><small>Use g, kg, ml, L, oz, lb or ct. Use a decimal point and omit currency symbols. Up to 60 rows and 120 labels.</small></div>
+<h2>2. Layout and stock</h2>
+<label>Unit price<select id="basis"><option>Per 100 g or 100 ml</option><option>Per kg or liter</option><option>Hide unit price</option></select></label>
+<p class="hint">Counts use each, ounces use per oz and pounds use per lb. Changing currency changes the symbol only.</p>
+<div class="pair"><label>Accent<select id="tone"><option value="#a13320">Brick red</option><option value="#214d39">Forest</option><option value="#111111">Black</option></select></label>
+<label>SKU display<select id="symbol"><option>Code 128 + text</option><option>Text only</option></select></label></div>
+<label>Print stock<select id="stock"><option value="5163">Avery 5163 / 8163 · 4 × 2 in</option><option value="5161">Avery 5161 / 8161 · 4 × 1 in</option><option value="3">Thermal · 3 × 1 in</option><option value="4">Thermal · 4 × 1 in</option><option value="5">Thermal · 4 × 2 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<p class="hint">Thermal layouts use black. Check the preview before printing.</p>
+<button type="reset">Reset example</button></form>
+<div class="output" id="preview"><h2>Live shelf label</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><label>Preview product<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Shelf label with current price"></canvas></div>
+<p id="encoded" aria-live="polite"></p><p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Sheet or roll preview"></canvas>
+<p class="hint">PDF includes every copy in row order. PNG saves the selected product. Preview guides stay off the print. No product data is uploaded.</p></div></div></div>
+<noscript>Enable JavaScript to preview and export shelf labels.</noscript></section>
+<section class="help">
+<h2>1. Measure the shelf opening</h2>
+<p>Slide a paper strip into the holder. Mark the top and bottom edges you can actually see, then measure between the marks. A rail that accepts a one-inch insert can still hide part of the print behind its lip. Check that the SKU and price remain visible with the insert seated.</p>
+<p>For a narrow rail, try a 4 × 1 inch sheet label or a 3 × 1 inch thermal label. A 4 × 2 inch label gives more room on a basket or display stand. If you need removable inserts, print on compatible plain stock and trim a trial to size before ordering adhesive labels.</p>
+<h2>2. Compare two pack sizes on the same basis</h2>
+<p>Try the coffee example in the maker. Set the currency to USD and compare both sizes per 100 g. The smaller bag costs less at checkout, but the larger bag costs less for the same weight.</p>
+<div class="scroll"><table><thead><tr><th>Pack</th><th>Regular</th><th>Current</th><th>Per 100 g</th></tr></thead><tbody><tr><td>250 g</td><td>$12.50</td><td>$9.99</td><td>$4.00</td></tr><tr><td>500 g</td><td>$18.50</td><td>$18.50</td><td>$3.70</td></tr></tbody></table></div>
+<p>For the first bag, $9.99 divided by 250 and multiplied by 100 gives $3.996, which rounds to $4.00. Switch to per kg and the same bag shows $39.96. Always calculate from the selling price and original pack amount. Multiplying the rounded $4.00 by ten would give $40.00 instead.</p>
+<p>For a six-pack of 330 ml cans, enter 1980 ml to compare by volume or 6 ct to compare by can. Choose one basis for adjacent products. The maker rounds to two decimal places and flags positive unit prices below one cent with a less-than sign.</p>
+<h2>3. Connect shelf positions to product records</h2>
+<p>Use the same SKU for the same product displayed in two places. Set copies to two for the main shelf and the end display. Use separate SKUs for different sizes or flavors. A <a href="/how-to-make-warehouse-bin-labels/">bin code</a> identifies a place, while the shelf label identifies the product sold there.</p>
+<p>The optional Code 128 symbol contains the SKU alone. Changing a price leaves the scan value unchanged. Check that your staff scanner recognizes internal SKUs. This tool does not create a retail UPC or update your checkout system.</p>
+<h2>4. Print in aisle order</h2>
+<p>Choose Paste a list. Copy the seven displayed columns from Excel, including the headings. Keep SKU cells as Text to preserve zeros. Leave sale empty for a regular label. A quoted CSV field such as <code>"Coffee, dark roast"</code> keeps its comma. For a full workbook import, use the <a href="/how-to-create-inventory-labels-in-excel/#work">inventory label generator</a>.</p>
+<p>On Avery 5163, select slot 9 with the sample list. Two 250 g labels fill the last row of sheet one. Sheet two starts with two 500 g labels followed by two filter labels. Test placement on plain Letter paper at actual size. Follow the sheet and printer instructions before using partially printed stock. On rolls, choose the matching <a href="/how-to-choose-the-right-thermal-label-size/#finder">thermal face size</a> and print one PDF page per label.</p>
+<h2>5. Check a promotion before opening</h2>
+<p>Take one sample to the shelf. Match the name, variant and amount to the package. Confirm the current price against the till and check the regular price against the promotion record. Clear the sale field to restore the regular design when the offer ends. Replace signs at secondary displays too.</p>
+<p>The sale layout assumes one unconditional price per pack. For member-only, multibuy or time-limited offers, add the applicable conditions on separate signage. Test a staff scan and check that the holder does not cover the white space beside the bars. If needed, use the <a href="/how-to-fix-barcode-scanning-problems/">scanner troubleshooting guide</a>.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
