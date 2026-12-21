@@ -1,94 +1,154 @@
 (() => {
   const root = document.querySelector('#finder');
   const get = selector => root.querySelector(selector);
-  const input = get('input'), shape = get('#shape'), size = get('#size'), layout = get('#layout');
-  // Package numbers, use, dimensions, columns, rows, optional maker anchor.
-  const catalog = [
-    ['5160 8160 5260 18660','Address','2⅝ × 1',3,10,'bulk-maker'],
-    ['5161 8161','Wide address','4 × 1',2,10,'address-preview'],
-    ['5162 8162','Tall address','4 × 1⅓',2,7,'bulk-maker'],
-    ['5167 8167','Return address','1¾ × ½',4,20,'address-preview'],
-    ['5195','Return address','1¾ × ≈⅔',4,15,'bulk-maker'],
-    ['5163 8163','Shipping','4 × 2',2,5,'shipping-preview'],
-    ['5164','Shipping & product','4 × 3⅓',2,3,'bulk-maker'],
-    ['5168','Large shipping','3½ × 5',2,2],
-    ['5126','Half sheet','8½ × 5½',1,2],
-    ['5302','Tent cards','3½ × 4 flat',2,2],
-    ['5395','Name badge','3⅜ × 2⅓',2,4,'badge-maker'],
-    ['5266','Striped file folder','3 7⁄16 × ⅔',2,15],
-    ['5366','File folder','3 7⁄16 × ⅔',2,15],
-    ['22806','Square product','2 × 2',3,4],
-    ['22807','Round product','2″ diameter',3,4,'round-designer'],
-    ['5294','Round sticker','2½″ diameter',3,4],
-    ['22830','Round edge-to-edge','2½″ diameter',3,3]
-  ].map(([numbers,name,dimensions,cols,rows,maker]) => {
-    const codes = numbers.split(' ');
-    const kind = numbers === '5302' ? 'Tent card' : dimensions.includes('diameter') ? 'Round' : dimensions === '2 × 2' ? 'Square' : 'Rectangle';
-    return {codes,id:codes[0],name,dimensions,cols,rows,maker,kind};
+  const [query, project, shape, size, printer, layout, pack, other] =
+    ['query','project','shape','size','printer','layout','pack','other'].map(id => get('#'+id));
+  // The accessible downloads table is also the catalogue for the interactive view.
+  const catalog = Array.from(document.querySelectorAll('.compare-labels tbody tr'), row => {
+    const {name,project,shape,size,cols,rows,maker} = row.dataset;
+    const packs = Array.from(row.querySelectorAll('th span'), span => {
+      const a = span.querySelector('a');
+      return {code:a.textContent, rating:span.textContent.slice(a.textContent.length).trim(), url:a.href};
+    });
+    return {name,projects:project.split('|'),shape,size,cols,rows,maker,packs,
+      id:packs[0].code, count:cols*rows, guide:row.querySelector('th a').pathname,
+      files:[...row.querySelectorAll('[download]')]};
   });
-  for (const kind of new Set(catalog.map(x => x.kind))) shape.add(new Option(kind,kind));
-  function sizes() {
-    const old = size.value;
-    size.options.length = 1;
-    const choices = catalog.filter(x => !shape.value || shape.value === x.kind);
-    for (const dim of new Set(choices.map(x => x.dimensions))) size.add(new Option(dim,dim));
-    size.value = choices.some(x => x.dimensions === old) ? old : '';
+  const byCode = new Map(catalog.flatMap(item => item.packs.map(p => [p.code,{item,...p}])));
+  const options = (select, values) => {
+    for (const v of new Set(values)) select.add(new Option(v,v));
+  };
+  options(project,catalog.flatMap(x=>x.projects));
+  options(shape,catalog.map(x=>x.shape));
+  options(size,catalog.map(x=>x.size));
+  const description = x => x.code+' · '+x.item.name;
+  const dimensions = x => x.id==='5302' ? '3½ × 4 in flat · 3½ × 2 in folded' :
+    x.size+(x.shape==='Round'?'':' in');
+  function draw(el,x) {
+    el.className='paper '+x.shape.toLowerCase().split(' ')[0];
+    el.dataset.code=x.id;
+    el.style.gridTemplate='repeat('+x.rows+',1fr) / repeat('+x.cols+',1fr)';
+    el.replaceChildren(...Array.from({length:x.count},()=>document.createElement('i')));
+  }
+  function link(text,url) {
+    const a=document.createElement('a');
+    a.textContent=text; a.href=url;
+    return a;
+  }
+  function compare() {
+    const duo=get('#duo'), a=byCode.get(pack.value), b=byCode.get(other.value);
+    duo.replaceChildren(); duo.hidden=!b;
+    if(b) {
+      for(const entry of [a,b]) {
+        const x=entry.item, card=document.createElement('div'), sheet=document.createElement('div');
+        draw(sheet,x); sheet.setAttribute('aria-hidden','true');
+        card.append(link('Avery '+entry.code,entry.url),sheet);
+        for(const line of [x.name, dimensions(x),x.cols+' × '+x.rows+' · '+x.count+' per sheet',entry.rating]) {
+          const label=document.createElement('div'); label.textContent=line;card.append(label);
+        }
+        duo.append(card);
+      }
+      const note=document.createElement('p');
+      note.textContent=a.item===b.item?'Shared file. Match your printer to the specific pack.':
+        'Use each pack’s own template. Check the cut lines even when the dimensions match.';
+      duo.append(note);
+    }
+    const url=new URL(location.pathname,location.origin);
+    url.searchParams.set('avery',a.code);
+    if(b) url.searchParams.set('compare',b.code);
+    url.hash='templates';
+    get('#permalink').href=url.href;
+    get('#notice').textContent='';
   }
   function show() {
-    const {id,codes,name,dimensions,cols,rows,maker,kind} = catalog.find(x => x.id === layout.value);
-    const key = id === '5163' ? '5163-8163' : id;
-    const guide = '/avery-' + key + '-canva-template/';
-    const stem = '/downloads/avery-' + (id === '5160' ? 'address-labels' : key);
-    const pdf = {'5160':'fillable','5366':'color-coded-folder-labels','22807':'pantry-product-labels'}[id] || 'print';
-    const sheet = get('.paper');
-    sheet.dataset.code = id;
-    sheet.classList.toggle('square',kind === 'Square');
-    sheet.classList.toggle('round',kind === 'Round');
-    sheet.style.gridTemplate = 'repeat(' + rows + ',1fr) / repeat(' + cols + ',1fr)';
-    sheet.replaceChildren(...Array.from({length:cols*rows}, () => document.createElement('i')));
-    get('.caption').textContent = id === '5302' ? 'Fold each card in half' : cols + ' across × ' + rows + ' down';
-    get('h3').textContent = name + ' · ' + codes.join(' / ');
-    get('.spec').textContent = id === '5302' ? '3½ × 2 in folded · 4 per sheet' : dimensions + (kind === 'Round' ? '' : ' in') + ' · ' + cols*rows + ' per US Letter sheet';
-    const links = get('.actions');
-    links.replaceChildren();
-    function link(text,url,download=false) {
-      const a = document.createElement('a');
-      a.href = url;
-      a.textContent = text;
-      if (download) a.download = '';
-      links.append(a);
-      return a;
-    }
-    link('Download Canva PPTX',stem+'-canva.pptx',true).className = 'button';
-    link(['5160','5161','5162','5163','5167'].includes(id) ? 'Fillable PDF' : 'Sample PDF',stem+'-'+pdf+'.pdf',true);
-    link('Alignment test PDF',stem+'-alignment.pdf',true);
-    if (maker) link('Open label maker →',guide+'#'+maker);
-    link('Template guide',guide);
-    if (id === '5160') link('8160 inkjet guide',guide+'#avery-8160');
-    if (id === '5160') link('18660 clear labels','/print-avery-18660-clear-labels-from-canva/');
+    const {item:x,code,rating,url}=byCode.get(pack.value);
+    draw(get('.paper'),x);
+    get('.caption').textContent=x.cols+' across × '+x.rows+' down';
+    get('.selection h3').textContent='Avery '+code+' · '+x.name;
+    get('.spec').textContent=dimensions(x)+' · '+x.count+' per US Letter sheet';
+    get('#stock').replaceChildren(rating+' · ',link('Verify pack '+code+' on Avery',url));
+    const links=get('.actions');
+    links.replaceChildren(...x.files.map(a=>a.cloneNode(true)));
+    links.firstChild.className='button';
+    links.firstChild.textContent='Download Canva PPTX';
+    links.children[2].textContent='Alignment test PDF';
+    if(x.maker) links.append(link('Open label maker →',x.guide+'#'+x.maker));
+    links.append(link('Template guide',x.guide));
+    if(x.id==='5160') links.append(link('8160 inkjet guide',x.guide+'#avery-8160'),
+      link('18660 clear labels','/print-avery-18660-clear-labels-from-canva/'));
+    const previous=other.value;
+    other.options.length=1;
+    for(const entry of byCode.values()) if(entry.code!==code) other.add(new Option(description(entry),entry.code));
+    if(previous!==code) other.value=previous;
+    compare();
+  }
+  let hits=[];
+  function choose(preferred) {
+    const hit=hits.find(h=>h.item.id===layout.value);
+    pack.replaceChildren(...hit.packs.map(p=>new Option(p.code+' · '+p.rating,p.code)));
+    if(hit.packs.some(p=>p.code===preferred)) pack.value=preferred;
+    show();
   }
   function filter() {
-    const query = input.value.trim().replace(/^avery\s*/i,'').replace(/^#\s*/,'');
-    const hits = catalog.filter(x => x.codes.some(code => code.startsWith(query)) &&
-      (!shape.value || x.kind === shape.value) && (!size.value || x.dimensions === size.value));
-    const previous = layout.value;
-    layout.replaceChildren();
-    for (const x of hits) layout.add(new Option(x.codes.join(' / ') + ' · ' + x.name + ' (' + x.cols*x.rows + ')',x.id));
-    if (hits.some(x => x.id === previous)) layout.value = previous;
-    get('#matches').hidden = !hits.length;
-    get('#missing').hidden = !!hits.length;
-    get('[role=status]').textContent = hits.length === 0 ? 'No matching layout' :
-      hits.length === 1 ? '1 matching layout' : hits.length + ' layouts · Choose one to preview';
-    if (hits.length) show();
+    const raw=query.value.toLowerCase().replace(/\bavery/gi,'').replace(/\b(labels?|templates?|canva|for|and|or)\b/g,' ');
+    const codes=[...new Set(raw.match(/\d+/g)||[])];
+    const words=(raw.match(/[a-z]+/g)||[]).map(w=>w.replace(/s$/,''));
+    const matches=catalog.map(item=>{
+      const text=[item.name,item.shape,...item.projects].join(' ').toLowerCase();
+      return {item,packs:item.packs.filter(p=>(!codes.length||codes.some(c=>p.code.startsWith(c)))&&
+        words.every(w=>(text+' '+p.rating.toLowerCase()).includes(w)))};
+    }).filter(h=>h.packs.length);
+    hits=matches.filter(({item:x})=>(!project.value||x.projects.includes(project.value))&&
+      (!shape.value||x.shape===shape.value)&&(!size.value||x.size===size.value))
+      .map(h=>({...h,packs:h.packs.filter(p=>p.rating.includes(printer.value))})).filter(h=>h.packs.length);
+    const previous=pack.value;
+    layout.replaceChildren(...hits.map(({item:x,packs})=>new Option(packs.map(p=>p.code).join(' / ')+' · '+x.name+' ('+x.count+')',x.id)));
+    get('#matches').hidden=!hits.length;get('#missing').hidden=!!hits.length;
+    const valid=codes.filter(c=>hits.some(h=>h.packs.some(p=>p.code===c)));
+    const missing=codes.filter(c=>!hits.some(h=>h.packs.some(p=>p.code.startsWith(c))));
+    get('[role=status]').textContent=hits.length?hits.length+' matching layout'+(hits.length===1?'':'s')+
+      (missing.length?' · No match with these filters for '+missing.join(', '):''):'No matching layout';
+    if(!hits.length) {
+      get('#reason').textContent=matches.length?'The filters conflict. Clear them to see matches for your search.':
+        'Check the number on the pack or try a project such as shipping.';
+      get('#relax').hidden=!matches.length;
+      return;
+    }
+    const selected=valid[0]||previous;
+    if(hits.some(h=>h.packs.some(p=>p.code===selected))) layout.value=byCode.get(selected).item.id;
+    choose(selected);
+    if(valid.length===2) {other.value=valid[1];compare();}
   }
-  input.oninput = filter;
-  shape.onchange = () => { sizes(); filter(); };
-  size.onchange = filter;
-  layout.onchange = show;
-  get('button').onclick = () => {
-    input.value = shape.value = size.value = layout.value = '';
-    sizes(); filter(); input.focus();
+  function clearFilters() {
+    for(const el of [shape,size,printer,project]) el.value='';
+    filter();
+  }
+  query.oninput=()=>{other.value="";filter();};
+  for(const el of [project,shape,size,printer]) el.onchange=filter;
+  layout.onchange=()=>choose();
+  pack.onchange=show; other.onchange=compare;
+  get('#relax').onclick=()=>{clearFilters();layout.focus();};
+  get('#reset').onclick=()=>{
+    query.value=other.value=pack.value='';clearFilters();query.focus();
+    if(new URLSearchParams(location.search).has('avery')) history.replaceState(null,'',location.pathname+'#templates');
   };
-  sizes(); filter();
-  root.hidden = false;
+  get('#copy').onclick=async()=>{
+    const href=get('#permalink').href;
+    try {await navigator.clipboard.writeText(href);get('#notice').textContent='Copied';}
+    catch {get('#notice').textContent='Copy this link: '+href;}
+  };
+  const dialog=get('dialog');
+  get('#zoom').onclick=()=>{
+    const x=byCode.get(pack.value).item;
+    get('#zoomtitle').textContent='Avery '+pack.value+' · '+x.count+' per sheet';
+    draw(get('#large'),x);dialog.showModal();
+  };
+  get('#close').onclick=()=>dialog.close();
+  const params=new URLSearchParams(location.search), first=params.get('avery'), second=params.get('compare');
+  filter();
+  if(byCode.has(first)){
+    layout.value=byCode.get(first).item.id;choose(first);
+    if(byCode.has(second)&&first!==second){other.value=second;compare();}
+  }
+  root.hidden=false;
 })();
