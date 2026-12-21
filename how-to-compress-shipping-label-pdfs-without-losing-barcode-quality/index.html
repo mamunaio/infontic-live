@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compress Shipping Label PDFs | Free PDF Compressor</title>
+<meta name="description" content="Compress shipping label PDFs without downsampling barcode images. Compare pages and file sizes, then save a smaller PDF or batch ZIP in your browser.">
+<link rel="canonical" href="https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Compress Shipping Label PDFs Without Losing Barcode Quality">
+<meta property="og:description" content="Compress shipping label PDFs without downsampling barcode images. Compare pages and file sizes, then save a smaller PDF or batch ZIP in your browser.">
+<meta property="og:url" content="https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/">
+<meta property="og:image" content="https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="compressor.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="compressor.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Compress Shipping Label PDFs Without Losing Barcode Quality","mainEntityOfPage":"https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/","image":"https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/example.png","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/#compressor"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/#compressor","url":"https://infontic.com/how-to-compress-shipping-label-pdfs-without-losing-barcode-quality/#compressor","name":"Free PDF Compressor","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="copy intro"><a href="/guides/">All guides</a> / <a href="/shipping-label-printing-guides/">Shipping labels</a>
+<h1>How to Compress Shipping Label PDFs Without Losing Barcode Quality</h1>
+<p>Start with the original carrier PDF. Use lossless compression, compare the barcode and its white margins with the original, then print one label at actual size and scan it. Keep the original if the smaller file looks different or fails to scan.</p>
+<p>Sending a 4 × 6 label through a smaller upload limit? Reduce the file size in bytes while keeping the page at 4 × 6 inches. Changing the paper dimensions can shrink the bars along with the address.</p></div>
+<section id="compressor" aria-labelledby="tool">
+<h2 id="tool">Free PDF Compressor</h2>
+<p>Compress shipping labels in your browser. Add up to 20 files, 50 pages and 30 MB total. Use finished, unlocked PDFs without forms or signatures. Files stay on your device.</p>
+<noscript>Please enable JavaScript to compare files. The print checklist below works without it.</noscript>
+<fieldset id="batch" disabled>
+<label class="scope">Compression level<select id="level">
+<option value="0">Quick · Repack PDF objects</option>
+<option value="1" selected>Balanced · Compress unfiltered streams too</option>
+<option value="2">Deep · Also retry eligible Flate streams</option>
+</select></label>
+<small>All levels preserve image resolution. Changing the level recalculates the entire batch.</small>
+<div class="barrow"><label id="drop"><span>Add PDFs or drop them here</span><input type="file" id="files" multiple accept="application/pdf,.pdf"></label><button id="demo">Try sample files</button><button id="clear">Clear all</button></div>
+<p id="status" role="status">Loading PDF tools…</p>
+<div id="editor" hidden>
+<div class="studio">
+<div><h3>File sizes</h3><small>Choose a file to compare its pages.</small><ol id="queue" aria-label="Select file"></ol></div>
+<div class="preview"><h3>Compare the barcode</h3><p id="caption"></p>
+<label class="zoom"><input type="checkbox" id="zoom"> Enlarge both previews and scroll to inspect</label>
+<div class="pair"><figure><figcaption>Original</figcaption><div><canvas id="before" aria-label="Original page"></canvas></div><small id="original"></small></figure>
+<figure><figcaption>Output</figcaption><div><canvas id="after" aria-label="Output page"></canvas></div><small id="final"></small></figure></div>
+<div class="barrow"><button id="prev">Previous page</button><button id="next">Next page</button></div><p id="hint"></p>
+</div></div>
+<strong id="summary" aria-live="polite"></strong>
+<div class="barrow save"><button id="download">Download compressed PDF</button><button id="zip">Download batch ZIP</button></div>
+<small>The PDF button saves the selected file. ZIP includes every file, including unchanged originals. Identical inputs are skipped.</small></div>
+<p id="notice"><strong>Barcode readability warning.</strong> Matching previews cannot confirm a successful scan. Check for merged bars, clipped white margins or missing dots. Print and scan one real label before using the batch.</p>
+</fieldset></section>
+<div class="copy">
+<h2>Which compression level should I use?</h2>
+<ul><li><strong>Quick</strong> rewrites the PDF using compact object storage. Try it when you need to send a batch quickly.</li>
+<li><strong>Balanced</strong> also compresses eligible uncompressed data such as drawing commands. Try the sample files and compare the byte counts at both levels. The sample bars are drawn with separate commands, so they offer more room for savings than many carrier PDFs.</li>
+<li><strong>Deep</strong> also tries to repack eligible Flate-compressed data when your browser supports it. It skips complex filters and limits how much data it expands. JPEG images stay as they are.</li></ul>
+<p>Each level keeps the smallest candidate it finds, including the original. For a smaller candidate the tool compares every page’s dimensions, rotation and rendered pixels at 1,200 pixels on the longer side. If that check fails, it returns the original. A screen comparison can miss fine print details. It does not decode the barcode.</p>
+<h2>What happened in our three-label test?</h2>
+<p>We used the two sample files above, totaling 8,430 bytes across three 4 × 6 pages. In one run, Balanced reduced them to 3,608 bytes combined before ZIP packaging. Deep gave the same result. Quick saved about 14%. The sample files contain repeated drawing instructions, so a precompressed carrier file may save much less, even zero.</p>
+<p>We opened the two PDFs from the ZIP, rendered all three pages at 203 pixels per inch and used ZXing to read the Code 128 bars. The results were DEMO101, DEMO102 and DEMO103 in order. This digital test checks our samples only. Paper, print settings and scanner behavior can change the outcome.</p>
+<h2>Will the file fit an upload limit?</h2>
+<p>Suppose a portal accepts 2,000,000 bytes per PDF. A batch of labels in one 2,400,000-byte file needs to lose at least 400,000 bytes, or about 16.7%. A result of 1,920,000 bytes saves 20% and fits. A result of 2,040,000 bytes saves 15% and still exceeds the limit.</p>
+<p>Compare the output for that individual file with the limit. The batch total can be misleading when a portal checks each attachment separately. A ZIP is useful for transferring multiple files only if the recipient accepts ZIP uploads.</p>
+<h2>How to check a shipping barcode after compression</h2>
+<ol><li>Choose the PDF in the list. Enlarge both previews and move to the same row of bars. Look for narrow white gaps between the thick bars and clear space at both ends. For a square code, check all four edges.</li>
+<li>Match the printed tracking text and recipient to the source, especially where one order ends and another begins. Use the page controls to check labels beyond page one.</li>
+<li>Reopen the downloaded PDF. Confirm the page size in your print dialog. For a 4 × 6 page on matching stock, print at 100% and disable any extra fit setting.</li>
+<li>Scan the printed code with a compatible scanner. Compare its decoded value with a scan of the original label. If both scans fail, check the <a href="/how-to-fix-barcode-scanning-problems/">barcode troubleshooting guide</a>. Never ship both test copies.</li></ol>
+<h2>Why did my PDF stay the same size?</h2>
+<p>A carrier may already have compressed the entire label into a single image. Saving the same pixels again can add overhead. If you see “Original retained,” the original bytes are included in the download. Keep them instead of repeatedly exporting the barcode as a lower-quality JPEG.</p>
+<p>For a file with empty backs, <a href="/how-to-remove-blank-pages-from-shipping-label-pdfs/">remove verified blank pages</a> first. For several labels printed on one large sheet, <a href="/how-to-split-shipping-labels-into-separate-4x6-pdfs/">separate the labels</a> if the recipient accepts individual files. Keep required customs pages with the shipment.</p>
+<h2>Can compression fix a blurry or sideways label?</h2>
+<p>Compression cannot restore missing bar edges. Download a fresh PDF from the carrier if the source is blurry. If the PDF looks sharp but the print looks faint, <a href="/how-to-fix-faded-thermal-labels/">check thermal print quality</a>. If the page is sideways, <a href="/how-to-rotate-shipping-labels-in-pdf/">rotate the PDF</a> before printing.</p>
+<small>The examples are digital demonstrations. They do not represent a carrier scan or a physical print test. Keep original signed documents because rewriting a PDF can invalidate signatures.</small>
+</div></article></main>
+
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>

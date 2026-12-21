@@ -1,0 +1,72 @@
+.copy{max-width:740px;margin:48px auto;font-size:18px;line-height:1.75}.copy h1,.copy h2,#tool{font:normal clamp(34px,5vw,50px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:42px 0 16px;color:#214d39}.intro h1{font-size:clamp(44px,6vw,72px);margin-top:20px}.copy li{margin-bottom:12px}.copy a:not(.button),#stock a{color:#20563e;text-decoration:underline;text-underline-offset:3px}#compressor{background:#f1f3e9;border:1px solid #ccd7ca;border-radius:24px;padding:clamp(16px,3vw,36px);max-width:990px;margin:auto;scroll-margin-top:80px}#tool{margin:0}
+#compressor{max-width:1060px;color:#183e31;line-height:1.55}
+#compressor *{box-sizing:border-box;min-width:0}
+#compressor [hidden]{display:none!important}
+#batch{border:0;margin:0;padding:0}
+.barrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.barrow strong{margin-right:auto}
+.barrow label{font-weight:700;font-size:15px;flex:1 1 290px}
+#drop{background:#fffef9;border:1px dashed #688c73;padding:14px;border-radius:12px}
+#compressor :is(button,input){font:inherit;font-size:15px}
+#compressor button{border:1px solid #93a990;padding:10px 13px;color:#214d39;background:#fff;border-radius:8px;min-height:44px;font-weight:600}
+#compressor button,#compressor input{cursor:pointer}
+#compressor input:not([type=checkbox]){width:100%;display:block;margin-top:6px}
+#compressor button:is(#demo,#download){background:#214d39;color:white}
+#compressor button:disabled{cursor:default;opacity:.5}
+#compressor button:enabled:hover{border-color:#214d39;box-shadow:0 1px 4px #214d3933}
+#compressor :focus-visible{outline:3px solid #ac5024;outline-offset:2px}
+#status:empty{display:none}
+#status{color:#214d39;font-weight:600}
+#notice{margin:8px 0 16px}
+.studio{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.studio>div{padding:18px;background:#fffefa;border:1px solid #ced9ca;border-radius:14px}
+.studio h3{margin:0;font:normal 32px/1.1 "Instrument Serif",Georgia,serif}
+.studio small,#caption{font-size:14px;display:block;margin:6px 0;overflow-wrap:anywhere}
+#queue{padding:0;list-style:none;margin:16px 0 0;max-height:420px;overflow:auto}
+#queue li{display:grid;align-items:center;grid-template-columns:24px 1fr;gap:7px;padding:6px;border-radius:10px;cursor:default}
+#queue li:has([aria-pressed=true]){background:#e4eee2}
+#queue li .pick{line-height:1.3}
+#queue input{width:19px;height:19px;accent-color:#21593d}
+#queue button{padding:6px;font-size:19px}
+#queue .pick{font-size:15px;text-align:left;overflow-wrap:anywhere;background:none;border:1px solid transparent}
+#queue .pick small{font-weight:400;margin:4px 0 0}
+#queue .pick[aria-pressed=true]{border-color:#528365}
+.preview .barrow{justify-content:center;margin-bottom:0}
+@media(max-width:880px){.studio{grid-template-columns:1fr}#queue{max-height:288px}}
+@media(max-width:540px){#compressor{padding:12px}.studio>div{padding:10px}#queue li{grid-template-columns:20px 1fr;gap:4px;padding:4px}#queue .pick{font-size:14px}#compressor .barrow button{flex:auto;font-size:14px;padding:9px}#compressor .save button{width:100%}}
+
+#compressor #files{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0}
+#drop{position:relative;text-align:center;color:#204d38;cursor:pointer}
+#drop:focus-within{outline:3px solid #ac5024;outline-offset:2px}
+#drop:hover{background:#ecf5ea}
+#drop[hidden],#demo[hidden]{display:none}
+#compressor .studio{grid-template-columns:minmax(240px,1fr) 2fr}
+#compressor #queue{position:relative;max-height:350px;margin-top:8px}
+#compressor #queue li{padding:3px}
+.scope{display:block;font-size:14px;font-weight:700;margin:10px 0}
+#level{width:100%;background:white;border:1px solid #8da594;border-radius:8px;min-height:44px;font:inherit;color:#214d39;padding:8px;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair figure{background:#f2f1eb;border-radius:12px;margin:0;padding:10px;text-align:center;font-size:15px;display:flex;flex-direction:column}
+.pair figure+figure{background:#e3efe3;color:#16482d}
+.pair figure>div{display:grid;place-items:center;flex:1;min-height:210px}
+.pair figcaption{font-weight:700;margin-bottom:8px}
+.pair canvas{width:auto;height:auto;max-width:100%;max-height:270px;box-shadow:0 3px 12px #132c2226}
+#hint,#notice{font-size:15px;margin:12px 0 0}
+#summary{display:block;margin-top:20px;color:#214d39}
+#compressor .turns button{font-size:16px;flex:auto}
+#compressor .turns button:is(#left,#right,#flip){background:#e1ecdd}
+#compressor .save button{flex:1 1 210px;font-size:16px}
+@media(max-width:900px){#compressor .studio{grid-template-columns:1fr}#compressor #queue{max-height:232px}}
+@media(max-width:540px){.pair{gap:6px}.pair figure{padding:6px;font-size:14px}.pair figure>div{min-height:135px}.pair canvas{max-height:200px}#compressor .turns button{font-size:14px}}
+
+#compressor #queue li{display:block}
+#compressor #queue button{width:100%}
+#notice{background:#fff6e1;color:#673a19;border-left:4px solid #b87632;padding:13px}
+.zoom{display:flex;gap:7px;align-items:center;margin:12px 0;font-size:14px}
+.zoom input{accent-color:#214d39}
+#compressor .pair figure>div{overflow:auto;height:275px;flex:auto}
+#compressor .preview:has(#zoom:checked) .pair figure>div{display:block}
+#compressor .preview:has(#zoom:checked) canvas{max-width:none;max-height:none}
+#hint{text-align:center}
+.scope{max-width:480px}
+@media(max-width:540px){#compressor .pair figure>div{height:205px}#compressor #level{font-size:12px}}
