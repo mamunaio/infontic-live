@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Split Shipping Labels into Separate 4×6 PDFs | Free Tool</title>
+<meta name="description" content="Split two or four shipping labels per sheet into 4×6 PDFs. Crop, rotate and preview multiple files locally, then save one label, a combined PDF or a ZIP.">
+<link rel="canonical" href="https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Split Shipping Labels into Separate 4×6 PDFs">
+<meta property="og:description" content="Split two or four shipping labels per sheet into 4×6 PDFs. Crop, rotate and preview multiple files locally, then save one label, a combined PDF or a ZIP.">
+<meta property="og:url" content="https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/">
+<meta property="og:image" content="https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="splitter.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="splitter.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Split Shipping Labels into Separate 4×6 PDFs","mainEntityOfPage":"https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/","image":"https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/example.png","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/#splitter"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/#splitter","url":"https://infontic.com/how-to-split-shipping-labels-into-separate-4x6-pdfs/#splitter","name":"Free Shipping Label PDF Splitter","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="copy intro"><a href="/guides/">All guides</a> / <a href="/shipping-label-printing-guides/">Shipping labels</a>
+<h1>How to Split Shipping Labels into Separate 4×6 PDFs</h1>
+<p>If your carrier puts two labels on one page, split the page between the labels before printing. Choose left and right for a side-by-side pair, top and bottom for a stack, or a four-part grid. Check each crop, then save one 4 × 6 inch PDF per shipment.</p>
+<p>Have a label and a receipt instead? Exclude the receipt below or use the <a href="/how-to-print-4x6-shipping-labels-at-home/#converter">single-label PDF converter</a>.</p></div>
+<section id="splitter" aria-labelledby="tool">
+<h2 id="tool">Free Shipping Label PDF Splitter</h2>
+<p>Files stay in this browser. Select one or more PDFs together, up to 20 pages and 30 MB total. A new selection replaces the batch.</p>
+<noscript>Enable JavaScript to split a PDF. The steps below explain how to choose your crops.</noscript>
+<fieldset id="batch" disabled>
+<div class="line"><label>Shipping PDFs<input id="files" type="file" accept=".pdf,application/pdf" multiple></label><button id="demo">Try sample labels</button><button id="clear">Clear files</button></div>
+<div id="workspace" hidden>
+<div class="line controls"><label>Source page<select id="page"></select></label><label>Split layout<select id="preset"><option value="lr">2 · Left / right (vertical cut)</option><option value="tb">2 · Top / bottom (horizontal cut)</option><option value="grid">4 · Two rows and columns</option><option value="one">1 · Single crop</option></select></label></div>
+<div class="line"><button id="apply">Copy layout &amp; crops to same-size pages</button><button id="reset">Reset this page</button></div>
+<small>Changing layout resets this page’s crops. Copying replaces crops and rotations on matching pages. Review each page before export.</small>
+<div class="studio">
+<div><h3>Source sheet</h3><p id="dims"></p>
+<canvas id="sheet" aria-label="Source sheet with numbered crop boxes"></canvas>
+<small>Tap a box to select it. Drag across the sheet to redraw the active crop, or use the inch fields.</small></div>
+<div><h3>Adjust a label</h3><div id="slots" role="group" aria-label="Select a label"></div>
+<div class="coords"><label>Left (in)<input type="number" id="x"></label><label>Top (in)<input type="number" id="y"></label><label>Width (in)<input type="number" id="w"></label><label>Height (in)<input type="number" id="h"></label></div>
+<div class="line"><button id="rotate">Rotate 90°</button><button id="undo">Reset crop</button></div>
+<label class="check"><input type="checkbox" id="include"> Include this label</label>
+<label>Scale for all exports<select id="fit"><option value="limit">Keep size or shrink to fit</option><option value="fill">Fit, including enlargement</option></select></label>
+</div>
+<div><h3>4 × 6 preview</h3><p id="scale"></p><canvas id="out" width="400" height="600" aria-label="Label as it will appear on the PDF"></canvas><small id="warning"></small></div>
+</div>
+<details id="pages"><summary>Choose pages for the batch</summary><div class="line"><button id="all">Select all</button><button id="none">Deselect all</button></div><div id="list"></div></details>
+<strong id="count" aria-live="polite"></strong>
+<div class="line exports"><button id="single">Current label PDF</button><button id="combined">Combined PDF</button><button id="zip">Separate PDFs (.zip)</button></div>
+<small>Current label saves just the active selection. Batch exports skip unchecked pages and labels. No barcode verification is performed.</small>
+</div>
+</fieldset>
+<p id="status" role="status">Loading the local PDF tools…</p>
+</section>
+<div class="copy">
+<h2>Choose the cut that matches the sheet</h2>
+<p>Try the sample first. The first page has two upright labels. The second has four smaller examples. Switch between them with Source page. Each page remembers its own boxes and rotations.</p>
+<ul><li><strong>Two across.</strong> Use a vertical cut. For a landscape US Letter sheet, each half measures 5½ × 8½ inches. If the actual label is 4 × 6, crop out the surplus paper before scaling.</li>
+<li><strong>Two stacked.</strong> Use a horizontal cut. If the address reads sideways, rotate the selected label until the recipient is upright. Check the second label separately.</li>
+<li><strong>Four on a page.</strong> Choose the grid. The order is top left, top right, bottom left, bottom right. If the last quadrant is blank, select 4 and uncheck Include this label.</li></ul>
+<h2>Worked example: split a pair without shrinking it</h2>
+<p>Suppose two 4 × 6 labels sit centered in the halves of an 11 × 8½ inch landscape sheet. The left margin is (5.5 − 4) ÷ 2 = 0.75 inches. The top margin is (8.5 − 6) ÷ 2 = 1.25 inches.</p>
+<ol><li>Choose <strong>Try sample labels</strong>. Select label 1. Enter Width 4, Height 6, Left 0.75 and Top 1.25.</li>
+<li>Select label 2. Enter Width 4, Height 6, Left 6.25 and Top 1.25. The second origin is 5.5 inches farther right.</li>
+<li>Check that both previews show 100% and the full sample border. For a batch of just these two labels, open Choose pages and uncheck page 2.</li>
+<li>Download the ZIP for two files or the combined PDF for a two-page print job. Review both before printing.</li></ol>
+<p>Those offsets apply only to the centered example. A different carrier can position artwork anywhere. On an A4 sheet, start with the visible label edges and check the <a href="/how-to-convert-a4-shipping-labels-to-4x6/">A4 conversion guide</a>.</p>
+<h2>Why a 4 × 6 page can still print a small label</h2>
+<p>Fitting the full 5½-inch half into four inches reduces the artwork to about 73%. A four-inch label becomes roughly 2.91 inches wide. Tighten the crop while keeping the complete label and the clear area around every barcode. The preview percentage refers to the crop, not the original barcode size.</p>
+<p>Four true 4 × 6 labels cannot fit on one US Letter sheet at full size. Enlarging a small scan does not restore missing detail. Prefer a native carrier PDF when available. This tool renders the visible crop to a flat 1,200 × 1,800 pixel image on each 4 × 6 page. It does not preserve selectable text or interactive fields.</p>
+<h2>Check the batch before you print</h2>
+<p>Review the filename and source page shown in the selector. Pages export in the listed order, then by box number. Overlapping boxes can duplicate an address. Compare the tracking IDs against your orders and exclude receipts, voided labels and empty positions. A PDF split does not create new postage.</p>
+<p>For a roll printer, choose 4 × 6 stock and Actual Size (100%). Check a sample barcode with your scanner. For a desktop printer, <a href="/how-to-print-multiple-shipping-labels-on-one-page/">place the separate PDFs back onto Letter or A4</a> using a fresh layout. If the print is pale, try the <a href="/how-to-fix-faded-thermal-labels/#checker">thermal print quality checker</a>.</p>
+<h2>Can I split several different carrier files together?</h2>
+<p>Yes. Select them together, check each page and use Copy layout only for pages with the same arrangement. Equal page dimensions do not guarantee equal margins. For a password-protected or damaged file, obtain a readable copy before importing. Clear files when finished, especially on a shared device.</p>
+<small>Examples are digital simulations with fictional labels. Verify your carrier’s requirements and test a real print before shipping.</small>
+</div></article></main>
+
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>

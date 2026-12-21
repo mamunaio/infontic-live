@@ -1,0 +1,34 @@
+.copy{max-width:740px;margin:48px auto;font-size:18px;line-height:1.75}.copy h1,.copy h2,#tool{font:normal clamp(34px,5vw,50px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:42px 0 16px;color:#214d39}.intro h1{font-size:clamp(44px,6vw,72px);margin-top:20px}.copy li{margin-bottom:12px}.copy a:not(.button),#stock a{color:#20563e;text-decoration:underline;text-underline-offset:3px}#splitter{background:#f1f3e9;border:1px solid #ccd7ca;border-radius:24px;padding:clamp(16px,3vw,36px);max-width:990px;margin:auto;scroll-margin-top:80px}#tool{margin:0}
+#splitter{max-width:1080px;line-height:1.55;color:#183e31}
+#splitter *{min-width:0;box-sizing:border-box}
+#splitter [hidden]{display:none!important}
+#splitter fieldset{border:0;padding:0;margin:0}
+#splitter .line,.coords,#slots{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:12px 0}
+#splitter label{display:block;font-size:14px;font-weight:700;flex:1 1 140px}
+#splitter :is(button,select,input:not([type=checkbox])){font:inherit;font-size:16px;color:#1a4736;background:#fff;border:1px solid #8aa090;border-radius:8px;padding:9px;min-height:44px;max-width:100%}
+#splitter :is(select,input:not([type=checkbox])){display:block;width:100%;margin-top:4px;font-weight:400}
+#splitter :is(button,summary,select,input[type=checkbox]){cursor:pointer}
+#splitter button{font-weight:700;font-size:14px}
+#splitter button:is(#demo,#zip,[aria-pressed=true]){background:#204d38;color:white}
+#splitter :disabled:is(button,select,input){opacity:.55;cursor:default}
+#splitter :focus-visible{outline:3px solid #ae5926;outline-offset:2px}
+#splitter input[aria-invalid=true]{outline:2px solid #aa421e}
+#splitter .line>label{flex-basis:245px}
+#splitter .studio{display:grid;grid-template-columns:1.32fr 1.12fr .92fr;gap:14px;margin:18px 0}
+.studio>div,#pages{padding:16px;border:1px solid #c5d1c4;border-radius:14px;background:#fffefa}
+.studio h3{font:normal 29px/1.1 "Instrument Serif",Georgia,serif;margin:0}
+.studio p{font-size:14px;margin:8px 0}
+.studio canvas{display:block;width:100%;box-shadow:0 2px 12px #142f241a;background:white;margin:14px auto}
+#sheet{cursor:crosshair;touch-action:none;max-height:500px;width:auto;max-width:100%}
+#out{max-width:240px}
+#splitter .coords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#slots button{flex:1}
+#splitter .check,#list label{padding:8px 0;overflow-wrap:anywhere}
+#splitter input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#214d39}
+#pages summary{font-weight:700}
+#count{display:block;margin-top:16px}
+#splitter .exports button{flex:1 1 180px;font-size:16px}
+#status{font-weight:600;color:#873818;margin-bottom:0}
+#status:empty{margin:0}
+@media(max-width:930px){#splitter .studio{grid-template-columns:1fr 1fr}.studio>div:first-child{grid-column:1/-1}#sheet{max-height:380px}}
+@media(max-width:620px){#splitter .studio{grid-template-columns:minmax(0,1fr)}#splitter{padding:13px}#splitter .line button{flex:auto}.studio>div{padding:12px}#sheet{max-height:330px}}
