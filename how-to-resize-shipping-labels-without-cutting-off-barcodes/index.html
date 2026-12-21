@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Resize Shipping Labels Without Cutting Off Barcodes</title>
+<meta name="description" content="Fit shipping label PDFs to 4 × 6, 100 × 150 mm, Letter or custom paper. Preview margins, estimate barcode width and download resized PDFs for free.">
+<link rel="canonical" href="https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Resize Shipping Labels Without Cutting Off Barcodes">
+<meta property="og:description" content="Fit shipping label PDFs to 4 × 6, 100 × 150 mm, Letter or custom paper. Preview margins, estimate barcode width and download resized PDFs for free.">
+<meta property="og:url" content="https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/">
+<meta property="og:image" content="https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="resizer.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script type="module" src="resizer.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Resize Shipping Labels Without Cutting Off Barcodes","mainEntityOfPage":"https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/","image":"https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/example.png","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/#resizer"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/#resizer","url":"https://infontic.com/how-to-resize-shipping-labels-without-cutting-off-barcodes/#resizer","name":"Smart Shipping Label Resizer","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="copy intro"><a href="/guides/">All guides</a> / <a href="/shipping-label-printing-guides/">Shipping labels</a>
+<h1>How to Resize Shipping Labels Without Cutting Off Barcodes</h1>
+<p>Choose the paper you will actually load, allow for your printer’s unprintable edges and fit the entire PDF page in that space. Keep the width and height in proportion. If the label must stay at its original size, use the 100% check below before printing.</p>
+<p>First look at the source. If a receipt or a second label shares the page, <a href="/how-to-split-shipping-labels-into-separate-4x6-pdfs/">separate the labels</a> or <a href="/how-to-convert-a4-shipping-labels-to-4x6/">crop the receipt away</a> first. Fitting an entire A4 sheet on a thermal roll can make the barcode too small to read.</p></div>
+<section id="resizer" aria-labelledby="tool">
+<h2 id="tool">Smart Shipping Label Resizer</h2>
+<p>Fit each visible PDF page onto one sheet without stretching or trimming. Add up to 20 finished PDFs, 50 pages and 30 MB total. Files stay in your browser.</p>
+<noscript>Enable JavaScript to resize PDFs. You can still use the sizing examples below.</noscript>
+<fieldset id="batch" disabled>
+<div class="barrow"><label id="drop"><span>Add PDFs or drop them here</span><input type="file" id="files" multiple accept="application/pdf,.pdf"></label><button id="demo">Try sample labels</button><button id="clear">Clear all</button></div>
+<p id="status" role="status">Loading PDF tools…</p>
+<div id="editor" hidden>
+<div class="settings">
+<label>Target paper<select id="stock"><option value="thermal">4 × 6 in</option><option value="metric">100 × 150 mm</option><option value="square">4 × 4 in</option><option value="small">3 × 2 in</option><option value="letter">US Letter</option><option value="a4">A4</option><option value="custom">Custom size</option></select></label>
+<label>Scaling<select id="mode"><option value="shrink">Shrink only</option><option value="actual">100% · Block if too large</option><option value="fill">Fit · Allow enlargement</option></select></label>
+<label>Inset per edge (mm)<input id="margin" type="number" min="0" step="any" value="2"></label>
+</div>
+<div id="custom" class="settings" hidden><label>Width<input id="width" type="number" step="any" value="4"></label><label>Height<input id="height" type="number" step="any" value="6"></label><label>Units<select id="unit"><option value="in">Inches</option><option value="mm">Millimeters</option></select></label></div>
+<div class="barrow checks"><label><input id="auto" type="checkbox" checked> Auto-rotate for best fit</label><label><input id="swap" type="checkbox"> Swap paper sides</label><label><input type="checkbox" id="guides" checked> Show guides</label></div>
+<small>The 2 mm inset is an example. Use your printer’s largest required edge margin. Paper and scaling apply to the entire batch.</small>
+<div class="studio">
+<div><h3>Pages to save</h3><small>Check pages to export. Click a name to preview.</small>
+<div class="barrow"><button id="all">Select all</button><button id="none">Clear selection</button></div>
+<ol id="queue" aria-label="Batch pages"></ol>
+<label class="measure">Original barcode width (mm)<input id="barcode" type="number" step="any" min="0" placeholder="Optional, e.g. 50"></label>
+<small>For the previewed page only. Measure the bars without the white margins.</small>
+<strong id="measure" aria-live="polite"></strong></div>
+<div class="preview"><h3>Check the fit</h3><p id="caption"></p>
+<div class="pair"><figure><figcaption>Original</figcaption><div><canvas id="source" aria-label="Original PDF page"></canvas></div></figure>
+<figure><figcaption>On paper</figcaption><div><canvas id="output" aria-label="Resized page preview"></canvas></div></figure></div>
+<small id="stockSize"></small>
+<small><b>Orange</b> marks the inset. <b>Green</b> outlines the page. Neither line prints.</small>
+<div class="barrow"><button id="prev">Previous</button><button id="next">Next</button><button id="turn">Rotate 90°</button><button id="restore">Reset turn</button></div>
+<p id="details"></p></div></div>
+<p id="warning" role="status"></p><strong id="summary" aria-live="polite"></strong>
+<div class="barrow save"><button id="download">Download one PDF</button><button id="zip">ZIP · One PDF per file</button></div>
+<small>Check every selected page. The tool measures page geometry and cannot detect a missing barcode or guarantee a scan. Changing auto-rotate resets manual turns. Identical files are skipped.</small>
+</div></fieldset></section>
+<div class="copy">
+<h2>Why does a 4 × 6 label lose its right edge?</h2>
+<p>A 4 × 6 inch PDF measures 101.6 × 152.4 mm. A roll marked 100 × 150 mm is slightly smaller. At 100% with the page centered, 0.8 mm on each side and 1.2 mm at the top and bottom fall outside the stock. If the printer aligns the page to one corner, the entire difference can appear on the opposite edge.</p>
+<p>Choose <strong>100 × 150 mm</strong> and set the inset to zero to see the paper difference alone. Shrink only gives 98.43% scale. A 50 mm barcode would print about 49.21 mm wide. Adding printer margins makes it smaller still. Check the carrier’s requirements before using a reduced label.</p>
+<h2>Try the same PDF on three paper sizes</h2>
+<p>Choose <strong>Try sample labels</strong>. Preview order 101 and enter 50 in the optional barcode field. This is a hypothetical measurement. The tool does not locate the barcode for you. With Shrink only and 2 mm reserved along each edge, compare these results.</p>
+<table><thead><tr><th>Paper</th><th>Scale</th><th>Width of a 50 mm barcode</th></tr></thead><tbody>
+<tr><td>4 × 6 in</td><td>96.06%</td><td>48.03 mm</td></tr>
+<tr><td>100 × 150 mm</td><td>94.49%</td><td>47.24 mm</td></tr>
+<tr><td>US Letter</td><td>100%</td><td>50 mm</td></tr></tbody></table>
+<p>For the first row, the available width is 101.6 − 4 = 97.6 mm. Divide 97.6 by 101.6 to get the scale. The same percentage applies to the height, so the page becomes 146.4 mm high. That leaves 3 mm above and below the centered page, even though you entered 2 mm.</p>
+<h2>Which scaling option should I use?</h2>
+<ul><li><strong>Shrink only</strong> keeps smaller pages at their current size and reduces larger ones to fit. A 4 × 6 page placed on Letter stock stays 4 × 6. For two labels on a sheet, use the <a href="/how-to-print-multiple-shipping-labels-on-one-page/">multiple-label layout guide</a>.</li>
+<li><strong>100% · Block if too large</strong> prevents exporting a selected page that would lose content at actual size. Choose a larger sheet or obtain a carrier PDF made for your roll. Only use zero inset if the hardware supports it.</li>
+<li><strong>Fit · Allow enlargement</strong> also scales up small pages. Start with a sharp source. Enlarging a low-resolution scan cannot recreate missing bars.</li></ul>
+<p>Auto-rotate compares the two orientations and uses the one that gives the page more room. Check the address direction yourself. Use Rotate 90° for one page, or the <a href="/how-to-rotate-shipping-labels-in-pdf/">batch PDF rotator</a> for several upside-down labels.</p>
+<h2>How much white space should I leave around the barcode?</h2>
+<p>The blank area beside a barcode is its quiet zone. It belongs to the barcode design. The printer inset is a separate allowance around the whole page. Keep the original white space even if the printer can print to the edge. A new border cannot repair a barcode already cut off in the source. Request the original carrier file if any bars are missing.</p>
+<h2>Print the resized file once at actual size</h2>
+<ol><li>Reopen the downloaded PDF. Check the page count, paper size, tracking numbers and all four edges. If you downloaded a ZIP, extract the PDFs first.</li>
+<li>Load matching stock. Choose Actual size or 100% and turn off any extra fit or borderless enlargement. Applying 95% twice leaves only 90.25% of the original width.</li>
+<li>Print one test page. Measure the barcode using the same endpoints as your original measurement. Use a compatible scanner and compare the decoded result with the original. If it fails, <a href="/how-to-fix-barcode-scanning-problems/">check the bars and print quality</a> before printing more.</li></ol>
+<h2>What did the sample files look like after export?</h2>
+<p>We saved orders 101–103 on 4 × 6 pages with a 2 mm inset, then reopened the PDF and rendered it at 203 pixels per inch. ZXing read DEMO101, DEMO102 and DEMO103 in order. We unchecked order 102 and exported a ZIP for 100 × 150 mm stock. The two resulting PDFs contained orders 101 and 103, and both codes decoded. This test checks the sample artwork on screen. It cannot predict how a particular printer handles narrow gaps.</p>
+<h2>Does resizing change the original PDF?</h2>
+<p>The download places the visible source page on new paper. Text and vector bars stay in PDF form. Existing images keep their source detail. Use finished, flattened documents without passwords, forms or added annotations. Keep signed originals. If an app requires an image, <a href="/how-to-convert-shipping-label-pdf-to-png-or-jpg/">export the finished page to PNG or JPG</a>.</p>
+<small>Digital examples only. The sample labels have no postage. This tool cannot validate carrier rules or physical print quality.</small>
+</div></article></main>
+
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
