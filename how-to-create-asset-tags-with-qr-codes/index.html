@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Asset Tags with QR Codes | Free Generator</title>
+<meta name="description" content="Generate sequential QR asset tags or paste existing IDs. Preview record links, save a scan list and print labels on Avery sheets or thermal rolls."><link rel="canonical" href="https://infontic.com/how-to-create-asset-tags-with-qr-codes/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Asset Tags with QR Codes"><meta property="og:description" content="Generate sequential QR asset tags or paste existing IDs. Preview record links, save a scan list and print labels on Avery sheets or thermal rolls."><meta property="og:url" content="https://infontic.com/how-to-create-asset-tags-with-qr-codes/"><meta property="og:image" content="https://infontic.com/how-to-create-asset-tags-with-qr-codes/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create Asset Tags with QR Codes", "description": "Generate sequential QR asset tags or paste existing IDs. Preview record links, save a scan list and print labels on Avery sheets or thermal rolls.", "mainEntityOfPage": "https://infontic.com/how-to-create-asset-tags-with-qr-codes/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-create-asset-tags-with-qr-codes/example.png"}, {"@type": "WebApplication", "name": "Interactive Asset Tag Generator", "url": "https://infontic.com/how-to-create-asset-tags-with-qr-codes/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Create Asset Tags with QR Codes</h1><p>Assign a unique ID to each item, pair it with a record in your asset register and encode either the ID or a stable link to that record. Print the ID beside the QR code so someone can still look up the item if the tag gets scratched.</p></div>
+<section id="work" aria-labelledby="designer">
+<h2 id="designer">Interactive Asset Tag Generator</h2>
+<p>Try a numbered batch or paste IDs you already use. Preview the exact scan result before downloading. This tool creates labels in your browser. You manage the asset records and links.</p>
+<div class="workspace">
+<form class="editor" id="settings">
+<h2>1. Identify the assets</h2>
+<label>Asset IDs<select id="mode"><option value="series">Generate a sequence</option><option value="list">Paste existing IDs</option></select></label>
+<div id="series"><div class="pair">
+<label>Prefix<input id="prefix" value="IT-" maxlength="12"></label>
+<label>First number<input id="first" value="0041" inputmode="numeric" maxlength="8"></label></div>
+<label>Number of assets<input id="count" type="number" min="1" max="60" value="6"></label></div>
+<div id="list" hidden><label>One asset ID per line<textarea id="ids" rows="4" maxlength="2000" spellcheck="false">IT-0041
+IT-0057
+IT-0093</textarea></label></div>
+<p class="hint">Up to 60 unique IDs. Start each ID with a letter or digit. Dashes, dots and underscores are allowed.</p>
+<label>QR content<select id="type"><option value="id">Asset ID only</option><option value="url">Link to an existing record</option></select></label>
+<div id="link" hidden><label>HTTPS folder URL<input id="base" type="url" placeholder="https://example.org/assets/" maxlength="180" autocomplete="off"></label><p class="hint">The ID is appended as the final path segment. Use a stable folder you control. No credentials, query strings or private links.</p></div>
+<h2>2. Design and print</h2>
+<label>Organization or header<input id="owner" value="NORTHFIELD STUDIO" maxlength="30"></label>
+<label>Equipment group (optional)<input id="group" value="LAPTOP" maxlength="22"></label>
+<div class="pair"><label>Header color<select id="tone"><option value="#214d39">Forest</option><option value="#111111">Black</option><option value="#203961">Navy</option><option value="#8c381a">Rust</option></select></label>
+<label>Copies per asset<input id="copies" type="number" min="1" max="10" value="1"></label></div>
+<label>Label stock<select id="stock"><option value="5163">Avery 5163 / 8163 · 4 × 2 in</option><option value="5164">Avery 5164 · 4 × 3⅓ in</option><option value="2">Thermal · 2 × 1 in</option><option value="3">Thermal · 3 × 2 in</option><option value="4">Thermal · 4 × 2 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<p class="hint">Up to 120 tags per PDF. Thermal headers print in black.</p>
+<button type="reset">Reset example</button>
+</form>
+<div class="output" id="preview">
+<h2>Live asset tag</h2>
+<p id="error" role="alert" hidden></p>
+<div id="valid">
+<label>Preview asset<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Selected asset tag with QR code"></canvas></div>
+<p id="encoded"></p><p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Tag PNG</button></div>
+<button class="link" id="manifest">Save ID and scan list (.txt)</button>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Printable tag page"></canvas>
+<p class="hint">PDF includes the full batch. PNG saves the selected asset. The text list includes one entry per asset regardless of copies. Print at 100% and check a sample scan.</p></div></div></div></section>
+<section class="help">
+<h2>1. Give each physical item its own ID</h2>
+<p>Imagine receiving six identical laptops. All six may share a product SKU, but each needs its own maintenance and checkout history. Enter prefix <code>IT-</code>, first number <code>0041</code> and six assets. Your last tag should read <code>IT-0046</code>. Check that the range is unused in your register before printing.</p>
+<p>For equipment you already track, switch to <strong>Paste existing IDs</strong>. Copy one column without its heading. This preserves gaps in the sequence when you replace damaged tags. The generator checks duplicates within the batch, including IDs that differ only by case. It cannot check an external register.</p>
+<h2>2. Choose what a scan should return</h2>
+<p><strong>ID only</strong> works well when staff scan into a search box. A scan of the first tag returns <code>IT-0041</code>. Try this option if your register is a spreadsheet. A phone may simply display the text until you search for it.</p>
+<p><strong>Record link</strong> is useful when your asset system already has one page per item. For example, the folder <code>https://example.org/assets/</code> would produce <code>https://example.org/assets/IT-0041</code>. That example illustrates the format. Supply your own working address and test it with a normal staff account. If your system needs a query string or a different record key, choose ID only.</p>
+<p>Anyone who sees a tag can read its QR contents. Leave employee names, passwords and access tokens off the tag. Keep assignments and repair notes inside the register. Test what an unsigned-in visitor can see before attaching a link to equipment.</p>
+<h2>3. Pair the tag with the serial number</h2>
+<p>Place one laptop on the bench. Read its manufacturer serial number, attach the tag and scan it into the matching row. Finish that row before handling the next device. A correct QR on the wrong laptop can pass a scan test.</p>
+<div class="scroll"><table><thead><tr><th>Asset ID</th><th>Serial (example)</th><th>Equipment</th><th>Location</th></tr></thead><tbody><tr><td>IT-0041</td><td>NF8K21</td><td>Laptop</td><td>Desk 12</td></tr><tr><td>IT-0042</td><td>NF8K24</td><td>Laptop</td><td>Loan cabinet</td></tr></tbody></table></div>
+<p>When IT-0042 moves to Desk 14, update its location field. A separate <a href="/how-to-make-warehouse-bin-labels/#work">bin label</a> can identify the cabinet. For identical stock sold by quantity, use the <a href="/how-to-create-inventory-labels-in-excel/#work">inventory label generator</a>.</p>
+<h2>4. Pick a tag size and print a trial</h2>
+<p>Measure a flat area away from vents, seams and manufacturer markings. Start with a 2 × 1 inch thermal tag for a short ID on a small accessory. A longer link needs more QR modules. If the generator flags density, use a larger face or encode just the ID. Keep the blank border around the code intact.</p>
+<p>For a sheet example, choose Avery 5163, first slot 9 and three assets with one copy each. Positions 9 and 10 hold IT-0041 and IT-0042. IT-0043 begins the next sheet. Check on plain paper first and follow your stock and printer instructions before feeding a partially used sheet.</p>
+<p>For rolls, match the PDF dimensions to the driver and print one page per tag. Check <a href="/how-to-choose-the-right-thermal-label-size/#finder">roll width and surface fit</a>. Ask the stock supplier about wear and exposure if tags will face sunlight, heat or frequent cleaning.</p>
+<h2>5. Verify the first, middle and final tags</h2>
+<p>Compare the printed ID, scanned value and asset record. Try the scanner and lighting staff will use. For URLs, check that different tags open different records. A scan can succeed even when the destination is missing. If a code fails to read, check print scaling and contrast with the <a href="/how-to-fix-barcode-scanning-problems/#troubleshooter">barcode troubleshooter</a>.</p>
+<h2>Can I print a spare tag?</h2>
+<p>Yes. Set copies per asset to two for a case and its matching device if they are tracked as one kit. For separately loaned equipment, use separate IDs. When replacing a worn tag, paste the original ID and confirm the old tag is retired to avoid a second active copy on another item.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
