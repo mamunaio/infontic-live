@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Price Tags for Small Business | Free Price Tag Maker</title>
+<meta name="description" content="Create hang tags and price stickers with your logo, sale discounts, sizes and SKU barcodes. Import a CSV and download printable tags as a PDF or a single PNG."><link rel="canonical" href="https://infontic.com/how-to-make-price-tags-for-small-business/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Price Tags for Small Business"><meta property="og:description" content="Create hang tags and price stickers with your logo, sale discounts, sizes and SKU barcodes. Import a CSV and download printable tags as a PDF or a single PNG."><meta property="og:url" content="https://infontic.com/how-to-make-price-tags-for-small-business/"><meta property="og:image" content="https://infontic.com/how-to-make-price-tags-for-small-business/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Price Tags for Small Business", "description": "Create hang tags and price stickers with your logo, sale discounts, sizes and SKU barcodes. Import a CSV and download printable tags as a PDF or a single PNG.", "mainEntityOfPage": "https://infontic.com/how-to-make-price-tags-for-small-business/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-price-tags-for-small-business/example.png"}, {"@type": "WebApplication", "name": "Free Interactive Price Tag Maker", "url": "https://infontic.com/how-to-make-price-tags-for-small-business/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+#tone{height:46px;padding:4px}input[type=file]{max-width:100%;font-size:.85rem}</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Make Price Tags for Small Business</h1><p>Choose how the tag will attach before designing it. A string tag slips off a knitted scarf without leaving glue. A sticker stays with a boxed candle when a shopper lifts it off the shelf. Give each variant its own SKU and make the amount due at checkout the largest number on the tag.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Free Interactive Price Tag Maker</h2>
+<p>Try the sample sale, clear the sale price for a regular tag or import a CSV. Download every copy as a print-ready PDF or save one design as a PNG.</p>
+<div class="workspace"><form id="settings" class="editor">
+<h2>1. Product and price</h2>
+<div class="pair"><label>Input mode<select id="mode"><option>Single product</option><option>CSV or spreadsheet</option></select></label>
+<label>Currency<select id="currency"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option><option value="CA$">CAD (CA$)</option><option value="A$">AUD (A$)</option><option value="৳">BDT (৳)</option></select></label></div>
+<div id="manual"><label>Product name<input id="product" maxlength="45" value="Linen Apron"></label>
+<div class="pair"><label>Size<input id="size" maxlength="20" value="M"></label><label>Color<input id="color" maxlength="24" value="Sage"></label></div>
+<div class="pair"><label>Regular price<input id="regular" inputmode="decimal" value="40.00"></label><label>Sale price (optional)<input id="sale" inputmode="decimal" value="30.00"></label></div>
+<div class="pair"><label>SKU<input id="sku" maxlength="36" value="LA-M-SG"></label><label>Copies<input id="copies" type="number" min="1" max="120" value="3"></label></div></div>
+<div id="bulk" hidden><label>Import UTF-8 CSV (up to 100 KB)<input type="file" accept=".csv,text/csv" id="csv"></label>
+<label>Or paste and edit rows<textarea id="list" rows="8" spellcheck="false">product,size,color,regular,sale,sku,copies
+Linen Apron,M,Sage,40,30,LA-M-SG,2
+Linen Apron,L,Sage,40,,LA-L-SG,2
+Cotton Bag,,Ink,16,12,00087,2</textarea></label>
+<button id="sample" type="button">Download sample CSV</button>
+<p class="hint">Keep the seven headers. Leave optional cells empty. Use a decimal point without currency symbols. Up to 60 rows and 120 tags per PDF.</p></div>
+<h2>2. Brand and design</h2>
+<label>Business name<input id="brand" maxlength="42" value="Willow &amp; Thread"></label>
+<label>Logo (PNG or JPEG, up to 2 MB)<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+<button type="button" id="remove" hidden>Remove logo</button>
+<div class="pair"><label>Template<select id="design"><option>Boutique</option><option>Bold price</option><option>Minimal</option></select></label>
+<label>Symbol<select id="symbol"><option>Code 128</option><option>QR code</option><option>Text only</option></select></label></div>
+<div class="pair"><label>Font<select id="font"><option>Georgia</option><option>Arial</option><option>Verdana</option><option>Courier New</option></select></label><label>Accent color<input type="color" id="tone" value="#843c2c"></label></div>
+<h2>3. Print layout</h2>
+<label>Tag type and stock<select id="stock"><option value="hang">Hang tag · 3.5 × 2 in · Letter cardstock</option><option value="5163">Adhesive · Avery 5163 / 8163 · 4 × 2 in</option><option value="3">Thermal sticker · 3 × 2 in</option><option value="4">Thermal sticker · 4 × 2 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<p class="hint">Only hang tags print trim lines and a punch mark. Thermal stock uses a black accent. Choose a monochrome logo for thermal printing.</p>
+<button type="reset">Reset example</button></form>
+<div class="output" id="preview"><h2>Live price tag</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><label>Preview product<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Product price tag"></canvas></div>
+<p id="encoded" aria-live="polite"></p><p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Tag PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Sheet or roll preview"></canvas>
+<p class="hint">PDF includes every copy in row order. PNG saves the selected product. Hang tags include trim marks. No product data is uploaded.</p></div></div></div>
+<noscript>Enable JavaScript to preview and export shelf labels.</noscript></section>
+
+<section class="help"><h2>Match the tag to the product</h2>
+<div class="scroll"><table><thead><tr><th>Product</th><th>Format</th><th>Placement check</th></tr></thead><tbody>
+<tr><td>Apron or scarf</td><td>3.5 × 2 in hang tag</td><td>Thread through a loop so the price faces out.</td></tr>
+<tr><td>Gift box</td><td>4 × 2 in sticker</td><td>Keep the barcode on one flat panel, clear of the lid seam.</td></tr>
+<tr><td>Refill pouch</td><td>3 × 2 in thermal sticker</td><td>Fill the pouch first and check the code stays flat.</td></tr></tbody></table></div>
+<p>Cut a blank paper rectangle to size and hold it against the product. A 3.5-inch tag can overwhelm a small jewelry card. In that case, try a short 4 × 1⅓ inch sticker on a wide backing card with the <a href="/how-to-make-product-labels-for-small-business/">product label designer</a>. For the price displayed on the rail, use the <a href="/how-to-make-shelf-labels-for-retail-stores/#work">shelf label maker</a> with unit pricing.</p>
+<h2>Show one clear selling price</h2>
+<p>In the sample, a $40 apron sells for $30. The savings are $10. Divide $10 by the original $40 and multiply by 100 to get 25% off. Dividing by the sale price would incorrectly give 33.3%. The maker rounds the percentage down to a whole number and uses “Sale” for discounts below 1%. It keeps both prices at two decimals.</p>
+<p>Add a high-contrast PNG or JPEG logo and check the preview at actual size. A transparent logo with dark lettering works well on the white background. Choose Bold price for a sale bin, Boutique for a framed tag or Minimal for a low-ink layout. Clear the sale field to remove the earlier price and discount. Changing the currency changes the symbol only. Enter prices in the selected currency.</p>
+<h2>Make a batch from your stock list</h2>
+<ol><li>Choose CSV or spreadsheet and download the sample. Keep one row per variant. Give medium and large sage aprons different SKUs even when their prices match.</li>
+<li>Enter the quantity to print in copies. Leave size, color or sale empty when they do not apply. Select Text only if you have no SKU. Format SKU cells as text before typing a code such as 00087.</li>
+<li>Save as UTF-8 CSV or paste the cells with their header row. Enclose names with commas in double quotes in CSV. Select each product in the preview to check the offer, color and quantity before exporting.</li></ol>
+<p>Both symbols encode the SKU alone. A change from $40 to $30 leaves the code unchanged. The maker does not update a register. Check that the store scanner accepts the selected symbol and retrieves the right product and price. For help assigning codes, see <a href="/how-to-create-sku-numbers-for-small-business/">how to create SKUs</a>.</p>
+<h2>Print, cut and attach the tags</h2>
+<p>For hang tags, use US Letter cardstock supported by your printer. Print the PDF at Actual size. Measure one outline before cutting the batch. Each rectangle should measure 3½ by 2 inches. Trim along the light lines, punch the small circle on the left and thread a cord through it. Keep the cord away from the barcode.</p>
+<p>For Avery sheets, test on plain Letter paper and compare it against a blank sheet in front of a light. Slot 9 starts in the last row on the left. With the six sample tags, two fill that row and four start the next sheet. Follow the printer and stock instructions before refeeding partial sheets. For a thermal roll, match the driver page size to the selected sticker.</p>
+<p>Save the PDF for exact placement. A PNG contains only the selected tag and other apps may resize it. Before opening, scan one example of each variant and compare it with the amount charged at checkout. Remove expired sale tags from every display.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
