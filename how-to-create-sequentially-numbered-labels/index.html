@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Sequentially Numbered Labels | Free PDF Generator</title>
+<meta name="description" content="Print sequentially numbered labels with leading zeros, prefixes and repeat copies. Add Code 128 or QR codes and download a free PDF for Avery sheets or thermal rolls."><link rel="canonical" href="https://infontic.com/how-to-create-sequentially-numbered-labels/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Sequentially Numbered Labels"><meta property="og:description" content="Print sequentially numbered labels with leading zeros, prefixes and repeat copies. Add Code 128 or QR codes and download a free PDF for Avery sheets or thermal rolls."><meta property="og:url" content="https://infontic.com/how-to-create-sequentially-numbered-labels/"><meta property="og:image" content="https://infontic.com/how-to-create-sequentially-numbered-labels/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create Sequentially Numbered Labels", "description": "Print sequentially numbered labels with leading zeros, prefixes and repeat copies. Add Code 128 or QR codes and download a free PDF for Avery sheets or thermal rolls.", "mainEntityOfPage": "https://infontic.com/how-to-create-sequentially-numbered-labels/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-create-sequentially-numbered-labels/example.png"}, {"@type": "WebApplication", "name": "Interactive Sequential Label Generator", "url": "https://infontic.com/how-to-create-sequentially-numbered-labels/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/barcode-printing-guides/">BARCODE PRINTING GUIDES</a> / INVENTORY</small><h1>How to Create Sequentially Numbered Labels</h1><p>Start with the first unused number, choose how many distinct IDs you need and set the number of copies per ID. For example, twelve boxes starting at BOX-0098 end at BOX-0109. Printing a matching lid label for each box takes 24 labels, but still uses only twelve numbers.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Interactive Sequential Label Generator</h2>
+<p>Build a numbered run for boxes, tickets or equipment. Preview the first and last IDs, then download the full PDF or save one label as a PNG. Your entries stay in this browser tab.</p>
+<div class="workspace"><form id="settings" class="editor">
+<h2>1. Number sequence</h2>
+<label>Heading (optional)<input id="heading" maxlength="36" value="STOCKROOM  /  BOX"></label>
+<div class="pair"><label>Prefix<input id="prefix" maxlength="12" value="BOX-"></label><label>Suffix<input id="suffix" maxlength="12" placeholder="-A"></label></div>
+<div class="pair"><label>Start number<input id="first" inputmode="numeric" maxlength="12" value="98"></label><label>Minimum digits<input id="digits" type="number" min="1" max="12" value="4"></label></div>
+<div class="pair"><label>Distinct IDs<input id="count" type="number" min="1" max="200" value="12"></label><label>Step size<input id="step" type="number" min="1" max="999999" value="1"></label></div>
+<div class="pair"><label>Direction<select id="direction"><option>Count up</option><option>Count down</option></select></label><label>Copies per ID<input id="copies" type="number" min="1" max="500" value="2"></label></div>
+<p class="hint">Use minimum digits for leading zeros. Up to 200 IDs and 500 labels per PDF. Copies print together.</p>
+<h2>2. Print layout</h2>
+<div class="pair"><label>Symbol<select id="symbol"><option>Code 128</option><option>QR code</option><option>Text only</option></select></label><label>Accent<select id="tone"><option value="#214d39">Forest</option><option value="#184574">Navy</option><option value="#111111">Black</option></select></label></div>
+<label>Print stock<select id="stock"><option value="5163">Avery 5163 / 8163 · 4 × 2 in</option><option value="5161">Avery 5161 / 8161 · 4 × 1 in</option><option value="3">Thermal · 3 × 1 in</option><option value="4">Thermal · 4 × 1 in</option><option value="5">Thermal · 4 × 2 in</option></select></label>
+<label id="position">First slot on sheet 1<select id="start"></select></label>
+<p class="hint">Thermal layouts use black. Check the preview before printing.</p>
+<button type="reset">Reset example</button></form>
+<div class="output" id="preview"><h2>Live numbered label</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><label>Preview ID<select id="row"></select></label>
+<div id="art"><canvas id="label" aria-label="Selected numbered label"></canvas></div>
+<p id="encoded"></p><p id="summary" role="status"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Sheet or roll preview"></canvas>
+<p class="hint">The PDF contains the entire run. PNG saves the selected ID. Sheet outlines appear only in the preview.</p></div></div></div>
+<noscript>Enable JavaScript to generate and download labels.</noscript></section>
+<section class="help"><h2>Choose a sequence that matches the job</h2>
+<p>Separate the part that changes from the text that stays fixed. For BIN-007-B, enter BIN- as the prefix, 7 as the start, 3 as the minimum digits and -B as the suffix. The next ID is BIN-008-B. Use a new prefix for a different aisle if its numbers start over.</p>
+<div class="scroll"><table><thead><tr><th>Job</th><th>Start</th><th>Step</th><th>Distinct IDs</th><th>Copies each</th><th>Printed order</th></tr></thead><tbody>
+<tr><td>Paired tickets</td><td>18</td><td>1 up</td><td>3</td><td>2</td><td>018, 018, 019, 019, 020, 020</td></tr>
+<tr><td>Odd rack positions</td><td>1</td><td>2 up</td><td>4</td><td>1</td><td>001, 003, 005, 007</td></tr>
+<tr><td>Countdown</td><td>10</td><td>2 down</td><td>3</td><td>1</td><td>010, 008, 006</td></tr></tbody></table></div>
+<p>All three examples use three minimum digits and empty prefixes and suffixes. A minimum of three lets 999 grow to 1000. If your system expects exactly three digits, stop at 999 and agree on a new series before printing again.</p>
+<h2>Calculate the count from a starting and ending number</h2>
+<p>To print 0041 through 0060, subtract 41 from 60 and add one for the first label. Enter 20 distinct IDs. With a step larger than one, divide the difference by the step before adding one. For odd positions from 41 to 59, that gives (59 − 41) ÷ 2 + 1 = 10. An even number such as 60 cannot be reached from 41 in steps of two.</p>
+<h2>Leave space on the first sheet</h2>
+<p>Try Avery 5163 with three distinct IDs, two copies each and slot 9 as the starting position. The first eight spaces stay empty. Both copies of BOX-0098 fit in the last row. The second page starts with BOX-0099 and ends with BOX-0100 in row two. The starting slot changes placement without changing the first number.</p>
+<p>Print a test on plain US Letter paper at 100% or Actual size. Hold it behind a blank sheet and check both the first and last occupied rows. Only refeed partial sheets if your stock and printer permit it. For a thermal roll, match the driver size to the PDF page and check the <a href="/thermal-printer-guides/">thermal printer setup guides</a> if labels skip.</p>
+<h2>Check what the scanner reads</h2>
+<p>Code 128 and QR encode the complete printed ID, including zeros and punctuation. The heading stays outside the code. Scan the first and last labels into a text field before distributing them. If a long ID does not fit, try QR or wider stock. For a QR that opens an equipment record, use the <a href="/how-to-create-asset-tags-with-qr-codes/#work">asset tag generator</a>.</p>
+<h2>Resume a run or replace a damaged label</h2>
+<p>Record the last issued ID and the step in your inventory log. This tool does not reserve numbers across visits. After BOX-0109 with a step of one, begin the next batch at 110. To replace BOX-0103 only, set start to 103, distinct IDs to 1 and copies to 1. Keep the original prefix and digit width.</p>
+<p>For a list with gaps or assigned SKUs, use the <a href="/how-to-create-inventory-labels-in-excel/#work">Excel inventory label generator</a>. For multiple location levels, use the <a href="/how-to-make-warehouse-bin-labels/#work">warehouse bin designer</a>.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
