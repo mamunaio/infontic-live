@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Inventory Labels in Excel | Free PDF Generator</title>
+<meta name="description" content="Import Excel or CSV inventory, preview SKU barcodes or QR codes and download printable PDFs for Avery sheets or thermal rolls. Set copies per product."><link rel="canonical" href="https://infontic.com/how-to-create-inventory-labels-in-excel/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Inventory Labels in Excel"><meta property="og:description" content="Import Excel or CSV inventory, preview SKU barcodes or QR codes and download printable PDFs for Avery sheets or thermal rolls. Set copies per product."><meta property="og:url" content="https://infontic.com/how-to-create-inventory-labels-in-excel/"><meta property="og:image" content="https://infontic.com/how-to-create-inventory-labels-in-excel/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create Inventory Labels in Excel", "description": "Import Excel or CSV inventory, preview SKU barcodes or QR codes and download printable PDFs for Avery sheets or thermal rolls. Set copies per product.", "mainEntityOfPage": "https://infontic.com/how-to-create-inventory-labels-in-excel/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-create-inventory-labels-in-excel/example.png"}, {"@type": "WebApplication", "name": "Free Interactive Inventory Label Generator", "url": "https://infontic.com/how-to-create-inventory-labels-in-excel/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="fflate.js"></script><script defer src="inventory.js"></script><style>
+.help p,.help li{line-height:1.7;margin:0 0 1em}.help code{background:#efece2;padding:2px 4px}.help h2{margin-top:1.35em}
+#review p{color:#763c10;background:#fff2d7;padding:12px 15px;border-radius:9px;font-size:.95rem}
+.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:0 0 26px}.actions .primary{border-radius:9px;padding:13px 20px;text-decoration:none;font-weight:600}
+#csvText{font:14px/1.55 monospace;white-space:pre;overflow:auto}
+
+.title{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:20px 0}
+.tablewrap{overflow:auto;margin:20px 0}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line)}th{background:var(--mint)}
+#work{scroll-margin-top:18px}.actions a.primary,.actions a.primary:visited{color:white}
+#sheet{max-height:420px;object-fit:contain}
+</style></head><body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<div class="heroText"><small><a href="/excel-printing-guides/">EXCEL PRINTING GUIDES</a> / INVENTORY</small>
+<a href="/barcode-printing-guides/" style="display:block;margin:6px 0 12px;font-size:.95rem">← Barcode Printing Guides</a>
+<h1>How to Create Inventory Labels in Excel</h1>
+<p>Turn an Excel stock list into printable labels. Choose the copies for each SKU, preview the scan value and save a PDF for Avery sheets or a thermal roll.</p></div>
+<h2 class="title">Free Interactive Inventory Label Generator</h2>
+<div class="actions"><a class="primary" href="/how-to-create-barcode-labels-in-excel/barcode-products.xlsx" download>Download sample Excel file (.xlsx)</a><a href="#csv">Read the steps</a></div>
+<p>Use a values-only first sheet with text SKUs. Include only the products to print, even if rows are hidden. Files stay in this tab.</p>
+<noscript>Enable JavaScript to generate codes and print sheets.</noscript>
+<div class="workspace" id="work">
+<div class="editor">
+<h2 id="details">1. Excel product list</h2>
+<div class="switch"><button id="single" aria-pressed="true">One product</button><button id="batch" aria-pressed="false">Paste or import</button></div>
+<div id="manual">
+<label>Product name<input id="product" value="Cedar &amp; Sage" autocomplete="off"></label>
+<div class="pair"><label>SKU<input id="sku" value="CS-001" autocomplete="off"></label><label>Price<input id="price" value="$12.00" autocomplete="off"></label></div>
+<label>Value to encode<input id="value" placeholder="Defaults to SKU" autocomplete="off"></label>
+<label>Quantity<input id="qty" type="number" min="1" max="500" value="6"></label>
+</div>
+<div id="bulk" hidden>
+<label>Excel (.xlsx) or UTF-8 CSV<input id="upload" type="file" accept=".xlsx,.csv,text/csv"></label>
+<p><a href="/how-to-create-barcode-labels-in-excel/products.csv" download>Sample CSV</a> · <a href="#csv">Column guide</a></p>
+<label>Edit quantities in the last column of the sample. Paste Excel cells or CSV with headers<textarea id="csvText" rows="5" spellcheck="false" placeholder="product,sku,price,value,quantity">product,sku,price,value,quantity
+Lemon Soap,000427,$8.50,,2
+"Cedar, Sage",CS-001,$12.00,,3
+Mint Tin,MT-03,$6.00,MINT-03,1</textarea></label>
+<button id="restore">Reload example</button>
+</div>
+<label>Code type<select id="type"><option value="bar">Code 128 barcode</option><option value="qr">QR code</option></select></label>
+<p class="hint" id="typeHelp"></p>
+<a class="jump" href="#preview">Jump to preview and downloads ↓</a>
+<h2>2. Print layout</h2>
+<label>Avery sheet or thermal roll<select id="stock">
+<optgroup label="Avery · US Letter"><option value="5160">5160 / 8160 · 2⅝ × 1 in · 30</option>
+<option value="5161">5161 / 8161 · 4 × 1 in · 20</option>
+<option value="5162">5162 / 8162 · 4 × 1⅓ in · 14</option>
+<option value="5163">5163 / 8163 · 4 × 2 in · 10</option>
+<option value="5164">5164 · 4 × 3⅓ in · 6</option></optgroup><optgroup label="Thermal · one per page"><option value="roll2x1">Thermal · 2 × 1 in</option><option value="roll3x2">Thermal · 3 × 2 in</option><option value="roll4x2">Thermal · 4 × 2 in</option><option value="roll4x3">Thermal · 4 × 3 in</option><option value="roll4x6">Thermal · 4 × 6 in</option></optgroup>
+</select></label>
+<div id="positions"><label>First position on sheet 1<select id="start"></select></label>
+<p class="hint">Count across from the top left. Click a spot to move the start. Later sheets begin at position 1.</p>
+<div id="grid" role="group" aria-label="Choose the first label position"></div>
+</div><button class="link" id="clear">Clear product data</button>
+</div>
+<div class="output" id="preview">
+<h2>Live inventory preview</h2>
+<label id="rowPicker" hidden>Preview product<select id="row"></select></label>
+<p id="error" role="alert" hidden></p>
+<div id="art"><canvas id="label" aria-label="Selected product label"></canvas></div>
+<p id="encoded"></p>
+<div id="summary" role="status"></div>
+<div id="review" role="status"></div><div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Label PNG</button></div>
+<p id="note" role="status"></p>
+<div class="paging" id="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<canvas id="sheet" width="1224" height="1584" aria-label="Current printable sheet"></canvas>
+<button id="sheetPng">Page PNG</button>
+<a class="jump" href="#details">↑ Edit product details</a><p class="hint">PDF includes every page. Label PNG saves the selected product. Page PNG saves the displayed page. Use PDF for actual-size printing.</p>
+</div></div>
+<section class="help" id="csv">
+<h2>1. Decide what one label represents</h2>
+<p>A delivery of 24 tins arrives in four cartons. Tagging each tin takes 24 labels. Tagging the cartons takes four. Marking the shelf location takes one. Put the number you intend to print in <strong>quantity</strong>. Keep your stock-on-hand count in the original workbook, separate from the print list.</p>
+<p>If each unit has its own serial number, create one row per serial with a quantity of one. Repeating a SKU produces identical copies. It cannot create unique asset numbers.</p>
+<h2>2. Build a five-column Excel print list</h2>
+<p>Open the <a href="/how-to-create-barcode-labels-in-excel/barcode-products.xlsx" download>sample workbook</a> or put these headers in the first row of the first worksheet. Use a separate copy containing only the rows you intend to print. Hidden and filtered rows may also be imported.</p>
+<div class="tablewrap"><table><thead><tr><th>product</th><th>sku</th><th>price</th><th>value</th><th>quantity</th></tr></thead><tbody>
+<tr><td>Lemon Soap</td><td>000427</td><td>8.50</td><td></td><td>2</td></tr>
+<tr><td>Cedar, Sage</td><td>CS-001</td><td>12.00</td><td></td><td>3</td></tr>
+<tr><td>Mint Tin</td><td>MT-03</td><td>6.00</td><td>MINT-03</td><td>1</td></tr></tbody></table></div>
+<ul><li><strong>product</strong> is the short printed name. Add a variant here if two items look alike.</li>
+<li><strong>sku</strong> identifies the item. Format this column and <strong>value</strong> as Text before entering IDs. Check the original if Excel has already dropped zeros.</li>
+<li><strong>price</strong> is optional. Workbook imports read the underlying number. To include a currency symbol, supply a text price or paste the displayed cells.</li>
+<li><strong>value</strong> overrides the SKU for scanning. Leave it empty to scan the SKU. In the sample, the last product prints MT-03 but encodes MINT-03. Confirm that your inventory app recognizes that exact value.</li>
+<li><strong>quantity</strong> controls copies for this run. A blank makes one copy. Remove rows you want to skip.</li></ul>
+<h2>3. Import and verify the six-label example</h2>
+<p>Choose <a href="#work">Paste or import</a> and select a values-only .xlsx file up to 2 MB or a comma-separated UTF-8 CSV up to 250 KB. You can also copy cells with their headings directly into the text box. For calculated columns, paste the checked results as values into a fresh worksheet. Use up to 100 products and 500 labels per run.</p>
+<p>Check the preview selector for three products and six labels. The first two should scan as <code>000427</code>. The next three use <code>CS-001</code>. A duplicate warning is useful when two different colors accidentally share a SKU. <a href="/how-to-create-sku-numbers-for-small-business/">Assign separate SKUs</a> before printing if your stock system tracks the colors separately.</p>
+<h2>4. Pick a code and the right stock</h2>
+<p>Use Code 128 for short internal IDs when your scanner supports it. Choose QR for a product URL or a longer text value and test it with the device used at receiving. Price and quantity stay outside the encoded value unless you put them in the value field yourself. This tool does not issue retail identifiers.</p>
+<h3>Avery sheets with unused positions</h3>
+<p>For a layout check, choose 5160 and select position 28. Copies of Lemon Soap occupy 28 and 29, then Cedar, Sage takes 30. The next sheet starts with the two remaining Cedar, Sage labels and ends with Mint Tin in slot 3. The first-page offset applies only once. Check your printer and sheet instructions before feeding any partially used stock. Use plain paper for a trial.</p>
+<h3>Thermal rolls</h3>
+<p>Select the face width across the printer and the length along the feed direction. The six-label example produces six PDF pages, one per label. Set the driver to the same dimensions and print one page per label at 100%. The driver handles the gap. Use the <a href="/how-to-choose-the-right-thermal-label-size/#finder">thermal size finder</a> to check backing width and package fit.</p>
+<h2>5. Check a scan before updating inventory</h2>
+<p>Print a sample and scan into a spare Excel cell formatted as Text. Compare the result against the expected value. For a scan in F2 and the layout above, use <code>=EXACT(F2,IF(D2="",B2,D2))</code> in G2. If the result is FALSE, check leading zeros, case and any prefix your scanner adds. Test in the inventory app before the full batch.</p>
+<p>For a wider barcode or a crowded price line, shorten the print name or choose larger stock. If the image looks clear but scans fail, follow the <a href="/how-to-fix-barcode-scanning-problems/">barcode troubleshooting steps</a>. For a CSV-only workflow, see <a href="/how-to-create-barcode-labels-in-excel/">barcode labels from Excel</a>.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
