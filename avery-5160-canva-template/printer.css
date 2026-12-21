@@ -1,0 +1,22 @@
+.pack-box{border:1px solid #c6d2c4;background:#fffef9;padding:clamp(14px,3vw,26px);border-radius:18px;margin-bottom:30px}
+.pack-box [hidden]{display:none!important}
+.pack-box,.post [id="inkjet-settings"],#avery-8160{scroll-margin-top:92px}
+.pack-box h2{margin:0 0 10px}
+.pack-art,.pack-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.pack-art>div{border:2px solid transparent;border-radius:12px;background:#ebf2e7;padding:10px;text-align:center;font-size:15px}
+.pack-art>div+div{background:#e9eef1}
+.pack-art>div.chosen{border-color:#20513c}
+.pack-art svg{width:100%;max-width:186px;display:block;margin:auto}
+.pack-art strong{display:block;font:normal 36px/1.2 "Instrument Serif",Georgia,serif}
+.pack-art figcaption{grid-column:1/-1;font-size:14px}
+.pack-fields label{font-size:15px;font-weight:700}
+.pack-box :is(select,button){font:inherit;font-size:16px;padding:10px;border:1px solid #819989;border-radius:8px;background:white;color:#193f31;cursor:pointer;min-height:46px}
+.pack-box select{width:100%;margin-top:5px}
+.pack-box :focus-visible{outline:3px solid #ad5726;outline-offset:3px}
+#match-note,#diagnosis{border-left:4px solid #24573f;background:#eef4eb;padding:14px 16px;font-size:16px;margin:12px 0}
+#match-note.warning{background:#fff2e1;color:#7c3319;border-color:#aa4624}
+.pack-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:15px;font-weight:700;margin:12px 0}
+.pack-links #get-pack{background:#214d39;color:#fff;padding:11px 14px;text-decoration:none;border-radius:8px}
+#pack-feedback{overflow-wrap:anywhere;user-select:all}
+.pack-box .pack-ref{margin:14px 0 0;font-size:15px}
+@media(max-width:630px){.pack-fields{grid-template-columns:1fr}.pack-art{gap:6px}.pack-art>div{padding:6px;font-size:14px}.pack-links #get-pack{width:100%;text-align:center}}
