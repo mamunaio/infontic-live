@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Handmade Product Care Cards | Free Interactive Care Card Generator</title>
+<meta name="description" content="Write and print care cards for handmade products. Edit five sample templates, add a logo or QR link, and download a PNG or printable Letter or A4 PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-make-handmade-product-care-cards/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Handmade Product Care Cards">
+<meta property="og:description" content="Write and print care cards for handmade products. Edit five sample templates, add a logo or QR link, and download a PNG or printable Letter or A4 PDF.">
+<meta property="og:url" content="https://infontic.com/how-to-make-handmade-product-care-cards/">
+<meta property="og:image" content="https://infontic.com/how-to-make-handmade-product-care-cards/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="maker.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="maker.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Make Handmade Product Care Cards","mainEntityOfPage":"https://infontic.com/how-to-make-handmade-product-care-cards/","image":"https://infontic.com/how-to-make-handmade-product-care-cards/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-make-handmade-product-care-cards/#maker"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-make-handmade-product-care-cards/#maker","url":"https://infontic.com/how-to-make-handmade-product-care-cards/#maker","name":"Free Interactive Care Card Generator","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How to Make Handmade Product Care Cards</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time></small>
+<p class="intro">Think of the first question a buyer will ask after unwrapping your work. Answer it on the first line. Add one thing to avoid, one storage tip and a way to reach you. Print one copy to see how it fits inside your packaging.</p>
+<a class="button" href="#maker">Make a care card</a> &nbsp; <a href="#write">Writing examples</a> · <a href="#paper-size">Size guide</a></div>
+<section id="maker" aria-labelledby="maker-title"><h2 id="maker-title">Free Interactive Care Card Generator</h2>
+<p>Choose an editable example or start blank. Check every instruction against your materials, finish and product tests. Your entries and logo stay in this tab.</p>
+<noscript>Enable JavaScript to create a card. The writing and printing guide below works without it.</noscript>
+<div id="studio" hidden><div class="controls" id="settings">
+<fieldset><legend>1. Write the card</legend>
+<label>Product example<select id="sample"><option>Jewelry</option><option>Knitwear</option><option>Ceramics</option><option>Leather goods</option><option>Art prints</option><option>Blank card</option></select></label>
+<small>Switch examples to compare them. Your edits to each are kept until reset or reload.</small>
+<label>Card title<input id="title" maxlength="70"></label>
+<label>Care instructions · one tip per line<textarea id="tips" rows="5" maxlength="650"></textarea></label>
+<label>Shop or maker<input id="brand" maxlength="60" value="Alder &amp; Loom"></label>
+<label>Contact or short note<input id="contact" maxlength="90" placeholder="e.g. hello@example.com"></label>
+<label>Optional QR link<input id="url" type="url" maxlength="300" placeholder="https://example.com/care"></label>
+<small>Use a public HTTPS link for detailed instructions. The generator encodes the address without visiting it.</small></fieldset>
+<fieldset><legend>2. Choose a look</legend>
+<label>Logo · PNG or JPEG up to 5 MB<input id="logo" type="file" accept="image/png,image/jpeg"></label><button id="remove" hidden>Remove logo</button>
+<div class="pair"><label>Design<select id="style"><option>Botanical</option><option>Color band</option><option>Minimal</option></select></label>
+<label>Title font<select id="font"><option>Georgia</option><option>Arial</option><option>Courier New</option></select></label>
+<label>Accent<input id="accent" type="color" value="#265543"></label><label>Background<input id="bg" type="color" value="#fffaf0"></label></div>
+<label>Tip text size<select id="pt"><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="9">9 pt</option></select></label>
+</fieldset>
+<fieldset><legend>3. Plan the sheet</legend>
+<label>Finished size<select id="size"><option>Classic · 4 × 3 in</option><option>Mini · 3½ × 2 in</option><option>Large · 5 × 3½ in</option></select></label>
+<div class="pair"><label>Cardstock<select id="stock"><option>US Letter</option><option>A4</option></select></label><label>Copies<input type="number" min="1" max="200" id="qty" value="10"></label></div>
+<label class="check"><input id="cut" type="checkbox" checked> Print trim lines</label>
+<small>Use blank cardstock. Adjacent cards share a cut line.</small></fieldset>
+<button id="reset">Reset all examples and settings</button><a class="jump" href="#preview">Preview &amp; download ↑</a></div>
+<div class="proof" id="preview">
+<div class="pair"><button id="one" aria-pressed="true">Single card</button><button id="all" aria-pressed="false">Full sheet</button></div>
+<canvas id="art" aria-label="Card preview"></canvas><canvas id="paper" hidden aria-label="Print sheet"></canvas>
+<div class="pages" id="pages" hidden><button id="prev">Previous</button><output id="number"></output><button id="next">Next</button></div>
+<p id="fit" role="status"></p><p id="plan"></p>
+<button id="test">Download one-card proof PDF</button>
+<div class="pair"><button id="pdf">Full PDF</button><button id="png">Save PNG</button></div>
+<a class="edit" href="#settings">Edit your card ↓</a><p id="note" role="status"></p>
+<small>Print at Actual Size (100%). A PNG contains one card without trim lines. Scan any QR code on a physical proof before printing the batch.</small>
+</div></div></section>
+<div class="story"><section id="write"><h2>1. Turn your care notes into instructions a buyer can use</h2>
+<p>Start with the exact item. A shop that sells both a glazed mug and a mug with hand-painted decoration may need two cards. Check the finished item, including any coating, trim or adhesive, before reusing a template.</p>
+<figure><img src="example.png" width="1200" height="900" alt="Sample jewelry care card with three short instructions for cleaning, handling and storage"><figcaption>Digital example of a 4 × 3 inch insert. Replace the sample wording with instructions you have verified.</figcaption></figure>
+<h3>Replace vague advice with a specific action</h3>
+<p>“Handle with care” leaves a buyer guessing. For a print that marks easily, “Hold the print by its edges” tells them what to do as soon as they open the sleeve. If you have tested a particular cleaning method, name the tool and the action instead of writing “Clean gently.”</p>
+<ul><li><strong>Jewelry.</strong> Specify which cloth works with your finish. Distinguish plated pieces from solid metal when the care differs.</li>
+<li><strong>Knitwear.</strong> Match the yarn, dye and trim. Check your wording against the sewn-in care label.</li>
+<li><strong>Ceramics.</strong> State the cleaning method you verified for that glaze and decoration. Leave out unsupported dishwasher or microwave claims.</li>
+<li><strong>Leather.</strong> Identify the finish before recommending a conditioner. A treatment that works on one sample may change the color of another.</li>
+<li><strong>Art prints.</strong> Lead with unpacking instructions if the surface can smudge. Put framing advice on the next line.</li></ul>
+<p>Keep essential instructions on the card. A QR link is useful for a longer photo tutorial, a repair form or an updated care guide. Include a readable contact address so a buyer can still reach you without scanning.</p></section>
+<section id="paper-size"><h2>2. Match the card to the package</h2>
+<p>Measure inside the box with the product and padding in place. A 4-inch card can catch under the lid of a box sold as 4 inches wide. Cut a scrap to the finished dimensions and check that it lifts out without bending.</p>
+<table><thead><tr><th>Card</th><th>Good for</th><th>Letter / A4</th></tr></thead><tbody>
+<tr><td>3½ × 2 in</td><td>Two short tips in a jewelry pouch</td><td>10 / 10</td></tr>
+<tr><td>4 × 3 in</td><td>Three steps in a garment box</td><td>6 / 3</td></tr>
+<tr><td>5 × 3½ in</td><td>A longer note with a QR link</td><td>3 / 3</td></tr></tbody></table>
+<p>Counts use landscape cards on portrait sheets with at least ¼ inch of outer margin. Two 4-inch cards need 8 inches across. Letter has exactly that much usable width, while A4 has about 7.77 inches. For ten classic cards you need two Letter sheets or four A4 sheets with this layout.</p></section>
+<section id="print"><h2>3. Proof, print and pack</h2>
+<ol><li>Download the one-card PDF and print on plain paper at 100% with the matching paper size. Measure between trim lines. A classic insert should be 101.6 × 76.2 mm.</li>
+<li>Read the card at arm’s length. If a long line wraps awkwardly, remove repeated words or use a larger card. Check the QR destination on a phone.</li>
+<li>Choose blank cardstock supported by your printer. Print the full PDF on one side, let the ink dry and cut the outer edges first. Cut the shared lines between cards next.</li>
+<li>Sort cards by product before packing. Place the care card where the buyer sees it before handling the item. For clothing, keep size and price on a separate <a href="/how-to-make-hang-tags-for-clothing/">hang tag</a>.</li></ol>
+<p>Finish the wrap with a <a href="/how-to-make-custom-packaging-stickers/">matching packaging sticker</a> or <a href="/product-label-guides/">browse all packaging tools</a>.</p>
+<a href="#maker">Back to the care card generator ↑</a></section></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
