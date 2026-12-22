@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 const $ = id=>document.getElementById(id);
 const fmt = n=>Number(n.toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4});
 const volume = a=>a.reduce((v,x)=>v*x,1);
@@ -85,7 +85,7 @@ function start(calculate){
         page.drawText(row,{x:42,y,font,size});y-=size+7;
       }
       line('Paper & Batch   /   infontic.com',11);line($('tool').textContent,20);
-      for(const i of fields)line(i.parentNode.firstChild.textContent.trim()+'  -  '+(i.selectedOptions?.[0].text||i.value),10);
+      for(const i of fields.filter(i=>!i.disabled))line(i.parentNode.firstChild.textContent.trim()+'  -  '+(i.selectedOptions?.[0].text||i.value),10);
       y-=12;[...$('answer').children].forEach((n,i)=>line(n.textContent,i===1?17:12));
       if(!$('visual').hidden && y>155){
         const img=await doc.embedPng(canvas.toDataURL()),height=Math.min(y-55,210);

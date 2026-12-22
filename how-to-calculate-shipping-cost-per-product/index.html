@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Shipping Cost per Product</title>
+<meta name="description" content="Split a shipping quote across products by quantity or weight. Include extra fees and packaging, subtract buyer shipping payments and download a free PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-calculate-shipping-cost-per-product/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Calculate Shipping Cost per Product">
+<meta property="og:description" content="Split a shipping quote across products by quantity or weight. Include extra fees and packaging, subtract buyer shipping payments and download a free PDF.">
+<meta property="og:url" content="https://infontic.com/how-to-calculate-shipping-cost-per-product/">
+<meta property="og:image" content="https://infontic.com/how-to-calculate-shipping-cost-per-product/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/parcel-kit/style.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="/parcel-kit/ui.js"></script><script defer src="tool.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Calculate Shipping Cost per Product","mainEntityOfPage":"https://infontic.com/how-to-calculate-shipping-cost-per-product/","image":"https://infontic.com/how-to-calculate-shipping-cost-per-product/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-calculate-shipping-cost-per-product/#calculator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-calculate-shipping-cost-per-product/#calculator","url":"https://infontic.com/how-to-calculate-shipping-cost-per-product/#calculator","name":"Shipping Cost per Product Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How to Calculate Shipping Cost per Product</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time></small>
+<p class="intro">Add the postage for every parcel in the order and any shipping fees missing from the quote. Divide by the number of products for an average. For a mixed order, you can assign more of the cost to heavier items instead.</p>
+<a class="button" href="#calculator">Open free tool ↓</a> &nbsp; <a href="#example">Worked example</a></div>
+<section id="calculator" aria-labelledby="tool"><h2 id="tool">Shipping Cost per Product Calculator</h2>
+<p>Use a quote or invoice for one complete order. This calculator allocates your numbers and does not fetch live carrier prices. Leave optional costs at zero to isolate postage. Use the same currency throughout.</p><noscript>Enable JavaScript for live estimates or use the example below.</noscript>
+<div id="desk" hidden><div><div id="fields"><label>Currency<select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>BDT</option><option>INR</option></select></label>
+<label>Split method<select id="split"><option value="equal">Equal per item</option><option value="weight">By item weight</option></select></label>
+<label>Postage for all parcels<input type="number" id="post" value="12" min="0" max="1000000" step="any" required></label>
+<label>Unincluded carrier fees<input type="number" id="fees" value="2" min="0" max="1000000" step="any" required></label>
+<label>Packing for whole order<input type="number" id="pack" value="2" min="0" max="1000000" step="any" required></label>
+<label>Shipping paid by buyer<input type="number" id="paid" value="4" min="0" max="1000000" step="any" required></label>
+<label>Items in order<input type="number" id="qty" value="4" min="1" max="1000000" step="1" required></label>
+<label>Units of selected product<input type="number" id="group" value="2" min="1" max="1000000" step="1" required></label>
+<label>Weight of one selected unit<input type="number" id="each" value="3" min="0.0001" max="1000000" step="any" required></label>
+<label>Combined weight of other items<input type="number" id="others" value="2" min="0" max="1000000" step="any" required></label>
+<small>Weight mode uses the same weight unit for both entries, such as ounces or grams. Exclude the shared carton. Currency changes the label only. All amounts are for one order.</small></div>
+<button id="reset">Reset example</button> <a href="#answer">See result ↓</a></div>
+<aside><div id="answer" aria-live="polite"></div>
+<div id="visual" hidden><canvas id="view" width="1000" height="520" role="img" aria-label="Illustration of the calculated dimensions"></canvas>
+<label id="turn">Rotate view<input id="angle" type="range" min="0" max="360" value="32"></label></div>
+<button id="download">Download printable PDF</button> <small id="msg">Calculated in your browser. No signup required.</small></aside></div></section>
+<div class="story"><section id="example"><h2>What does a $12 shipping label cost per item?</h2>
+<p>Imagine an order with two notebooks and two sticker sets. The carrier charges $12 for the label and bills a $2 adjustment later. Packaging and packing time add another $2. The buyer paid $4 toward shipping.</p>
+<ul><li><strong>Carrier cost.</strong> ($12 + $2) ÷ 4 = $3.50 per item.</li>
+<li><strong>Including packing.</strong> ($14 + $2) ÷ 4 = $4 per item.</li>
+<li><strong>Seller’s share.</strong> ($16 − $4) ÷ 4 = $3 per item, or $12 for the order.</li></ul>
+<p>Choose equal allocation when the units are similar. For a bundle sold as one product, count bundles consistently. Mixing individual pieces and sellable bundles can make a comparison misleading.</p></section>
+<section><h2>Split a mixed order by weight</h2>
+<p>Switch to <strong>By item weight</strong>. Each notebook weighs 3 ounces. The two sticker sets together weigh 2 ounces. Total product weight is 8 ounces, so one notebook accounts for 3/8 of the order.</p>
+<p>One notebook receives 3/8 of $14 in carrier costs, or $5.25. After including packing and the buyer’s contribution, its share of the remaining $12 is <strong>$4.50</strong>. The two notebooks account for $9 and the sticker sets share the other $3.</p>
+<p>This method distributes the entire order, including shared packing and the shipping payment, in the same proportions. If one product needs a special sleeve, leave its cost out of shared packing and add it directly to that product afterward. A large, lightweight item may drive the <a href="/how-to-calculate-dimensional-weight/">dimensional weight</a> even when its scale weight is low. Compare quotes with and without that item to see the difference.</p></section>
+<section><h2>Build a reliable order total</h2>
+<ol><li>Check <a href="/how-many-products-fit-in-a-box/">how many cartons you need</a>. Add the actual quotes for all cartons, including any smaller final parcel.</li>
+<li>Use the total charged after discounts. Add only adjustments missing from that figure. If the invoice already includes a fuel surcharge, skip it in the extra fees field.</li>
+<li>Use the per-order figure from the <a href="/how-to-calculate-packaging-cost-per-product/">packaging cost calculator</a>. Keep this at zero if your product costing already includes packaging.</li>
+<li>Enter the shipping payment separately from the product sale. A surplus here only means that payment exceeds the included costs. It says nothing about overall profit.</li></ol>
+<h3>How do I find a monthly average?</h3>
+<p>Sum the seller’s share for all orders and divide by the total units sent. If a single item costs $6 to send and a four-item order costs $12, the blended figure is $18 ÷ 5 = $3.60. Averaging $6 and $3 directly would give the small order too much influence. Keep full precision until the final step.</p></section>
+<p><a href="#calculator">Back to the tool ↑</a></p></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
