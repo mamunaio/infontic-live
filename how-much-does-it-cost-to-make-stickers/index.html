@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Does It Cost to Make Stickers? | Free Profit Calculator</title>
+<meta name="description" content="Calculate sticker cost per piece and pack, break-even sales and profit after waste, printing, labor and fees. Compare prices and save a CSV breakdown."><link rel="canonical" href="https://infontic.com/how-much-does-it-cost-to-make-stickers/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Much Does It Cost to Make Stickers?"><meta property="og:description" content="Calculate sticker cost per piece and pack, break-even sales and profit after waste, printing, labor and fees. Compare prices and save a CSV breakdown."><meta property="og:url" content="https://infontic.com/how-much-does-it-cost-to-make-stickers/"><meta property="og:image" content="https://infontic.com/how-much-does-it-cost-to-make-stickers/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How Much Does It Cost to Make Stickers?", "description": "Calculate sticker cost per piece and pack, break-even sales and profit after waste, printing, labor and fees. Compare prices and save a CSV breakdown.", "mainEntityOfPage": "https://infontic.com/how-much-does-it-cost-to-make-stickers/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-much-does-it-cost-to-make-stickers/example.png"}, {"@type": "WebApplication", "name": "Interactive Sticker Cost & Profit Calculator", "url": "https://infontic.com/how-much-does-it-cost-to-make-stickers/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="calculator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+
+#result,.tip{padding:16px 20px;border-radius:12px;background:#fffdf8}
+#result{background:#214d39;color:white;display:grid;gap:3px}
+#profit{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.25;font-variant-numeric:tabular-nums}
+#result[data-state=stop]{background:#883d23}
+#yield,#assume{margin:14px 0}#caption{font-weight:bold}#margin{font-size:.94rem}
+#preview dl{display:grid;grid-template-columns:1fr minmax(0,auto);gap:6px 12px;line-height:1.45;font-size:.96rem}
+#preview dd{margin:0;font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
+#preview dt{min-width:0}
+#costs dt:before{content:"";display:inline-block;width:10px;height:10px;background:var(--key);margin-right:7px;border-radius:2px}
+#bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:white}
+#all{margin-bottom:15px}#download{width:100%}.tip p{margin:6px 0}
+@media(max-width:740px){#preview dl{font-size:.87rem;grid-template-columns:54% 1fr}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/guides/">ALL GUIDES</a> / STICKERS</small><h1>How Much Does It Cost to Make Stickers?</h1><p>In the example below, 10 sheets produce 105 usable stickers for $21, or <strong>$0.20 per sticker</strong> including labor. Selling 15 five-packs at $4 each leaves $22.50 after the entire print run, packaging and selling fees. These are sample inputs. Use your own receipts, print yield and selling costs to price a batch.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Interactive Sticker Cost &amp; Profit Calculator</h2>
+<p>Estimate what each sticker costs to make and how many packs must sell to cover the run. Each sale represents one pack in one order. Change any value to compare scenarios.</p>
+<div class="workspace"><form id="settings" class="editor">
+<h2>1. Count usable stickers</h2>
+<label>Currency<select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>BDT</option><option>INR</option></select></label>
+<p class="hint">Changing currency changes the display only. Enter all amounts in the same currency.</p>
+<div class="pair"><label>Sheets printed<input id="sheets" type="number" min="0" step="1" value="10"></label><label>Stickers per sheet<input id="per" type="number" min="0" step="1" value="12"></label></div>
+<div class="pair"><label>Ruined sheets<input id="waste" type="number" min="0" step="1" value="1"></label><label>Other rejects<input id="reject" type="number" min="0" step="1" value="3"></label></div>
+<p class="hint">Include failed prints in sheets printed. Count individual rejects only on the remaining sheets.</p>
+<h2>2. Add production costs</h2>
+<div class="pair"><label>Stock per sheet<input id="stock" type="number" min="0" step="0.01" value="0.70"></label><label>Ink per sheet<input id="ink" type="number" min="0" step="0.01" value="0.20"></label></div>
+<div class="pair"><label>Laminate per sheet<input id="film" type="number" min="0" step="0.01" value="0.30"></label><label>Other batch costs<input id="extra" type="number" min="0" step="0.01" value="1.00"></label></div>
+<div class="pair"><label>Work minutes<input id="minutes" type="number" min="0" step="1" value="30"></label><label>Hourly rate<input id="rate" type="number" min="0" step="0.01" value="16"></label></div>
+<p class="hint">Include cutting and packing time. Enter zero for unused items. If you laminate only some sheets, average that cost over all printed sheets.</p>
+<h2>3. Price a pack</h2>
+<div class="pair"><label>Stickers per pack<input id="pack" type="number" min="0" step="1" value="5"></label><label>Packs sold (planned)<input id="sold" type="number" min="0" step="1" value="15"></label></div>
+<button id="all" type="button">Use all full packs</button>
+<div class="pair"><label>Price per pack<input id="price" type="number" min="0" step="0.01" value="4.00"></label><label>Packaging per sale<input id="wrap" type="number" min="0" step="0.01" value="0.40"></label></div>
+<div class="pair"><label>Fixed fee per sale<input id="fixed" type="number" min="0" step="0.01" value="0.30"></label><label>Selling fee (%)<input id="fee" type="number" min="0" step="0.01" value="10"></label></div>
+<div class="pair"><label>Shipping you cover per sale<input id="ship" type="number" min="0" step="0.01" value="0"></label><label>Target margin (%)<input id="goal" type="number" min="0" step="0.01" value="30"></label></div>
+<button type="reset">Restore example</button><a href="#preview" class="jump">See estimate ↓</a></form>
+<div class="output" id="preview"><h2>Batch estimate</h2>
+<p id="error" role="alert" hidden></p>
+<div id="valid"><div id="result" role="status"><span id="caption">Estimated batch profit</span><strong id="profit"></strong><span id="margin"></span></div>
+<p id="yield"></p><dl id="metrics"></dl>
+<h2>Where the money goes</h2><div id="bar" aria-hidden="true"></div><dl id="costs"></dl>
+<div class="tip"><strong>Pricing at your planned sales</strong><p id="minimum"></p><p id="target"></p></div>
+<p id="assume" class="hint">The estimate charges all production costs now. Unsold packs earn no revenue. Taxes, returns and other unentered costs are excluded.</p>
+<button class="primary" id="download">Download breakdown (.csv)</button><p id="note" role="status"></p></div></div></div>
+<noscript>Enable JavaScript to calculate your batch, or use the worked example below.</noscript></section>
+<section class="help"><h2>Calculate the cost of one usable sticker</h2>
+<p>Start with a count after cutting. Ten sheets with 12 designs each give you 120 positions. One sheet smears and three stickers on the good sheets have torn edges. That leaves 120 − 12 − 3 = 105 usable stickers. Counting the torn stickers again as a whole failed sheet would overstate the loss.</p>
+<div class="scroll"><table><thead><tr><th>Sample expense</th><th>Calculation</th><th>Batch cost</th></tr></thead><tbody>
+<tr><td>Sticker stock</td><td>10 × $0.70</td><td>$7.00</td></tr><tr><td>Ink</td><td>10 × $0.20</td><td>$2.00</td></tr><tr><td>Laminate</td><td>10 × $0.30</td><td>$3.00</td></tr><tr><td>Cutting and packing</td><td>30 minutes at $16/hour</td><td>$8.00</td></tr><tr><td>Blade and mat allowance</td><td>One batch</td><td>$1.00</td></tr></tbody><tfoot><tr><th colspan="2">Production total</th><td>$21.00</td></tr></tfoot></table></div>
+<p>Divide $21 by 105 to get $0.20 each. If you divide by all 120 positions, the apparent cost drops to $0.175. That lower figure assumes every print can be sold.</p>
+<h2>Turn a supply receipt into a per-sheet cost</h2>
+<p>A $14 pack of 20 sheets contributes $0.70 for each sheet used. If five of ten sheets get a $0.60 overlay, enter $0.30 per printed sheet. When stock and laminate come as a kit, enter the combined per-sheet cost once and set laminate to zero.</p>
+<p>For ink, track a run of similar artwork. A page of dark, full-color circles can use more ink than a page of simple outlines. If you only have a rough estimate, run the calculator twice with low and high values. Use the <a href="/how-to-make-a-sticker-sheet-at-home/#work">sticker sheet maker</a> to count designs after margins and gaps. For mixed sizes with very different costs, price separate runs.</p>
+<h2>What changes when only some packs sell?</h2>
+<p>Five stickers per pack gives 21 full packs. Each $4 order uses $0.40 of packaging, a $0.30 fixed fee and a sample 10% selling fee of $0.40. That leaves $2.90 per sale to recover production costs. Seven sales bring in $20.30 after those costs per order. The eighth takes you past $21.</p>
+<div class="scroll"><table><thead><tr><th>Packs sold</th><th>Revenue</th><th>After selling costs</th><th>After the $21 run</th></tr></thead><tbody>
+<tr><td>7</td><td>$28.00</td><td>$20.30</td><td>−$0.70</td></tr>
+<tr><td>15</td><td>$60.00</td><td>$43.50</td><td>$22.50</td></tr>
+<tr><td>21</td><td>$84.00</td><td>$60.90</td><td>$39.90</td></tr></tbody></table></div>
+<p>Try changing the pack size to eight. You can make 13 complete packs with one sticker left. Select Use all full packs to update the sales count. If you pack the whole batch up front, put that packaging total in other batch costs and set packaging per sale to zero.</p>
+<h2>Find a price for your target margin</h2>
+<p>At 15 sales, each pack must recover $1.40 of production costs. Add $0.70 in fixed selling costs. For a 30% margin and 10% selling fee, 60% of the selling price remains to cover that $2.10. Divide $2.10 by 0.60 to get <strong>$3.50 per pack</strong>. At the original $4 price the margin is $22.50 divided by $60, or 37.5%.</p>
+<p>The tool rounds minimum prices up to the next cent when needed. It applies the percentage fee to pack revenue before rounding the batch results. A platform that rounds each transaction separately may differ slightly. Check your own fee schedule. If you ship several packs together, allocate the shared postage and fixed order fee across those packs.</p>
+<h2>Which cost should you try reducing first?</h2>
+<p>In this example, cutting and packing cost more than paper. Saving ten minutes at the same hourly rate reduces the batch cost by about $2.67. Saving five cents per sheet saves $0.50. Time a second run with <a href="/how-to-print-stickers-without-a-cricut/#work">printable cutting guides</a> before buying different stock. For an outsourced quote, compare the same quantity using the <a href="/how-much-does-it-cost-to-print-your-own-labels/#tool">label printing cost calculator</a>.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
