@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make a Sticker Sheet at Home | Free Sticker Sheet Maker</title>
+<meta name="description" content="Arrange multiple PNG and JPG designs on US Letter or A4. Set sticker sizes, shapes, borders and cutting guides, then download a free 300 dpi PDF or PNG."><link rel="canonical" href="https://infontic.com/how-to-make-a-sticker-sheet-at-home/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make a Sticker Sheet at Home"><meta property="og:description" content="Arrange multiple PNG and JPG designs on US Letter or A4. Set sticker sizes, shapes, borders and cutting guides, then download a free 300 dpi PDF or PNG."><meta property="og:url" content="https://infontic.com/how-to-make-a-sticker-sheet-at-home/"><meta property="og:image" content="https://infontic.com/how-to-make-a-sticker-sheet-at-home/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make a Sticker Sheet at Home", "description": "Arrange multiple PNG and JPG designs on US Letter or A4. Set sticker sizes, shapes, borders and cutting guides, then download a free 300 dpi PDF or PNG.", "mainEntityOfPage": "https://infontic.com/how-to-make-a-sticker-sheet-at-home/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-a-sticker-sheet-at-home/example.png"}, {"@type": "WebApplication", "name": "Free Interactive Sticker Sheet Maker", "url": "https://infontic.com/how-to-make-a-sticker-sheet-at-home/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+
+#thumbs,.titleline,.tick{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#thumbs button{width:66px;padding:5px}#thumbs canvas{box-shadow:none}
+#thumbs button[aria-pressed=true]{border:2px solid var(--green);background:#d7e8cf;padding:4px}
+.titleline{justify-content:space-between;margin:12px 0}.titleline strong{min-width:0}
+#settings .tick{display:flex}#settings .tick input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+#settings .upload{padding:14px;border:1px dashed #799584;background:#f2f6ed;border-radius:10px}
+#files{font-size:14px;padding:8px}#sheet{max-width:380px;background:repeating-conic-gradient(#eee 0 25%,white 0 50%) 0 0/16px 16px}
+#status{color:#864424}#height:disabled{background:#eee}
+@media(min-width:741px){#preview{position:sticky;top:10px}}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/guides/">ALL GUIDES</a> / STICKERS</small><h1>How to Make a Sticker Sheet at Home</h1><p>Use a full sheet of uncut sticker paper, arrange your artwork at its finished size and print a plain-paper proof at 100%. Start with three measurements. Allow space for the printer around the page, a gap for scissors between stickers and a border inside each cut line.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Free Interactive Sticker Sheet Maker</h2>
+<p>Mix PNG and JPG designs on A4 or US Letter. Make up to 500 stickers across 10 sheets. Try the sample set or add your own images. Files are processed in your browser.</p>
+<div class="workspace"><form class="editor" id="settings">
+<h2>1. Add designs</h2>
+<label class="upload">Choose PNG or JPG files<input id="files" type="file" accept="image/png,image/jpeg" multiple></label>
+<p class="hint">Your first upload replaces the samples. Add up to 12 designs, 10 MB each and 40 megapixels combined.</p>
+<p id="status" role="status"></p>
+<div id="thumbs" aria-label="Select a design"></div>
+<div id="edit"><div class="titleline"><strong id="name"></strong><button type="button" id="remove">Remove</button></div>
+<div class="pair"><label>Shape<select id="shape"><option>Circle</option><option>Square</option><option>Rectangle</option></select></label><label>Copies<input type="number" id="qty" min="1" max="500" step="1"></label></div>
+<div class="pair"><label><span id="dimension">Diameter</span> (in)<input id="width" type="number" min=".25" step="any"></label><label>Height (in)<input id="height" type="number" min=".25" step="any"></label></div>
+<label>Image placement<select id="fit"><option>Fit whole image</option><option>Fill shape and crop edges</option></select></label>
+<p id="resolution" class="hint"></p></div>
+<h2>2. Arrange the sheet</h2>
+<label>Paper<select id="paper"><option>US Letter · 8.5 × 11 in</option><option>A4 · 210 × 297 mm</option></select></label>
+<div class="pair"><label>Page margin (in)<input id="margin" type="number" min="0" step="any" value="0.25"></label><label>Gap (in)<input id="gap" type="number" min="0" step="any" value="0.125"></label></div>
+<label>White border inside each sticker (in)<input id="border" type="number" min="0" step="any" value="0.06"></label>
+<label class="tick"><input type="checkbox" id="guides" checked> Print cutting guides</label>
+<label class="tick"><input type="checkbox" id="clear"> Transparent PNG page background</label>
+<p class="hint">Stickers keep their white backing. The transparent option clears the space between them in the PNG. To reach the edge, set the border to zero and choose Fill shape.</p>
+<button type="reset">Restore sample designs</button><a class="jump" href="#preview">See sheet preview ↓</a></form>
+<div class="output" id="preview"><h2>Live sheet preview</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><div id="summary" role="status"></div>
+<canvas id="sheet" aria-label="Arranged sticker sheet"></canvas>
+<div class="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<div class="downloads"><button class="primary" id="pdf">Download PDF</button><button id="png">Save PNG</button></div>
+<p id="note" role="status"></p><p class="hint">PDF includes all sheets. PNG saves the sheet in view. Both use a 300 dpi layout. Print the PDF at Actual size.</p></div></div></div>
+<noscript>Enable JavaScript to arrange stickers and download your sheet.</noscript></section>
+<section class="help"><h2>1. Choose full-sheet sticker paper</h2>
+<p>Check that the pack matches your printer type and page size. This maker places designs on an uncut sheet that you trim yourself. If the backing already has peel-off circles or rectangles, match the product number instead. Use the <a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/">Canva to Avery sheet generator</a> for supported pre-cut sheets.</p>
+<p>Mark one corner of a plain sheet in pencil, load it with the mark facing up and print a proof. The printed side tells you how to load the printable face of your sticker stock in that tray.</p>
+<h2>2. Pick a shape and protect the artwork</h2>
+<p>Upload several images together, then select each thumbnail to edit its size and quantity. A round seal uses one diameter. For a wide name sticker, select Rectangle and enter width and height separately. The maker arranges taller stickers first in rows without rotating them. It can leave unused space beside a large design.</p>
+<p>Fit whole image keeps the corners of a square logo inside a circle. Fill shape works well for photos with space around the subject. It trims the edges, so check that letters and faces still fit. Transparent PNG areas show the white sticker base. A JPEG with a colored background keeps that color.</p>
+<p>For a 2-inch square with a 0.1-inch border on each side, the artwork has 1.8 inches of space. A square image needs 540 pixels per side to fill that space at 300 pixels per inch. Exporting a small original at 300 dpi cannot restore missing detail.</p>
+<h2>3. Calculate how many stickers fit</h2>
+<p>On US Letter with a quarter-inch margin, the usable area is 8 × 10.5 inches. Four 2-inch squares touch edge to edge across the width. Add a ⅛-inch gap and four need 8⅜ inches, so only three fit across. Five rows need 10½ inches including the four gaps. That gives <strong>15 stickers per sheet</strong>.</p>
+<p>For 18 copies, the first page holds 15 and the second holds three. Change the width to 1.9 inches and four fit across with the same gap. Check your product before reducing the size. With mixed designs, use the page arrows to see the actual count on each sheet.</p>
+<h2>4. Print and cut a test strip</h2>
+<ol><li>Download the PDF. Pick the matching paper size, portrait orientation and Actual size or 100% scale. Disable Fit and any borderless enlargement.</li>
+<li>Print one page on plain paper. Measure between the cut lines with a ruler. If a 2-inch sticker measures 1.9 inches, the output is at 95%. Correct the print scaling before changing your artwork.</li>
+<li>If only the outer stickers are clipped, increase the page margin. Leave the sticker dimensions alone. Compare the new sheet count before printing the batch.</li>
+<li>Print on the compatible sticker stock. Follow the paper maker’s drying instructions. Separate rows first, then cut just inside the gray lines to remove them. For circles, rotate the paper as you cut.</li></ol>
+<p>The guides are printed outlines for hand cutting. They do not trace irregular silhouettes or provide cutter registration marks. For a batch of order inserts, try the <a href="/how-to-make-thank-you-stickers-for-small-business/">thank you sticker maker</a>.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
