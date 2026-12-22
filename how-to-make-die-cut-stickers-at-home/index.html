@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Die Cut Stickers at Home | Free Outline Generator</title>
+<meta name="description" content="Add a contour border to a PNG or JPG, check for separate pieces and print die cut stickers at home. Download a PDF sheet, transparent PNG or SVG outline."><link rel="canonical" href="https://infontic.com/how-to-make-die-cut-stickers-at-home/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Die Cut Stickers at Home"><meta property="og:description" content="Add a contour border to a PNG or JPG, check for separate pieces and print die cut stickers at home. Download a PDF sheet, transparent PNG or SVG outline."><meta property="og:url" content="https://infontic.com/how-to-make-die-cut-stickers-at-home/"><meta property="og:image" content="https://infontic.com/how-to-make-die-cut-stickers-at-home/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Die Cut Stickers at Home", "description": "Add a contour border to a PNG or JPG, check for separate pieces and print die cut stickers at home. Download a PDF sheet, transparent PNG or SVG outline.", "mainEntityOfPage": "https://infontic.com/how-to-make-die-cut-stickers-at-home/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-die-cut-stickers-at-home/example.png"}, {"@type": "WebApplication", "name": "Interactive Sticker Outline Generator", "url": "https://infontic.com/how-to-make-die-cut-stickers-at-home/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+
+#mat{background:repeating-conic-gradient(#c8d7c3 0 25%,#dae6d5 0 50%) 0 0/24px 24px;border-radius:14px;padding:26px;margin-bottom:18px}
+#artwork{max-height:365px;object-fit:contain;background:transparent;box-shadow:none}
+#color,#line{height:46px;padding:4px}#settings .tick{display:flex;gap:10px;align-items:center}
+.tick input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+.upload{padding:14px;border:1px dashed #799584;background:#f2f6ed;border-radius:10px}
+#file{font-size:14px;padding:8px}#warning{color:#773813}#svg{width:100%;margin-top:10px}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/guides/">ALL GUIDES</a> / STICKERS</small><h1>How to Make Die Cut Stickers at Home</h1><p>Start with artwork on a transparent background, add a narrow border that follows the silhouette and print on uncut sticker paper. Cut through the sticker and its backing together to make a loose sticker. If you cut only the top layer and leave the backing sheet intact, you have a kiss cut.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Interactive Sticker Outline Generator</h2>
+<p>Try the sample or upload one PNG or JPG. Adjust the outline, check for separate pieces and download a printable sheet or an individual design. Your image stays in your browser.</p>
+<div class="workspace"><form id="settings" class="editor">
+<h2>1. Find the edges</h2>
+<label class="upload">Choose artwork<input type="file" id="file" accept="image/png,image/jpeg"></label>
+<p class="hint">Up to 10 MB and 24 megapixels. Long edges above 2,400 pixels are reduced for processing.</p>
+<label>Background<select id="bg"><option>Use existing transparency</option><option>Remove white from the edges</option></select></label>
+<label id="tol" hidden>White tolerance <output id="level">25</output><input id="tolerance" type="range" min="0" max="120" value="25"></label>
+<p class="hint">White removal starts at the image edges. Check light artwork carefully. For a colored or busy background, use a transparent PNG.</p>
+<h2>2. Size the sticker</h2>
+<div class="pair"><label>Finished width (in)<input id="width" type="number" min="0.5" max="5" step="0.01" value="2.5"></label><label>Border (in)<input id="border" type="number" min="0.01" max="0.3" step="0.01" value="0.12"></label></div>
+<div class="pair"><label>Border color<input type="color" id="color" value="#ffffff"></label><label>Guide color<input type="color" id="line" value="#686565"></label></div>
+<label class="tick"><input type="checkbox" id="guide" checked> Include cut line in PDF and PNG</label>
+<h2>3. Print copies</h2>
+<div class="pair"><label>Paper<select id="paper"><option>US Letter</option><option>A4</option></select></label><label>Copies<input id="qty" type="number" min="1" max="100" value="6"></label></div>
+<button type="reset">Restore sample</button><a href="#preview" class="jump">View outline ↓</a></form>
+<div class="output" id="preview"><h2>Live outline preview</h2>
+<p id="error" role="alert" hidden></p>
+<div id="valid"><div id="mat"><canvas id="artwork" aria-label="Artwork with a contour border"></canvas></div>
+<p id="summary" role="status"></p><p id="warning"></p>
+<div class="downloads"><button id="pdf" class="primary">Download PDF</button><button id="png">Sticker PNG</button></div>
+<button id="svg">Outline SVG</button>
+<p id="note" role="status"></p>
+<p class="hint">PDF prints all copies at 300 dpi. PNG saves one sticker with transparent corners. SVG contains only the outer paths, without artwork or registration marks.</p></div></div></div>
+<noscript>Enable JavaScript to preview and export your sticker.</noscript></section>
+<section class="help"><h2>1. Prepare a silhouette you can cut</h2>
+<p>Choose a single subject with clear edges. A strawberry with its leaves touching the fruit is easier to cut than a berry with floating seeds around it. Crop out stray dots and soft shadows. The generator trims empty space before sizing, so a tiny stray mark can shrink the main design.</p>
+<p>A JPG has no transparent pixels. For a drawing on white, choose Remove white from the edges. Raise the tolerance a little at a time if a pale fringe remains. Reduce it if the edge of a white petal disappears. An enclosed white spot stays inside the sticker. The tool fills interior holes to keep the backing in one piece.</p>
+<h2>2. Choose the finished size before the border</h2>
+<p>Measure the space on the bottle, notebook or box first. The width field includes the border. For a 2.5-inch sticker with a 0.12-inch border on both sides, the artwork gets 2.26 inches. At 300 pixels per inch, that is 678 pixels across. Increasing the border keeps the finished width fixed and makes the image smaller.</p>
+<p>Check the outline count. If the dot over an “i” has its own loop, it will fall away when you cut. Increase the border until the shapes join, or move the dot closer in your design file. If two details need to stay separate, reduce the border. A wider border also rounds off narrow gaps where scissors are hard to turn.</p>
+<h2>3. Choose a file for the way you cut</h2>
+<ul><li><strong>Hand cutting.</strong> Keep the guide on and download the PDF. It repeats the same design with a quarter-inch page margin and an eighth-inch gap between bounding boxes.</li>
+<li><strong>Mixing designs.</strong> Save each sticker as a PNG. In the <a href="/how-to-make-a-sticker-sheet-at-home/#work">sticker sheet maker</a>, choose Rectangle and Fit whole image. Match the preview dimensions, set the extra border to zero and turn off the sheet maker’s rectangular guides. Use white stock because the sheet maker adds a white backing.</li>
+<li><strong>Editing a cut path.</strong> Save the SVG and an unlined PNG. Import them into your design software, check that their overall widths match and align their centers. The SVG follows the pixel edge. Inspect the nodes and simplify a copy if necessary. Use your cutting software’s own registration and calibration workflow before printing.</li></ul>
+<h2>4. Test on plain paper, then cut the backing</h2>
+<p>Choose the same page size in the printer dialog and PDF. Print one page at Actual size or 100%. Measure the widest part of one sticker. If a 2.5-inch outline measures 2.375 inches, it printed at 95%. Check for Fit or automatic scaling before changing the design.</p>
+<p>Use uncut sticker stock compatible with your printer. Follow the paper maker’s drying instructions. Separate the designs into rough rectangles first. Rotate the paper through broad curves and approach a tight inward corner from both sides. Cut just inside the line to leave the guide on the scrap. Peel one test sticker to confirm the backing separates cleanly.</p>
+<p>For a simple round order seal, try the <a href="/how-to-make-thank-you-stickers-for-small-business/">thank you sticker maker</a>. If fine details look soft, check the <a href="/how-to-fix-blurry-canva-labels-when-printing/">artwork resolution guide</a> before printing the rest.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
