@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Hang Tags for Clothing | Free Interactive Hang Tag Maker</title>
+<meta name="description" content="Create printable clothing hang tags with your logo, size, price and punch guide. Mix sizes on US Letter or A4 cardstock and download a PDF or PNG.">
+<link rel="canonical" href="https://infontic.com/how-to-make-hang-tags-for-clothing/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Hang Tags for Clothing">
+<meta property="og:description" content="Create printable clothing hang tags with your logo, size, price and punch guide. Mix sizes on US Letter or A4 cardstock and download a PDF or PNG.">
+<meta property="og:url" content="https://infontic.com/how-to-make-hang-tags-for-clothing/">
+<meta property="og:image" content="https://infontic.com/how-to-make-hang-tags-for-clothing/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="maker.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="maker.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Make Hang Tags for Clothing","mainEntityOfPage":"https://infontic.com/how-to-make-hang-tags-for-clothing/","image":"https://infontic.com/how-to-make-hang-tags-for-clothing/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-make-hang-tags-for-clothing/#maker"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-make-hang-tags-for-clothing/#maker","url":"https://infontic.com/how-to-make-hang-tags-for-clothing/#maker","name":"Free Interactive Hang Tag Maker","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How to Make Hang Tags for Clothing</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time></small>
+<p class="intro">Choose a tag that hangs clear of the garment hem, reserve space for the string, and print one tag for each item in your size run. Cut a paper sample and hang it on a garment before committing to cardstock.</p>
+<a class="button" href="#maker">Make hang tags</a> &nbsp; <a href="#sizes">Compare sizes</a> · <a href="#attach">Print and attach</a></div>
+<section id="maker" aria-labelledby="maker-title"><h2 id="maker-title">Free Interactive Hang Tag Maker</h2>
+<p>Start with the sample order or enter your own sizes. The PDF includes every copy. The PNG saves one selected size. Your files stay in this tab.</p>
+<noscript>Enable JavaScript to design a tag. The sizing and printing guide works without it.</noscript>
+<div id="studio" hidden>
+<div class="controls" id="settings">
+<fieldset><legend>1. Garment details</legend>
+<label>Brand<input id="brand" value="Alder &amp; Loom" maxlength="80"></label>
+<label>Garment<input id="item" value="Linen Overshirt" maxlength="80"></label>
+<div class="pair"><label>Price<input id="price" value="$48.00" maxlength="24"></label><label>Style or SKU<input id="sku" value="AL-024" maxlength="36"></label></div>
+<label>Color or short note<input id="noteLine" value="Natural · Relaxed fit" maxlength="72"></label></fieldset>
+<fieldset><legend>2. Sizes and copies</legend>
+<small>Use any size, such as XS, 32/30 or One Size. Each row prints in order. Up to 20 rows and 200 tags total.</small>
+<div id="rows"></div><button id="add" type="button">+ Add a size</button></fieldset>
+<fieldset><legend>3. Design</legend>
+<label>Logo · PNG or JPEG up to 5 MB<input id="logo" type="file" accept="image/png,image/jpeg"></label>
+<button id="remove" hidden>Remove logo</button>
+<div class="pair"><label>Layout<select id="style"><option>Heritage</option><option>Color block</option><option>Minimal</option></select></label>
+<label>Brand font<select id="font"><option>Georgia</option><option>Arial</option><option>Courier New</option></select></label></div>
+<div class="pair"><label>Ink<input type="color" id="ink" value="#264c3c"></label><label>Background<input type="color" id="bg" value="#fff9eb"></label></div></fieldset>
+<fieldset><legend>4. Paper and punch</legend>
+<label>Tag width × height<select id="size"><option value="2">Classic · 2 × 3½ in</option><option value="1.5">Slim · 1½ × 3 in</option><option value="2.5">Large · 2½ × 4 in</option></select></label>
+<label>Top-center hole guide<select id="hole"><option value="0.125">⅛ inch</option><option value="0.25">¼ inch</option><option value="0">No mark</option></select></label>
+<label id="offset">Hole center from top<select id="depth"><option value="0.375">⅜ inch</option><option value="0.5">½ inch</option></select></label>
+<label>Cardstock<select id="stock"><option>US Letter</option><option>A4</option></select></label>
+<label class="check"><input id="cut" type="checkbox" checked> Include trim lines in PDF</label>
+<small>Use blank sheets. Adjacent tags share a cut line.</small></fieldset>
+<button id="reset">Reset to sample order</button><a class="jump" href="#preview">Preview &amp; download ↑</a>
+</div>
+<div class="proof" id="preview">
+<div class="pair"><button id="one" aria-pressed="true">Single tag</button><button id="all" aria-pressed="false">Full sheet</button></div>
+<label id="choice">Preview size<select id="pick"></select></label>
+<canvas id="art" aria-label="Clothing tag preview"></canvas>
+<canvas id="paper" hidden aria-label="Print sheet"></canvas>
+<div class="pages" id="pages" hidden><button id="prev">Previous</button><output id="number"></output><button id="next">Next</button></div>
+<p id="fit" role="status"></p><p id="plan"></p>
+<div class="pair"><button id="pdf">Download PDF</button><button id="png">Save PNG</button></div>
+<a class="edit" href="#settings">Edit sizes and design ↓</a><p id="note" role="status"></p>
+<small>Digital simulation. Print at Actual Size (100%). A punch mark is a cutting guide, not a physical hole.</small>
+</div></div></section>
+<div class="story"><section id="sizes"><h2>1. Choose a tag size on the garment</h2>
+<p>Fold the garment the way you will display it. Hold a scrap of paper against the collar, belt loop or sleeve. Let it swing on a piece of string. A tag that looks small on a coat can cover most of a folded scarf.</p>
+<table><thead><tr><th>Tag size</th><th>Try it on</th><th>Letter / A4</th></tr></thead>
+<tbody><tr><td>1½ × 3 in</td><td>Scarves and narrow accessories</td><td>15 / 15</td></tr>
+<tr><td>2 × 3½ in</td><td>Shirts, jeans and dresses</td><td>12 / 9</td></tr>
+<tr><td>2½ × 4 in</td><td>Jackets and folded knitwear</td><td>6 / 6</td></tr></tbody></table>
+<p>These counts use portrait sheets, shared cuts and at least ¼ inch of outer margin. Four classic tags need 8 inches across. A4 leaves about 7.77 inches after margins, so the same row holds three.</p></section>
+<section><h2>2. Leave room for the string</h2>
+<p>Measure from the cut edge to the <strong>center</strong> of the punch. With a ¼-inch hole centered ⅜ inch down, the strip of card above the hole is ⅜ − ⅛ = ¼ inch. Moving the center to ½ inch leaves ⅜ inch. Check how far your punch reaches before choosing the deeper mark.</p>
+<p>The maker reserves the top area for the hole. Keep the brand short and use the note line for a color or fit. For separate barcodes on individual products, use the <a href="/how-to-make-price-tags-for-small-business/">Price Tag Maker</a>.</p></section>
+<section><h2>3. Turn a size count into a print run</h2>
+<p>Suppose you have four small shirts, six medium and five large. With the classic layout on US Letter, S fills the first row, M takes the next row and the first two spots in row three, and L fills the remaining two spots. The last three L tags start page two.</p>
+<figure><img src="example.png" width="1000" height="680" alt="Three digital clothing tags showing the same linen overshirt in small, medium and large"><figcaption>Digital example of one style in three sizes. The product code and price stay the same.</figcaption></figure>
+<p>For a restock of just three mediums, delete the S and L rows and set M to 3. If different sizes have different prices or SKUs, export separate batches. Check the PNG preview size before saving a single tag.</p></section>
+<section id="attach"><h2>4. Print, cut and attach the tags</h2>
+<ol><li>Choose uncut cardstock supported by your printer. For natural kraft stock, try a dark ink color and a white background. The paper supplies the background color on printers without white ink.</li>
+<li>Print the first PDF page on plain paper in portrait at Actual Size. A classic tag should measure 2 × 3½ inches. If the first row is too small, turn off Fit or Shrink before changing your design.</li>
+<li>Print on cardstock and let the ink dry. Cut the outside edges first, then cut the shared lines into strips. Punch one finished tag on the circle and check the paper above it before punching the rest.</li>
+<li>Thread cord through the hole and tie it loosely to an existing belt loop or sewn loop. For delicate knits, attach the tag to a removable paper band. Check that the tag hangs facing out and that the size matches the garment.</li></ol>
+<p>Finishing a mail order? <a href="/how-to-make-custom-packaging-stickers/">Design a matching packaging sticker</a> or <a href="/product-label-guides/">browse all product label tools</a>.</p>
+<a href="#maker">Back to the hang tag maker ↑</a></section></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
