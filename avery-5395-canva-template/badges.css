@@ -23,3 +23,28 @@
 #badges .warn,#badges #upload-note{color:#913921}
 #badges #status{border-left:4px solid var(--green)}
 #badges #status.warn{border-color:#913921}
+
+.badge-intro{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:28px;margin:20px 0}
+.badge-intro h1{font-size:clamp(2.55rem,5vw,3.95rem);color:var(--green)}
+.badge-shortcuts:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.badge-shortcuts a.button,#downloads a.button{color:white;text-decoration:none}
+.badge-shortcuts #many-names{border:1px solid var(--green);background:white;color:var(--green)}
+.badge-shortcuts #many-names:hover{background:var(--mint)}
+#style-samples:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--mint);padding:14px;border-radius:14px}
+#style-samples>*{grid-column:1/-1}
+#style-samples button{font:600 .9rem/1.4 "DM Sans",sans-serif;color:var(--green);background:white;border:1px solid #9cb3a2;border-radius:8px;cursor:pointer;padding:5px 5px 8px;min-width:0}
+#style-samples canvas{display:block;width:100%;height:auto;margin:auto;max-width:205px}
+#style-samples button:hover,#style-samples button:focus-visible{outline:2px solid var(--green)}
+#style-samples small{line-height:1.4}
+#badges,#sheet-view,#downloads{scroll-margin-top:16px}
+#badges #try-list{margin-top:14px}
+#badges #guest-file{min-width:0;max-width:100%}
+#excel-badges table{table-layout:fixed;width:100%;overflow-wrap:anywhere}
+#excel-badges th,#excel-badges td{text-align:left;padding:8px}
+#excel-badges th:first-child{width:42%}
+@media(max-width:720px){
+.badge-intro{grid-template-columns:minmax(0,1fr);gap:16px}
+#style-samples button{grid-column:auto;font-size:.82rem}
+.badge-shortcuts a.button{padding:10px;font-size:.9rem}
+#excel-badges table{font-size:.87rem}
+}

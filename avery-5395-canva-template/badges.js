@@ -69,6 +69,9 @@
   function render(){
     const data=records(),look=style(),pages=Math.max(1,Math.ceil((start+data.length)/8));
     page=Math.min(page,pages-1);
+    $('try-list').hidden=$('example-note').hidden=!!list.length;
+    $('edit-list').hidden=$('review-list').hidden=!batch||!list.length;
+    $('review-list').textContent='Preview '+list.length+(list.length===1?' badge':' badges')+' on '+pages+(pages===1?' sheet':' sheets')+' ↓';
     const active=current();
     $('identity').hidden=!active;$('pick').hidden=!batch||!list.length;
     $('hex').textContent=look.color.toUpperCase();
@@ -130,7 +133,7 @@
   $('manual').onclick=()=>mode(false);$('batch').onclick=()=>mode(true);
   $('guest').onchange=()=>selectGuest($('guest').selectedIndex);
   $('reset').onclick=()=>{
-    version++;single=['','',''];list=[];$('guest').replaceChildren();$('upload-note').textContent='';
+    version++;$('try-list').disabled=false;single=['','',''];list=[];$('guest').replaceChildren();$('upload-note').textContent='';
     $('copies').value=1;$('design').selectedIndex=0;$('accent').value='#214d39';mode(false);position(0);
   };
   async function parse(file){
@@ -155,17 +158,44 @@
       return ['name','job title','company'].map(key=>clean(row[headers.indexOf(key)]));
     });
   }
-  $('guest-file').onchange=async e=>{
-    const file=e.target.files[0];if(!file)return;
-    const token=++version;e.target.value='';list=[];$('guest').replaceChildren();selectGuest(0);
+  async function loadGuests(file){
+    const token=++version;
+    list=[];$('guest').replaceChildren();selectGuest(0);
+    $('try-list').disabled=true;
     $('upload-note').textContent='Reading list…';
     try{
+      if(!file){
+        const response=await fetch($('sample-book').href);
+        if(!response.ok)throw Error('Sample unavailable. Download the workbook and choose the file.');
+        file=new File([await response.blob()],'guests.xlsx');
+      }
       const guests=await parse(file);if(token!==version)return;
       list=guests;$('upload-note').textContent='';
       $('guest').replaceChildren(...list.map((r,i)=>new Option(r[0],i)));
       selectGuest(0);
     }catch(err){if(token===version)$('upload-note').textContent=err instanceof TypeError?'Use UTF-8 CSV or save as .xlsx.':err.message}
+    finally{if(token===version)$('try-list').disabled=false}
+  }
+  $('guest-file').onchange=e=>{
+    const file=e.target.files[0];e.target.value='';
+    if(file)loadGuests(file);
   };
+  $('try-list').onclick=()=>{if(!list.length)loadGuests()};
+  $('one-name').onclick=()=>mode(false);
+  $('many-names').onclick=$('excel-link').onclick=()=>mode(true);
+  for(const button of document.querySelectorAll('[data-style]')){
+    const design=Number(button.dataset.style);
+    const color=design===1?'#214d39':'#a74626';
+    const guest=design===1?['Priya Shah','Speaker','Juniper Labs']:['Sam Taylor','Check-in','North Studio'];
+    draw(guest,{design,color});
+    button.querySelector('canvas').getContext('2d').drawImage(canvas,0,0,486,336);
+    button.onclick=()=>{
+      $('design').selectedIndex=design;$('accent').value=color;render();
+      $('design').focus();
+    };
+  }
+  $('style-samples').hidden=false;
+  document.querySelector('.badge-shortcuts').hidden=false;
   $('export').onclick=async()=>{
     render();if($('export').disabled)return;
     const data=records().map(r=>r.slice()),first=start,look=style();
