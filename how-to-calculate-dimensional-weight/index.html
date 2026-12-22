@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Calculate Dimensional Weight</title>
+<meta name="description" content="Calculate dimensional weight in pounds from your sealed box measurements. Compare 139 and 166 divisors, actual weight and the effect of a smaller carton.">
+<link rel="canonical" href="https://infontic.com/how-to-calculate-dimensional-weight/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Calculate Dimensional Weight">
+<meta property="og:description" content="Calculate dimensional weight in pounds from your sealed box measurements. Compare 139 and 166 divisors, actual weight and the effect of a smaller carton.">
+<meta property="og:url" content="https://infontic.com/how-to-calculate-dimensional-weight/">
+<meta property="og:image" content="https://infontic.com/how-to-calculate-dimensional-weight/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/parcel-kit/style.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="/parcel-kit/ui.js"></script><script defer src="tool.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Calculate Dimensional Weight","mainEntityOfPage":"https://infontic.com/how-to-calculate-dimensional-weight/","image":"https://infontic.com/how-to-calculate-dimensional-weight/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-calculate-dimensional-weight/#calculator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-calculate-dimensional-weight/#calculator","url":"https://infontic.com/how-to-calculate-dimensional-weight/#calculator","name":"DIM Weight Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How to Calculate Dimensional Weight</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time></small>
+<p class="intro">A 5 lb parcel can take up the space of a much heavier package. Multiply its outside length, width and height in inches, then divide that volume by the divisor in your shipping agreement. Compare the rounded result with the scale weight.</p>
+<a class="button" href="#calculator">Open free tool ↓</a> &nbsp; <a href="#example">Worked example</a></div>
+<section id="calculator" aria-labelledby="tool"><h2 id="tool">DIM Weight Calculator</h2>
+<p>Model one parcel under whole-inch, whole-pound rules. Enter the actual weight in pounds even if you measure in centimeters. The size unit converts automatically. Check the divisor and rounding rules on your own rate sheet.</p><noscript>Enable JavaScript for live estimates or use the example below.</noscript>
+<div id="desk" hidden><div><div id="fields"><label class="wide">Unit<select id="unit"><option>in</option><option>cm</option><option>mm</option></select></label>
+<label>Outside length<input type="number" data-length id="l" value="16" min="0.00001" max="1000000" step="any" required></label>
+<label>Outside width<input type="number" data-length id="w" value="12" min="0.00001" max="1000000" step="any" required></label>
+<label>Outside height<input type="number" data-length id="h" value="10" min="0.00001" max="1000000" step="any" required></label>
+<label>Scale weight (lb)<input type="number" id="mass" value="5" min="0.001" max="1000000" step="any" required></label>
+<label>Rate example<select id="rate"><option value="139">UPS US Daily · 139</option><option value="166">UPS US Retail · 166</option><option value="custom">Custom divisor</option></select></label>
+<label>Custom divisor (in³/lb)<input type="number" id="divisor" value="139" min="1" max="1000000" step="any" required></label>
+<small>Custom divisor applies only in Custom mode. This estimate rounds each side up to a whole inch and each weight up to a whole pound. No thresholds or special minimums are applied.</small></div>
+<button id="reset">Reset example</button> <a href="#answer">See result ↓</a></div>
+<aside><div id="answer" aria-live="polite"></div>
+<div id="visual" hidden><canvas id="view" width="1000" height="520" role="img" aria-label="Illustration of the calculated dimensions"></canvas>
+<label id="turn">Rotate view<input id="angle" type="range" min="0" max="360" value="32"></label></div>
+<button id="download">Download printable PDF</button> <small id="msg">Calculated in your browser. No signup required.</small></aside></div></section>
+<div class="story"><section id="example"><h2>Why a 5 lb shipment can rate at 14 lb</h2>
+<p>A seller ships a lightweight wreath in a sealed 16 × 12 × 10 inch box. The scale reads 5 lb. The outside volume is 1,920 cubic inches. Here is what changes when the same parcel travels under two different rate schedules.</p>
+<ul><li><strong>139 divisor.</strong> 1,920 ÷ 139 is about 13.81. Rounding up gives 14 lb.</li>
+<li><strong>166 divisor.</strong> 1,920 ÷ 166 is about 11.57. Rounding up gives 12 lb.</li></ul>
+<p>Both exceed the actual weight. A lower calculated weight does not guarantee a cheaper service because each rate schedule has its own prices. If you put a 15.2 lb item in the same carton and that is the final packed weight, the rounded scale weight of 16 lb wins in both examples.</p>
+<p>The presets use the divisors listed in <a href="https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight">UPS US package measurement guidance</a>. Confirm that dimensional pricing applies to your shipment. A custom divisor changes the arithmetic only. The tool cannot reproduce every service’s rounding, minimums, exemptions or oversize rules.</p></section>
+<section><h2>Can a shallower box reduce the estimate?</h2>
+<p>Keep the 16 × 12 inch footprint and try a height of 9 inches. The volume drops to 1,728 cubic inches. With 139, that is about 12.43 lb, which rounds up to 13 lb. At 9.1 inches the whole-inch model uses 10 again. Measure the lid at its highest point after taping the box.</p>
+<p>To find the maximum whole-inch height for a target weight, multiply the target pounds by the divisor, divide by the rounded footprint and round down. At 12 lb and 139, that is 1,668 ÷ 192, or 8 full inches. The packed weight must also stay at or below 12 lb.</p></section>
+<section><h2>Check these details before buying postage</h2>
+<ol><li>Use the outside of the packed parcel. The <a href="/how-to-choose-the-right-shipping-box-size/">box size calculator</a> estimates the space inside, before cardboard and bulges.</li>
+<li>For a soft parcel, imagine a rigid rectangle enclosing the widest points. Include protruding edges. Weigh the packaging with the product.</li>
+<li>Calculate each parcel separately. Two small cartons can each round up, and each can carry its own charges. Compare complete quotes for the same destination and delivery speed.</li></ol>
+<p>Use your final quote to buy the correct shipping service before <a href="/how-to-print-4x6-shipping-labels-at-home/">printing the shipping label</a>.</p></section>
+<p><a href="#calculator">Back to the tool ↑</a></p></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
