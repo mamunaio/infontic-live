@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Round Stickers in Canva | Free Round Sticker Designer</title>
+<meta name="description" content="Curve text in Canva, check the circular crop and make round stickers with your logo. Download a transparent-corner PNG or a printable US Letter or A4 PDF."><link rel="canonical" href="https://infontic.com/how-to-make-round-stickers-in-canva/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Round Stickers in Canva"><meta property="og:description" content="Curve text in Canva, check the circular crop and make round stickers with your logo. Download a transparent-corner PNG or a printable US Letter or A4 PDF."><meta property="og:url" content="https://infontic.com/how-to-make-round-stickers-in-canva/"><meta property="og:image" content="https://infontic.com/how-to-make-round-stickers-in-canva/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/barcode-qr-code-label-generator/maker.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Make Round Stickers in Canva", "description": "Curve text in Canva, check the circular crop and make round stickers with your logo. Download a transparent-corner PNG or a printable US Letter or A4 PDF.", "mainEntityOfPage": "https://infontic.com/how-to-make-round-stickers-in-canva/", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "image": "https://infontic.com/how-to-make-round-stickers-in-canva/example.png"}, {"@type": "WebApplication", "name": "Interactive Round Sticker Designer", "url": "https://infontic.com/how-to-make-round-stickers-in-canva/#work", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="generator.js"></script>
+<style>
+#work{scroll-margin-top:18px}#designer{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+#settings .pair{margin-bottom:12px}#settings .pair label{margin:0}
+.scroll{overflow:auto;margin-bottom:18px}th,td{padding:9px 16px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--mint)}#art{padding:10px}#encoded{font-weight:bold}
+#valid[hidden]{display:none}
+@media(max-width:460px){.pair{grid-template-columns:1fr}}
+
+#mat{background:repeating-conic-gradient(#c8d7c3 0 25%,#dae6d5 0 50%) 0 0/24px 24px;border-radius:14px;padding:20px;margin-bottom:18px}
+#art{display:block;background:transparent;box-shadow:none;padding:0;max-width:350px;margin:auto}
+#ink,#paperColor{height:46px;padding:4px}#settings .tick{display:flex;gap:10px;align-items:center}
+.tick input{width:18px;height:18px;margin:0;accent-color:var(--green)}
+#file{font-size:14px;padding:8px}#warning{color:#773813}
+</style></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><div class="heroText"><small><a href="/canva-printing-guides/">CANVA PRINTING GUIDES</a> / STICKERS</small><h1>How to Make Round Stickers in Canva</h1><p>Make one square design in Canva, center a circle on it and keep the lettering inside the curved edge. Export one sticker as a PNG, then arrange copies on paper. The square is your workspace. The circle is the part you keep after cutting.</p></div>
+<section id="work" aria-labelledby="designer"><h2 id="designer">Interactive Round Sticker Designer</h2>
+<p>Build a seal here or upload a finished Canva design to check the circular crop. Save a transparent-corner PNG or a 300 dpi PDF for uncut sticker paper. Images stay in your browser.</p>
+<div class="workspace"><form class="editor" id="settings">
+<h2>1. Design one sticker</h2>
+<label>Starting point<select id="mode"><option>Build a seal with curved text</option><option>Crop my finished Canva artwork</option></select></label>
+<div id="seal">
+<label>Style<select id="style"><option>Botanical · double ring</option><option>Bakery · scalloped ring</option><option>Minimal · no ring</option></select></label>
+<label>Top arc<input id="top" maxlength="32" value="WILLOW &amp; CO"></label>
+<label>Center message<input id="center" maxlength="24" value="Thank you"></label>
+<label>Bottom arc<input id="bottom" maxlength="32" value="PACKED WITH CARE"></label>
+<div class="pair"><label>Typeface<select id="font"><option>Georgia</option><option>Arial</option><option>Courier New</option></select></label><label>Lettering<input type="color" id="ink" value="#184d3c"></label></div>
+<p class="hint">Use short Latin text on the arcs. For scripts that need joined letters, set the type in Canva and use the finished artwork option.</p></div>
+<label><span id="prompt">Center logo (optional)</span><input id="file" type="file" accept="image/png,image/jpeg"></label>
+<p class="hint">PNG or JPG, up to 10 MB and 24 megapixels. A center logo replaces the decorative sprig.</p>
+<button type="button" id="remove" hidden>Remove image</button>
+<div id="crop" hidden><label>Zoom <output id="level">100%</output><input type="range" id="zoom" min="100" max="250" value="100"></label>
+<div class="pair"><label>Horizontal position<input type="range" id="x" min="-100" max="100" value="0"></label><label>Vertical position<input type="range" id="y" min="-100" max="100" value="0"></label></div></div>
+<h2>2. Choose a print size</h2>
+<div class="pair"><label>Background<input id="paperColor" type="color" value="#ffefd2"></label><label>Diameter (in)<input id="diameter" type="number" min="1" max="5" step=".01" value="2"></label></div>
+<div class="pair"><label>Paper<select id="paper"><option>US Letter</option><option>A4</option></select></label><label>Copies<input id="qty" type="number" min="1" max="120" value="12"></label></div>
+<label class="tick"><input type="checkbox" id="safe" checked> Preview an inner safety guide</label>
+<label class="tick"><input type="checkbox" id="cut" checked> Print a thin cutting line on the PDF</label>
+<button type="reset">Restore sample</button><a class="jump" href="#preview">See sticker ↓</a></form>
+<div class="output" id="preview"><h2>Live round preview</h2><p id="error" role="alert" hidden></p>
+<div id="valid"><div id="mat"><canvas id="art" aria-label="Circular sticker preview"></canvas></div>
+<p id="summary" role="status"></p><p id="warning"></p>
+<div class="downloads"><button class="primary" id="pdf">Download PDF</button><button id="png">Sticker PNG</button></div>
+<p id="note" role="status"></p><p class="hint">The dashed guide sits ⅛ inch inside the edge and stays out of both files. Check the lettering by eye. PNG saves one sticker without a cut line.</p>
+<div class="paging"><button id="prev" aria-label="Previous page">←</button><strong id="page"></strong><button id="next" aria-label="Next page">→</button></div>
+<canvas id="sheet" aria-label="Sticker sheet layout"></canvas></div></div></div>
+<noscript>Enable JavaScript to customize a sticker.</noscript></section>
+<section class="help"><h2>1. Build the square canvas around the finished diameter</h2>
+<p>Measure the flat area where the sticker will go. On a jar lid, measure inside the raised rim. For a 2¼-inch flat area, a 2-inch seal leaves ⅛ inch of room on each side for placement.</p>
+<p>In Canva, start a custom square design. For a PNG intended for 300 pixels per inch, multiply the diameter in inches by 300. Use 450 × 450 pixels for 1½ inches, 600 × 600 for 2 inches or 750 × 750 for 2½ inches. These are the dimensions of one sticker, not the sheet.</p>
+<h2>2. Center a circle and mark the area for text</h2>
+<p>Choose a circle shape from Elements, enlarge it to touch all four sides of the square and center it. Set its color. Add a smaller contrasting circle temporarily so you can see which letters are getting close to the cut. For a 2-inch design, try a 1¾-inch inner circle. On a 600-pixel canvas that is 525 pixels across. Remove the temporary shape before exporting.</p>
+<p>A square photo can lose the corners of a face or logo when cropped. Use a circular frame for a photo. For a square logo that needs every corner, shrink it until all four corners sit inside the inner circle. The dashed line in the designer is a planning aid. Follow your print provider’s specifications for any required bleed or margins.</p>
+<h2>3. Curve the top and bottom words separately</h2>
+<p>Add a short business name in one text box. Select it, choose Effects and look for Curve under Shape. Adjust the curve until the middle of the line is above the ends. Center it near the top of the circle. Add a second box below the logo and bend it in the opposite direction so the words read left to right along the bottom. See <a href="https://www.canva.com/help/text-effects/">Canva’s text effects instructions</a> for the controls.</p>
+<p>Try “Willow &amp; Co” above “Thank you” with “Packed with care” below. If the two arcs nearly meet, shorten the longer phrase before reducing the font. A heavy outer ring makes small cutting errors obvious. Try the ring-free version for a first hand-cut batch.</p>
+<h2>4. Export one design and check the crop</h2>
+<p>Download the square artwork as a PNG. Choose the finished artwork option above, upload the file and set the diameter. Adjust the zoom and position if a white crescent appears at the edge. The background color shows through transparent areas. It cannot replace a solid background in a JPG.</p>
+<p>To reuse a seal made here, download Sticker PNG and add it to Canva through Uploads. The lettering is part of the image. Keep your original editable Canva design if you plan to change the words later.</p>
+<h2>5. Pick the right sheet before printing</h2>
+<p><strong>Uncut paper.</strong> The PDF uses a quarter-inch page margin and an eighth-inch gap. On US Letter, 2-inch stickers fit three across and five down. A batch of 18 uses two pages, with three stickers on the second. Print at Actual size on plain paper and measure a circle before loading <a href="/how-to-print-stickers-on-sticker-paper/#work">compatible sticker stock</a>.</p>
+<p><strong>Pre-cut rounds.</strong> The positions on a pre-cut sheet depend on the product number. For 2½-inch Avery 22807 rounds, use the <a href="/avery-22807-canva-template/">22807 template guide</a>. Matching the diameter alone does not align the sheet.</p>
+<p><strong>Several designs on one sheet.</strong> Save a PNG of each design and use the <a href="/how-to-make-a-sticker-sheet-at-home/#work">sticker sheet maker</a>. Choose Circle, Fill shape and a zero border to retain the original proportions of each square PNG.</p></section>
+</main><footer class="wrap"><a href="/">Paper &amp; Batch</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a></footer></body></html>
