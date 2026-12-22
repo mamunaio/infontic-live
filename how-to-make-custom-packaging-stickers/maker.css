@@ -1,0 +1,44 @@
+[hidden]{display:none!important}
+.story{max-width:780px;margin:auto;padding:0 0 54px}
+.story.lead{padding:36px 0 26px}
+.story h1{font-size:clamp(2.7rem,6vw,4.8rem);margin:12px 0;color:var(--green)}
+.story section{margin-top:42px}
+.story h3{margin-top:28px}
+.story figure{margin:24px 0}
+.story img{width:100%;height:auto;border-radius:12px}
+.story figcaption,#maker small{font-size:.89rem;color:var(--muted)}
+#maker{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,32px);scroll-margin-top:12px}
+#studio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:26px;align-items:start}
+#maker fieldset{border:0;padding:0 0 20px;margin:0;min-width:0}
+#maker legend{font:1.9rem "Instrument Serif",Georgia,serif;color:var(--green);padding:0}
+#maker label{display:block;font-size:.92rem;font-weight:600;margin:10px 0;min-width:0}
+#maker :is(input,select,button){display:block;font:400 1rem "DM Sans",sans-serif;min-width:0;width:100%;background:white;border:1px solid #9cae9e;border-radius:8px;padding:9px;min-height:44px;color:var(--ink);margin-top:4px}
+#maker button{cursor:pointer;font-weight:700;color:var(--green)}
+#maker button:hover{border-color:var(--green);background:var(--mint)}
+#maker button[aria-pressed=true],#maker #pdf{background:var(--green);color:white}
+#maker button:disabled{opacity:.5;cursor:not-allowed}
+#maker :focus-visible{outline:3px solid #ad5825;outline-offset:2px}
+#maker .check{display:flex;align-items:center;gap:10px}
+#maker #cut{width:19px;height:19px;min-height:0;margin:0}
+#maker input[type=color]{padding:4px}
+.pair,.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tabs{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
+.proof{position:sticky;top:10px;background:#f1efe6;border-radius:15px;padding:16px;min-width:0}
+.proof canvas{display:block;max-height:46vh;max-width:100%;height:auto;margin:auto;border-radius:6px}
+#art{background:repeating-conic-gradient(#ddd 0 25%,white 0 50%) 0/18px 18px}
+#fit,#plan,#note{font-size:.94rem;overflow-wrap:anywhere;margin:10px 0}
+#fit{font-weight:700}
+.bad{color:#942e16}
+@media(max-width:780px){
+ #studio{grid-template-columns:minmax(0,1fr);gap:15px}
+ .proof{position:static;grid-row:1;padding:10px}
+ #maker button{padding:6px 3px;font-size:.86rem}
+ .tabs,.pair{gap:5px}
+ #maker .controls{min-width:0}
+ #maker .jump{display:block;position:sticky;bottom:8px;text-align:center;background:var(--green);color:white;border-radius:8px;padding:10px;z-index:2}
+}
+@media(min-width:781px){.jump{display:none}}
+
+.pages{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:8px}
+.edit{display:none}
+@media(max-width:780px){.edit{display:inline-block;margin-top:10px;font-weight:600}}
