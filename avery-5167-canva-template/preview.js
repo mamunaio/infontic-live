@@ -150,3 +150,17 @@
   render();
   batch.reset();
 })();
+
+document.querySelectorAll('.return-links [data-mode]').forEach(link => {
+  link.addEventListener('click', () => {
+    const mode = document.getElementById(link.dataset.mode + '-mode');
+    if (mode.getAttribute('aria-pressed') !== 'true') mode.click();
+  });
+});
+document.getElementById('ra-box').addEventListener('click', () => {
+  document.getElementById('ra-name').value = 'Juniper Paper Co.';
+  document.getElementById('ra-street').value = 'PO Box 248';
+  const city = document.getElementById('ra-city');
+  city.value = 'Portland, OR 97207';
+  city.dispatchEvent(new Event('input', { bubbles: true }));
+});
