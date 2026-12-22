@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Products Fit in a Box?</title>
+<meta name="description" content="See how many identical products fit in a box. Compare upright and rotated layouts, reserve wall padding and calculate cartons for a batch.">
+<link rel="canonical" href="https://infontic.com/how-many-products-fit-in-a-box/">
+<meta property="og:type" content="article"><meta property="og:title" content="How Many Products Fit in a Box?">
+<meta property="og:description" content="See how many identical products fit in a box. Compare upright and rotated layouts, reserve wall padding and calculate cartons for a batch.">
+<meta property="og:url" content="https://infontic.com/how-many-products-fit-in-a-box/">
+<meta property="og:image" content="https://infontic.com/how-many-products-fit-in-a-box/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/parcel-kit/style.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="/parcel-kit/ui.js"></script><script defer src="tool.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How Many Products Fit in a Box?","mainEntityOfPage":"https://infontic.com/how-many-products-fit-in-a-box/","image":"https://infontic.com/how-many-products-fit-in-a-box/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-many-products-fit-in-a-box/#calculator"}},{"@type":"WebApplication","@id":"https://infontic.com/how-many-products-fit-in-a-box/#calculator","url":"https://infontic.com/how-many-products-fit-in-a-box/#calculator","name":"Box Packing Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How Many Products Fit in a Box?</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time></small>
+<p class="intro">Divide each usable inside dimension by the corresponding wrapped product dimension. Round down on each axis before multiplying. Repeat with permitted rotations to find the best uniform grid. Dividing volumes alone can overstate what fits.</p>
+<a class="button" href="#calculator">Open free tool ↓</a> &nbsp; <a href="#example">Worked example</a></div>
+<section id="calculator" aria-labelledby="tool"><h2 id="tool">Box Packing Calculator</h2>
+<p>Use clear inside box measurements. Include individual protection in the product dimensions. The padding field reserves extra space against every box wall. The batch count tells you how many cartons to prepare.</p><noscript>Enable JavaScript for live estimates or use the example below.</noscript>
+<div id="desk" hidden><div><div id="fields"><label class="wide">Unit<select id="unit"><option>in</option><option>cm</option><option>mm</option></select></label>
+<label>Inside box length<input type="number" data-length id="x" value="12" min="0.001" max="100000" step="any" required></label>
+<label>Inside box width<input type="number" data-length id="y" value="10" min="0.001" max="100000" step="any" required></label>
+<label>Inside box height<input type="number" data-length id="z" value="8" min="0.001" max="100000" step="any" required></label>
+<label>Wrapped item length<input type="number" data-length id="l" value="5" min="0.00001" max="1000000" step="any" required></label>
+<label>Wrapped item width<input type="number" data-length id="w" value="4" min="0.00001" max="1000000" step="any" required></label>
+<label>Wrapped item height<input type="number" data-length id="h" value="3" min="0.00001" max="1000000" step="any" required></label>
+<label>Wall padding per side<input type="number" data-length id="pad" value="0" min="0" max="100000" step="any" required></label>
+<label>Batch quantity<input type="number" id="qty" value="50" min="1" max="1000000" step="1" required></label>
+<label class="wide">Allowed arrangement<select id="mode"><option value="upright">Keep upright · turn on base</option><option value="all">Any side up</option><option value="fixed">As entered only</option></select></label>
+<small>Uniform rows of identical rectangular items. The preview shows a full carton for capacities up to 200. Check stacking and weight limits separately.</small></div>
+<button id="reset">Reset example</button> <a href="#answer">See result ↓</a></div>
+<aside><div id="answer" aria-live="polite"></div>
+<div id="visual" hidden><canvas id="view" width="1000" height="520" role="img" aria-label="Illustration of the calculated dimensions"></canvas>
+<label id="turn">Rotate view<input id="angle" type="range" min="0" max="360" value="32"></label></div>
+<button id="download">Download printable PDF</button> <small id="msg">Calculated in your browser. No signup required.</small></aside></div></section>
+<div class="story"><section id="example"><h2>How a quarter turn takes a carton from 8 to 12 items</h2>
+<p>Start with a 12 × 10 × 8 inch interior and wrapped products measuring 5 × 4 × 3 inches. Choose <strong>As entered only</strong>. Two fit along the length, two across and two high. The result is 8 products.</p>
+<p>Switch to <strong>Keep upright</strong>. The 4-inch side now runs along the 12-inch length. Three fit there, two fit across the 10-inch width, and two layers fit under the lid. That gives 12 products. A batch of 50 takes five boxes, with two products in the last one.</p>
+<p>If these items can rest on their sides, try <strong>Any side up</strong>. A 3 × 5 × 4 arrangement gives four by two by two, or 16 items. Four cartons now cover the same batch. This layout uses every inch, so even a small divider changes the answer.</p></section>
+<section><h2>Where do the extra spaces go?</h2>
+<p>In the upright layout the top two inches are unused. Across a 12 × 10 base that is 240 cubic inches, enough volume for four more products. None can fit in the remaining height. That is why the calculator reports unused space along each axis as well as a percentage.</p>
+<p>Reserve half an inch on every wall. The usable space shrinks to 11 × 9 × 7 inches. Only two upright items now fit along the length in either direction. Run this check with your actual liners before ordering a pallet of boxes.</p></section>
+<section><h2>Before you pack the whole batch</h2>
+<ul><li>Measure the narrowest clear span under folded tabs. For individual <a href="/how-to-calculate-bubble-wrap-for-packaging/">wrapped items</a>, include the thickest seam in each dimension.</li>
+<li>Build a sample layer and check whether the bottom units can support another layer. For a single layer, enter only the usable height of that layer.</li>
+<li>Weigh the full sample, including the carton. The geometric result cannot check carton strength, product orientation restrictions or shipment limits.</li>
+<li>Try a smaller carton for the last few pieces using the <a href="/how-to-choose-the-right-shipping-box-size/">box size calculator</a>. <a href="/how-to-measure-a-box-for-shipping/">Measure the closed parcel</a> before requesting postage.</li></ul>
+<p>A mixed layout can beat a uniform grid. For example, a 5 × 5 base fits only two 3 × 2 items in the same direction per layer. A row of two turned items in a 5 × 3 strip plus one in the remaining 5 × 2 strip gives three. Test a paper layout if the count is close.</p></section>
+<p><a href="#calculator">Back to the tool ↑</a></p></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
