@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Make Candle Warning Labels | Interactive Warning Label Layout Designer</title>
+<meta name="description" content="Lay out candle fire warnings on round or rectangular labels. Check text fit, print a single proof and download a US Letter or A4 PDF or one PNG.">
+<link rel="canonical" href="https://infontic.com/how-to-make-candle-warning-labels/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Make Candle Warning Labels">
+<meta property="og:description" content="Lay out candle fire warnings on round or rectangular labels. Check text fit, print a single proof and download a US Letter or A4 PDF or one PNG.">
+<meta property="og:url" content="https://infontic.com/how-to-make-candle-warning-labels/">
+<meta property="og:image" content="https://infontic.com/how-to-make-candle-warning-labels/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="maker.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="maker.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to Make Candle Warning Labels","mainEntityOfPage":"https://infontic.com/how-to-make-candle-warning-labels/","image":"https://infontic.com/how-to-make-candle-warning-labels/example.png","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"inLanguage":"en-US","mentions":{"@id":"https://infontic.com/how-to-make-candle-warning-labels/#maker"}},{"@type":"WebApplication","@id":"https://infontic.com/how-to-make-candle-warning-labels/#maker","url":"https://infontic.com/how-to-make-candle-warning-labels/#maker","name":"Interactive Warning Label Layout Designer","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head><body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav aria-label="Main"><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story lead"><a href="/guides/">All guides</a> / <a href="/product-label-guides/">Product packaging</a>
+<h1>How to Make Candle Warning Labels</h1>
+<small>By <a href="/about/">Paper &amp; Batch</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · U.S. examples</small>
+<p class="intro">Start with the fire warnings, measure a flat area on the container and print one paper proof. If the text crowds the edges, try a larger panel before reducing the type size.</p>
+<a class="button" href="#maker">Design a warning label</a> &nbsp; <a href="#wording">Check the wording</a> · <a href="#proof">Test the fit</a></div>
+<section id="maker" aria-labelledby="maker-title"><h2 id="maker-title">Interactive Warning Label Layout Designer</h2>
+<p>Use this layout as a draft. The three example warnings stay on every design. Confirm the wording, symbols, placement and type size for your candle and market before selling. This tool checks space only.</p>
+<noscript>Enable JavaScript to use the designer. The guidance and references below are available without it.</noscript>
+<div id="studio" hidden>
+<div class="controls" id="settings">
+<fieldset><legend>1. Choose a shape</legend>
+<label>Label size in inches<select id="size"><option>Round · 2½ in</option><option>Round · 2 in</option><option>Round · 3 in</option><option>Rectangle · 3 × 2 in</option><option>Rectangle · 4 × 2 in</option><option>Custom round</option><option>Custom rectangle</option></select></label>
+<div class="pair"><label><span id="dimension">Diameter</span><input type="number" id="w" min="1.5" max="5" step="any"></label><label id="heightField">Height<input type="number" id="h" min="1.5" max="5" step="any"></label></div>
+<small>Custom dimensions range from 1½ to 5 inches. Measure the printable area on the actual container.</small></fieldset>
+<fieldset><legend>2. Check the message</legend>
+<div class="rules"><strong>WARNING</strong><ul id="rules"><li>Burn within sight.</li><li>Keep away from anything that burns.</li><li>Keep away from children and pets.</li></ul></div>
+<label>Additional verified instructions (optional)<textarea rows="3" id="extra" maxlength="300" placeholder="Use product-specific wording from your safety review."></textarea></label>
+<label>Maker or batch ID (optional)<input id="batch" maxlength="60" placeholder="e.g. Lot 24B"></label>
+<div class="pair"><label>Body type<select id="pt"><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="8">8 pt</option></select></label>
+<label>Heading<select id="style"><option>Black on white</option><option>Black on yellow</option></select></label></div>
+<small>These are design choices. No type size or color is certified by the tool.</small></fieldset>
+<fieldset><legend>3. Prepare the sheet</legend>
+<div class="pair"><label>Paper<select id="stock"><option>US Letter</option><option>A4</option></select></label><label>Copies<input type="number" min="1" max="200" id="qty" value="12"></label></div>
+<label class="check"><input id="cut" type="checkbox" checked> Print cut outlines</label>
+<small>Use full-sheet adhesive paper. Positions do not match pre-cut stock.</small></fieldset>
+<button id="reset">Reset layout</button><a class="jump" href="#preview">Preview &amp; download ↑</a>
+</div>
+<div class="proof" id="preview">
+<div class="pair"><button id="one" aria-pressed="true">Label</button><button id="all" aria-pressed="false">Sheet</button></div>
+<canvas id="art" aria-label="Enlarged warning label"></canvas><canvas id="paper" hidden aria-label="Print sheet"></canvas>
+<div class="pages" id="pages" hidden><button id="prev">Previous</button><output id="number"></output><button id="next">Next</button></div>
+<p id="fit" role="status"></p><p id="plan"></p>
+<button id="test">Download one-label proof PDF</button>
+<div class="pair"><button id="pdf">Full PDF</button><button id="png">Save PNG</button></div>
+<a class="edit" href="#settings">Edit the layout ↓</a><p id="note" role="status"></p>
+<small>Preview enlarged for reading. Use the PDF at Actual Size for physical dimensions. Your entries stay in this browser.</small>
+</div></div></section>
+<div class="story">
+<section id="wording"><h2>1. Separate the fire warning from the scent label</h2>
+<p>A scent name helps someone choose a candle. The warning needs to be easy to find before they light it. Keep decorative lettering, fragrance notes and promotional copy on the <a href="/how-to-make-candle-labels-at-home/#calculator">front label</a>.</p>
+<p>The <a href="https://candles.org/understanding-the-label/">National Candle Association’s label guide</a> highlights three priorities. Keep a burning candle in view, separate it from anything that can ignite and keep children away. The sample also mentions pets. Keep any additional instructions specific to the finished candle. Do not copy a burn-time limit or wick length from a different product.</p>
+<p>For U.S. products, the <a href="https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Candles">Consumer Product Safety Commission’s candle guidance</a> lists ASTM F2058 for candle fire safety labeling. Check the current standard and applicable rules for your product. The example symbol and wording here are illustrative. A successful fit check does not establish compliance.</p></section>
+<section><h2>2. Measure the flat area, not the widest part of the jar</h2>
+<p>With the candle cool and unlit, measure the surface where the warning will be visible. Exclude a raised rim, a deep recess or a curved shoulder. If the usable circle is 2¾ inches across, a centered 2½-inch label leaves ⅛ inch around it. The same label will buckle if the flat area measures only 2¼ inches.</p>
+<figure><img src="example.png" width="750" height="750" alt="Example round candle label with a warning triangle and three fire safety messages"><figcaption>Enlarged digital example. Print a proof to judge the actual text size.</figcaption></figure>
+<p>A circle narrows above and below its center. A 3 × 2 inch rectangle gives long lines more space if you have a suitable flat panel. Try both shapes with the same type size. Move an optional batch ID elsewhere before removing space needed for safety information.</p></section>
+<section id="proof"><h2>3. Print one proof and check it on the candle</h2>
+<ol><li>Download the one-label PDF. Choose matching paper, portrait and Actual Size (100%). Print on plain paper first. The default 2½-inch circle should measure 63.5 mm across.</li>
+<li>Cut around the outline and hold the proof against the intended area on an unlit sample. Read every line under normal lighting. Check that packaging, a price sticker or a folded edge will not cover the warning.</li>
+<li>If the last line clips or looks cramped, increase the label size or change the shape. Keep the full warning. The tool blocks overflowing text and does not shrink it automatically.</li>
+<li>Remove the paper proof before use. Confirm the label stock and adhesive suit the container and expected conditions with the supplier. Review the finished product and packaging before producing a batch.</li></ol>
+<p>For the default round layout, US Letter fits three across and four down. A run of 20 needs two sheets, with eight labels on the second. Use Sheet view to check the count before printing the full PDF.</p>
+<p><a href="/product-label-guides/">More product label guides</a> · <a href="#maker">Return to the designer ↑</a></p></section></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><p>Independent print guides. Avery and Canva are trademarks of their respective owners.</p><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
