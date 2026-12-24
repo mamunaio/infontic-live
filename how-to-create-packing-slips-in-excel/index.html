@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create Packing Slips in Excel | Free Bulk Packing Slip Generator</title>
+<meta name="description" content="Import Excel or CSV rows, group items by order and print packing slips in bulk. Download a combined PDF or separate PDFs for US Letter, A4 or 4×6.">
+<link rel="canonical" href="https://infontic.com/how-to-create-packing-slips-in-excel/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create Packing Slips in Excel | Free Bulk Packing Slip Generator">
+<meta property="og:description" content="Import Excel or CSV rows, group items by order and print packing slips in bulk. Download a combined PDF or separate PDFs for US Letter, A4 or 4×6.">
+<meta property="og:url" content="https://infontic.com/how-to-create-packing-slips-in-excel/"><meta property="og:image" content="https://infontic.com/how-to-create-packing-slips-in-excel/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/how-to-create-a-packing-slip/slip.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="/how-to-create-inventory-labels-in-excel/fflate.js"></script><script defer src="/how-to-create-a-packing-slip/layout.js"></script><script defer src="bulk.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create Packing Slips in Excel", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "description": "Import Excel or CSV rows, group items by order and print packing slips in bulk. Download a combined PDF or separate PDFs for US Letter, A4 or 4×6.", "image": "https://infontic.com/how-to-create-packing-slips-in-excel/example.png", "mainEntityOfPage": "https://infontic.com/how-to-create-packing-slips-in-excel/", "mentions": {"@id": "https://infontic.com/how-to-create-packing-slips-in-excel/#generator"}}, {"@type": "WebApplication", "@id": "https://infontic.com/how-to-create-packing-slips-in-excel/#generator", "name": "Free Bulk Packing Slip Generator", "url": "https://infontic.com/how-to-create-packing-slips-in-excel/#generator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story intro"><a href="/excel-printing-guides/">Excel guides</a> / Order fulfillment
+<h1>How to Create Packing Slips in Excel</h1>
+<p>Put one product line on each row and repeat the order number for every item in the same box. Import the worksheet below to create a printable slip for each order. Download one PDF for the packing station or a ZIP of separate PDFs.</p>
+<nav><a href="#generator">Create slips</a> · <a href="orders.csv" download>Get sample CSV</a> · <a href="#setup">Set up Excel</a></nav></div>
+<section id="generator" aria-labelledby="tool">
+<h2 id="tool">Free Bulk Packing Slip Generator</h2>
+<p>Try the two sample orders or replace them with your own. Your spreadsheet stays in this browser.</p>
+<noscript>Enable JavaScript to import orders and generate PDFs.</noscript>
+<div class="workspace">
+<div id="fields">
+<fieldset><legend>01 &nbsp; Order list</legend>
+<div class="tools"><button id="sample">Load sample</button><button id="blank">Clear data</button><a href="orders.csv" download>Sample CSV ↓</a></div>
+<label>Import Excel or CSV<input id="file" type="file" accept=".xlsx,.csv"></label>
+<small>First worksheet only. XLSX up to 2 MB or UTF-8 CSV up to 250 KB. Import replaces the rows below.</small>
+<label>Or paste cells including the header<textarea id="rows" rows="7" spellcheck="false" wrap="off" autocomplete="off"></textarea></label>
+<small>Order, Customer, Address, Product, SKU, Quantity. Use | between address lines. Up to 500 product rows and 40 PDF pages.</small></fieldset>
+<fieldset><legend>02 &nbsp; Details for every slip</legend>
+<div class="pair"><label>Business name<input id="business" maxlength="50"></label><label>Batch date<input type="date" id="date"></label></div>
+<label>Contact line (optional)<input id="contact" maxlength="75"></label>
+<label>Packing note (optional)<input id="note" maxlength="120"></label>
+</fieldset>
+<fieldset><legend>03 &nbsp; Print layout</legend>
+<div class="pair"><label>Paper<select id="paper"><option>US Letter</option><option>A4</option><option>4×6 thermal</option></select></label>
+<label>Template<select id="theme"><option>Checklist</option><option>Studio</option><option>Minimal</option></select></label></div>
+<label>Order number code<select id="code"><option>Code 128</option><option>QR code</option><option>Both</option><option>None</option></select></label>
+<small>Codes contain only the order number. Prices stay off every slip.</small></fieldset></div>
+<div class="result"><div id="proof">
+<div class="summary"><strong id="total"></strong><span id="pages"></span></div>
+<label>Preview order<select id="pick"></select></label>
+<div role="status" id="error"></div>
+<div id="screen"><canvas id="preview" aria-label="Packing slip preview"></canvas></div>
+<div class="tools" id="pager"><button id="prev">← Previous page</button><button id="next">Next page →</button></div>
+<button id="pdf" disabled>Download all slips as one PDF</button>
+<div class="pair"><button id="single" disabled>Selected order PDF</button><button id="zip" disabled>Separate PDFs (ZIP)</button></div>
+<small>Print single-sided at 100%. Review the recipient, item count and order code before sealing each box.</small>
+</div></div></div></section>
+<div class="story">
+<h2 id="setup">Set up your Excel worksheet</h2>
+<ol><li>Open a blank workbook. In cells A1 through F1 enter <strong>Order, Customer, Address, Product, SKU, Quantity</strong>, one heading per cell. Keep the SKU heading even when you leave its values blank.</li>
+<li>Before entering data, select columns A and E and choose <strong>Text</strong> from the number format list on the Home tab. A display format like 00000 can make 142 look like 00142 without storing those zeros. If digits are already missing, check the original order before restoring them.</li>
+<li>Copy the shipping name and full address onto every item row. Separate address lines with a vertical bar, as in <strong>12 Example Lane | Boston MA 02108</strong>. Use one whole number from 1 to 9,999 for each quantity. Leave out subtotal rows.</li>
+<li>Copy the items shipping today into the first sheet of a clean workbook. Use Paste Special → Values for formulas. Save as .xlsx, export a UTF-8 CSV or copy the six columns with their headings straight into the generator.</li></ol>
+<h2>Three rows, two boxes, five units</h2>
+<p>Here are four columns from the <a href="orders.csv" download>sample file</a>. Notice how the last row belongs in the first box.</p>
+<table><thead><tr><th>Order</th><th>Product</th><th>SKU</th><th>Qty</th></tr></thead><tbody>
+<tr><td>00142</td><td>Amber jar</td><td>AJ-04</td><td>2</td></tr>
+<tr><td>00143</td><td>Travel tin</td><td>TT-01</td><td>1</td></tr>
+<tr><td>00142</td><td>Lid, brass</td><td>BL-04</td><td>2</td></tr></tbody></table>
+<p>Open the preview for 00142. You should see two jars and two lids, four units in all. Switch to 00143 to see just one tin. The slips follow the first appearance of each order number. Repeated product rows count again, so remove accidental duplicates before printing.</p>
+<p>For an independent check in Excel, enter <code>=SUMIF($A$2:$A$4,A2,$F$2:$F$4)</code> on a separate working copy in G2. It returns 4 for the first order. Extend both ranges to your last row and import only A through F.</p>
+<h2>What if one order ships in two boxes?</h2>
+<p>Give each parcel its own reference, such as 00142-A and 00142-B. If each box holds one jar and one lid, enter two rows per parcel with quantity 1 on each. Check that both parcels together still account for four units. The printed codes will include the suffix, so check that your scanner workflow accepts it.</p>
+<h2>Choose a PDF for your packing workflow</h2>
+<ul><li><strong>One PDF</strong> works for a single print run. Each order starts on a fresh page. Turn off duplex printing so the next customer’s details cannot appear on the back.</li>
+<li><strong>Separate PDFs</strong> keep all pages of each order together in one numbered file. Unzip the folder and check each file before sharing. The ZIP contains every customer in the batch.</li>
+<li><strong>Selected order PDF</strong> lets you reprint a damaged slip without sending the entire batch back to the printer.</li></ul>
+<p>Match the paper to US Letter, A4 or 4×6 stock. Use actual size and test one slip before printing the rest. Scan its code and compare every digit with the order. A slip goes inside the box. Use a separate <a href="/shipping-label-tools/">shipping label</a> for postage and tracking.</p>
+<h2>Fix an import that stops</h2>
+<p>Record 1 is the header. Count nonempty records, including the header, when locating an error. If two rows disagree on a recipient, confirm the address against the order before editing. If your sales channels reuse order numbers, add a store prefix to distinguish them. For a long reference, try QR instead of Code 128.</p>
+<p>The sample is fictional. The generator reads values locally and creates image-based PDFs. It does not update your stock or send emails. Clear the form after use and keep downloaded customer files private.</p>
+<p>Handling one custom order? Use the <a href="/how-to-create-a-packing-slip/">single packing slip generator</a> for a logo, gift message or prices. For the shelf, <a href="/how-to-create-inventory-labels-in-excel/">create inventory labels from Excel</a>.</p>
+<a href="#generator">Back to the generator ↑</a></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><a href="/privacy-policy/">Privacy</a></div></footer></body></html>

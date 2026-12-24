@@ -1,0 +1,4 @@
+Order,Customer,Address,Product,SKU,Quantity
+00142,Alex Reed,12 Example Lane | Boston MA 02108,Amber jar,AJ-04,2
+00143,Kim Lane,45 Sample St | Portland OR 97205,Travel tin,TT-01,1
+00142,Alex Reed,12 Example Lane | Boston MA 02108,"Lid, brass",BL-04,2

@@ -8,7 +8,7 @@
 <meta property="og:description" content="Turn an order into an itemized packing slip. Preview a gift order, add a scannable order number and print on US Letter, A4 or 4×6 paper.">
 <meta property="og:url" content="https://infontic.com/how-to-create-a-packing-slip/"><meta property="og:image" content="https://infontic.com/how-to-create-a-packing-slip/example.png">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="slip.css">
-<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="slip.js"></script>
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="layout.js"></script><script defer src="slip.js?v=2"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create a Packing Slip", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "description": "Create a packing slip with your logo, item quantities and SKUs. Import a CSV, hide prices for gifts and download a free printable Letter, A4 or 4×6 PDF.", "image": "https://infontic.com/how-to-create-a-packing-slip/example.png", "mainEntityOfPage": "https://infontic.com/how-to-create-a-packing-slip/", "mentions": {"@id": "https://infontic.com/how-to-create-a-packing-slip/#generator"}}, {"@type": "WebApplication", "@id": "https://infontic.com/how-to-create-a-packing-slip/#generator", "name": "Free Packing Slip Generator", "url": "https://infontic.com/how-to-create-a-packing-slip/#generator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script></head>
 <body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
 <main class="wrap"><article>
@@ -73,6 +73,7 @@
 <tr><td>2 of 2</td><td>Ceramic dish · CD-01</td><td>1</td></tr></tbody></table>
 <p>Remove the dish, write “Box 1 of 2 · Dish ships separately” and download the first slip. Restore the dish, remove the soap and change the note to “Box 2 of 2.” Keep the original order number if your scanner looks up that exact value. Save the files under separate names. Use <strong>Duplicate slip</strong> for a different customer ordering the same products. It clears the recipient, reference and note and sets today’s date.</p>
 <h2 id="csv-help">Import an item list from Excel or Google Sheets</h2>
+<p>Shipping several orders? <a href="/how-to-create-packing-slips-in-excel/">Create packing slips in bulk from Excel</a> to separate items by order number automatically.</p>
 <p>Filter your spreadsheet to one shipment. Format the SKU column as text before entering codes such as 0017. Export those rows as a UTF-8 CSV with a header row. Use these headings and put double quotes around names containing commas.</p>
 <pre>Product,SKU,Quantity,Price
 "Garden Mint, 100 g",GM-100,2,6.50
