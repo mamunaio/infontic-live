@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create a Packing Slip | Free Packing Slip Generator</title>
+<meta name="description" content="Create a packing slip with your logo, item quantities and SKUs. Import a CSV, hide prices for gifts and download a free printable Letter, A4 or 4×6 PDF.">
+<link rel="canonical" href="https://infontic.com/how-to-create-a-packing-slip/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create a Packing Slip | Free Packing Slip Generator">
+<meta property="og:description" content="Turn an order into an itemized packing slip. Preview a gift order, add a scannable order number and print on US Letter, A4 or 4×6 paper.">
+<meta property="og:url" content="https://infontic.com/how-to-create-a-packing-slip/"><meta property="og:image" content="https://infontic.com/how-to-create-a-packing-slip/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="slip.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><script defer src="slip.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create a Packing Slip", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "description": "Create a packing slip with your logo, item quantities and SKUs. Import a CSV, hide prices for gifts and download a free printable Letter, A4 or 4×6 PDF.", "image": "https://infontic.com/how-to-create-a-packing-slip/example.png", "mainEntityOfPage": "https://infontic.com/how-to-create-a-packing-slip/", "mentions": {"@id": "https://infontic.com/how-to-create-a-packing-slip/#generator"}}, {"@type": "WebApplication", "@id": "https://infontic.com/how-to-create-a-packing-slip/#generator", "name": "Free Packing Slip Generator", "url": "https://infontic.com/how-to-create-a-packing-slip/#generator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story intro"><a href="/guides/#shipping">Shipping guides</a> / Order fulfillment
+<h1>How to Create a Packing Slip</h1>
+<p>List what’s inside one parcel, add the order number and delivery details, then check the quantities against the open box. Print the slip and tuck it inside before sealing. Use the sample below to try a three-item order with two product lines.</p>
+<nav><a href="#generator">Make a PDF</a> · <a href="#split">Split shipments</a> · <a href="#csv-help">CSV example</a> · <a href="#printing">Print settings</a></nav></div>
+<section id="generator" aria-labelledby="tool">
+<h2 id="tool">Free Packing Slip Generator</h2>
+<p>One parcel per PDF. Edit the sample or start blank. Your order and logo are processed in this browser.</p>
+<noscript>Enable JavaScript to preview and download a packing slip.</noscript>
+<div class="tools"><button id="blank">Start blank</button><button id="sample">Load sample</button><button id="duplicate">Duplicate slip</button><a href="#proof">View preview ↓</a></div>
+<div class="workspace">
+<div id="fields">
+<fieldset><legend>01 &nbsp; Business</legend>
+<label>Business name<input id="business" maxlength="64" autocomplete="off"></label>
+<label>Contact line (optional)<input id="contact" maxlength="72"></label>
+<label>Logo · PNG or JPG up to 2 MB<input type="file" id="logo" accept="image/png,image/jpeg"></label>
+<div class="tools"><button id="removeLogo">Remove logo</button><button id="remember">Save business locally</button><button id="forget">Forget saved details</button></div>
+<small>Save stores only your business name, contact line and logo on this device. A duplicate keeps items and clears the recipient, note and order number.</small>
+<div role="status" id="businessMsg"></div></fieldset>
+<fieldset><legend>02 &nbsp; Order &amp; recipient</legend>
+<div class="pair"><label>Order number<input id="order" maxlength="36"></label><label>Order date<input type="date" id="date"></label></div>
+<label>Customer name<input id="customer" maxlength="65" autocomplete="off"></label>
+<label>Shipping address<textarea id="address" rows="3" maxlength="220" autocomplete="off"></textarea></label>
+<label class="tick"><input id="gift" type="checkbox">Gift order · hide prices</label>
+<label><span id="noteLabel">Packing note</span> (optional)<textarea id="note" rows="2" maxlength="160"></textarea></label></fieldset>
+<fieldset><legend>03 &nbsp; Items in this box</legend>
+<div class="tools"><a href="items.csv" download>Sample CSV</a><a href="#csv-help">Format help</a></div>
+<label>Import CSV · replaces item rows<input id="csv" type="file" accept=".csv,text/csv"></label><div id="csvMsg" role="status"></div>
+<label class="tick" id="pricesLabel"><input id="prices" type="checkbox">Include unit prices (USD)</label>
+<div id="items"></div><button id="add">+ Add product</button></fieldset>
+</div>
+<div class="result">
+<fieldset><legend>04 &nbsp; Print design</legend>
+<div class="pair">
+<label>Paper<select id="paper"><option>US Letter</option><option>A4</option><option>4×6 thermal</option></select></label>
+<label>Template<select id="theme"><option>Studio</option><option>Minimal</option><option>Checklist</option></select></label>
+<label>Typeface<select id="font"><option>Sans</option><option>Serif</option><option>Mono</option></select></label>
+<label>Accent<input id="accent" type="color" value="#245542"></label></div>
+<label>Order number code<select id="code"><option>Code 128</option><option>QR code</option><option>Both</option><option>None</option></select></label>
+<small>Codes contain the order number only. Choose Minimal for black ink.</small></fieldset>
+<div id="proof">
+<div class="summary"><strong id="total"></strong><span id="pages"></span></div>
+<div id="screen"><canvas id="preview" aria-label="Packing slip page preview"></canvas></div>
+<div class="tools" id="pager"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<div role="status" id="error"></div>
+<button id="pdf" disabled>Download packing slip PDF</button>
+<small>Print the downloaded PDF at 100% on the selected stock. Scan a test copy before packing.</small></div>
+</div></div></section>
+<div class="story">
+<h2>What goes on a packing slip?</h2>
+<p>Give the person opening the box enough information to check the contents and report a missing item. A packing slip goes inside the package. A shipping label goes outside for the carrier. An invoice records charges and payment details. Keep the invoice separate when a gift goes directly to its recipient.</p>
+<ol><li><strong>Identify the shipment.</strong> Copy the shop name, a contact method, order reference and order date. Use a reference you can look up later. The barcode and QR options encode that exact reference.</li>
+<li><strong>Check the recipient.</strong> Use the ship-to name and address on the shipping label. The purchaser may live elsewhere. Leave the buyer’s billing details off the slip.</li>
+<li><strong>Count each variant.</strong> Put the color, size or scent in the product name. Give each variant a separate row with its own <a href="/how-to-create-sku-numbers-for-small-business/">SKU</a>. Count physical units, including any extras the customer should expect.</li>
+<li><strong>Reconcile the box.</strong> Select Checklist and tick each line as you pack. Compare the sum of quantities with the number in the parcel. The example has two mint bars and one dish, so it has two lines and three units.</li></ol>
+<h2 id="split">Example: one order in two boxes</h2>
+<p>Suppose order PB-1048 contains two mint bars and one ceramic dish. The dish ships separately. If you print the full order twice, the first recipient may think a dish is missing. Give each box its own contents list.</p>
+<table><thead><tr><th>Parcel</th><th>Include on this slip</th><th>Units</th></tr></thead><tbody>
+<tr><td>1 of 2</td><td>Garden Mint soap · GM-100</td><td>2</td></tr>
+<tr><td>2 of 2</td><td>Ceramic dish · CD-01</td><td>1</td></tr></tbody></table>
+<p>Remove the dish, write “Box 1 of 2 · Dish ships separately” and download the first slip. Restore the dish, remove the soap and change the note to “Box 2 of 2.” Keep the original order number if your scanner looks up that exact value. Save the files under separate names. Use <strong>Duplicate slip</strong> for a different customer ordering the same products. It clears the recipient, reference and note and sets today’s date.</p>
+<h2 id="csv-help">Import an item list from Excel or Google Sheets</h2>
+<p>Filter your spreadsheet to one shipment. Format the SKU column as text before entering codes such as 0017. Export those rows as a UTF-8 CSV with a header row. Use these headings and put double quotes around names containing commas.</p>
+<pre>Product,SKU,Quantity,Price
+"Garden Mint, 100 g",GM-100,2,6.50
+Ceramic dish,CD-01,1,12.00</pre>
+<p>Product and Quantity are required. SKU and Price are optional. Use whole quantities from 1 to 9,999 and decimal prices without currency symbols. Import up to 100 rows. A valid file replaces the current products. Review the preview before turning on prices. The tool shows unit prices only and does not calculate a balance due.</p>
+<h2 id="printing">Choose a print size and check the result</h2>
+<ul><li><strong>Letter or A4.</strong> Match the paper in the tray to the selected size. Use Actual size. Long orders flow onto numbered pages with the order reference and address repeated. The total counts the whole shipment.</li>
+<li><strong>4×6 thermal.</strong> Select a 4 × 6 inch page in the <a href="/how-to-set-up-a-4x6-thermal-label-printer/">printer settings</a>. Use Minimal and a short order code. Choose QR alone if the barcode is too wide. Test the actual printed code with your scanner. For a sticky label, leave the backing on before placing it inside the parcel.</li>
+<li><strong>Gift order.</strong> Turn on Gift order, then check the message and item names for prices you typed by hand. The switch hides the price column only. For a separate insert, make a <a href="/how-to-make-etsy-thank-you-cards/">thank you card</a>.</li></ul>
+<h2>Before you seal the parcel</h2>
+<p>Check the order number against your order system, put all slip pages inside and weigh the packed box. Estimate <a href="/how-to-calculate-shipping-cost-per-product/">shipping cost per product</a> and use the <a href="/shipping-label-tools/">shipping label tools</a> for the carrier PDF. A packing slip does not provide postage or tracking.</p>
+<p>The example is fictional. This tool creates an image-based PDF. It does not submit orders or sync with a store. If you share a computer, clear the form with Start blank and use Forget saved details to remove saved business information. Keep downloaded files private.</p>
+<a href="#generator">Back to the generator ↑</a> · <a href="/barcode-qr-code-label-generator/libraries.js">Software licenses</a>
+</div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
