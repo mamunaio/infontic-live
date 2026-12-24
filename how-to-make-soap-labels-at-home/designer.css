@@ -3,3 +3,22 @@
 .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label[data-for="front"]{grid-column:1/-1}#reason{font-weight:600}@media(max-width:520px){.controls{grid-template-columns:100%}}
 
 #designer [hidden]{display:none}.controls input[type=color]{height:48px;padding:5px}.controls label{min-width:0}#proof canvas{display:block;width:100%;height:auto}#crop{margin:12px auto 18px;max-width:85%}#detail{max-height:235px;object-fit:contain}#strip{position:relative;margin:8px auto 18px}#strip i{position:absolute;top:0;bottom:0;border-left:1px dashed #41342c;box-shadow:1px 0 #ffffff80}#answer{font-size:28px}.result{align-self:start;min-width:0}.controls input,.controls select{box-sizing:border-box}#flat{font-size:13px}#reason{font-size:15px}.workspace{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:900px){.workspace{grid-template-columns:100%}}
+
+.jump,.presets{display:flex;flex-wrap:wrap;gap:8px 18px}
+.jump{font-size:16px;font-weight:600}
+#designer .presets button{flex:1 1 145px;width:auto;font-size:14px}
+#designer button:enabled:hover{box-shadow:0 0 0 2px #42765b}
+#designer :focus-visible{outline:3px solid #966037;outline-offset:3px}
+.controls .wide{grid-column:1/-1}
+.controls .marks{display:flex;align-items:center;gap:10px;cursor:pointer}
+.controls #marks{width:19px;height:19px;min-height:0;margin:0;accent-color:#214d39}
+#calc{font-size:14px;line-height:1.5}
+#calc:empty{display:none}
+#sheet{display:flex;align-items:center;gap:18px;padding:14px;background:#e2eadf;border-radius:12px}
+#sheetArt{width:36%;max-height:145px;object-fit:contain;filter:drop-shadow(0 2px 3px #18372922)}
+.sizes{width:100%;border-collapse:collapse;font-size:clamp(14px,2vw,17px)}
+.sizes td,.sizes th{padding:10px 6px;text-align:left;border-bottom:1px solid #ccd7ca}
+.sizes th{background:#e2eadf;color:#214d39}
+.copy h3{font-size:1.12em;line-height:1.35;margin:28px 0 6px}
+.copy h2[id]{scroll-margin-top:90px}
+@media(max-width:520px){#designer .presets{gap:6px}#designer .presets button{flex-basis:100px;padding:7px}#sheet{gap:10px;padding:10px}.sizes{table-layout:fixed}}
