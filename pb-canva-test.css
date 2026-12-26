@@ -1,0 +1,13 @@
+main #canva-test{box-sizing:border-box;max-width:800px;margin:2rem auto;padding:clamp(16px,3vw,28px);background:#fffef9;color:#163f34;border:1px solid #cfdbd2;border-radius:18px;text-align:left;scroll-margin-top:104px;overflow-wrap:anywhere}
+#canva-test .case-label{font:700 .78rem/1.45 system-ui,sans-serif;color:#884128;letter-spacing:.08em;text-transform:uppercase}
+main #canva-test h2{font-size:clamp(1.65rem,4vw,2.15rem);color:#164537;line-height:1.16;margin:.6rem 0}
+main #canva-test p{margin:1rem 0;font-size:1.03rem;line-height:1.65;color:#233c36}
+#canva-test .case-pair,#canva-test .case-files{display:flex;gap:10px;flex-wrap:wrap}
+#canva-test .case-pair strong{flex:1 1 245px;border-radius:10px;background:#f7eddf;color:#673921;padding:14px;font:650 1rem/1.45 system-ui,sans-serif}
+#canva-test .case-pair strong+strong{color:#164537;background:#e6f2ea}
+main #canva-test figure{margin:1.4rem 0;text-align:center}
+main #canva-test img{display:block;width:auto;max-width:100%;height:auto;max-height:490px;margin:auto;border-radius:7px;outline:1px solid #d1ddd3}
+main #canva-test figcaption{font-size:.92rem;color:#39554c;margin:.65rem auto;line-height:1.45}
+main #canva-test a{color:#124d3b;text-underline-offset:3px}
+main #canva-test a[download]{background:#154b3a;color:white;font:650 .94rem/1.4 system-ui,sans-serif;padding:.72rem .94rem;border-radius:8px;text-decoration:none}
+main #canva-test a[download]:hover{background:#0b3024}
