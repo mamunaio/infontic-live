@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Create an Order Form for Small Business | Free PDF</title>
+<meta name="description" content="Make a printable order form for your small business. Fill in products, discounts and deposits or download a blank PDF for handwritten orders on A4 or US Letter.">
+<link rel="canonical" href="https://infontic.com/how-to-create-an-order-form-for-small-business/">
+<meta property="og:type" content="article"><meta property="og:title" content="How to Create an Order Form for Small Business | Free PDF">
+<meta property="og:description" content="Make a printable order form for your small business. Fill in products, discounts and deposits or download a blank PDF for handwritten orders on A4 or US Letter.">
+<meta property="og:url" content="https://infontic.com/how-to-create-an-order-form-for-small-business/"><meta property="og:image" content="https://infontic.com/how-to-create-an-order-form-for-small-business/example.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/how-to-create-a-packing-slip/slip.css">
+<script defer src="/barcode-qr-code-label-generator/libraries.js"></script><link rel="stylesheet" href="form.css"><script defer src="form.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "How to Create an Order Form for Small Business", "author": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "publisher": {"@type": "Organization", "name": "Paper & Batch", "url": "https://infontic.com/"}, "datePublished": "2026-12-26", "dateModified": "2026-12-26", "description": "Make a printable order form for your small business. Fill in products, discounts and deposits or download a blank PDF for handwritten orders on A4 or US Letter.", "image": "https://infontic.com/how-to-create-an-order-form-for-small-business/example.png", "mainEntityOfPage": "https://infontic.com/how-to-create-an-order-form-for-small-business/", "mentions": {"@id": "https://infontic.com/how-to-create-an-order-form-for-small-business/#generator"}}, {"@type": "WebApplication", "@id": "https://infontic.com/how-to-create-an-order-form-for-small-business/#generator", "name": "Free Interactive Printable Order Form Maker", "url": "https://infontic.com/how-to-create-an-order-form-for-small-business/#generator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script></head>
+<body><header class="bar"><div class="wrap nav"><a class="brand" href="/">Paper &amp; Batch</a><nav><a href="/label-maker/">Label Maker</a> · <a href="/templates/">Templates</a> · <a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap"><article>
+<div class="story intro"><a href="/guides/">All guides</a> / Order fulfillment
+<h1>How to Create an Order Form for Small Business</h1>
+<p>Start with an order number and a way to contact the buyer. Give each product variant its own row, multiply quantity by unit price, then show the total, any deposit paid and the remaining balance. Finish with a pickup or shipping date and a place for the customer to confirm the details.</p>
+<nav><a href="#generator">Make an order form ↓</a> · <a href="#example">Check a worked example</a> · <a href="#steps">Plan your fields</a></nav></div>
+<section id="generator" aria-labelledby="tool">
+<h2 id="tool">Free Interactive Printable Order Form Maker</h2>
+<p>Print a blank sheet for your stall or fill in a single order and save a PDF. The sample is fictional. Replace the sample shop details before printing. Your entries stay in this tab until you clear or reload it.</p>
+<noscript>Enable JavaScript to use the maker or follow the manual steps below.</noscript>
+<a class="quick" href="#proof">Jump to preview &amp; download ↓</a>
+<div class="workspace"><div id="fields">
+<fieldset><legend>01 &nbsp; Your form</legend>
+<label>Form type<select id="mode"><option value="filled">Filled order</option><option value="blank">Blank form for handwriting</option></select></label>
+<div class="tools"><button id="new">Start fresh</button><button id="exampleBtn">Load sample</button></div>
+<small>Start fresh clears the sample and all entered details. Blank mode keeps only your business name, contact line and layout settings on the printout.</small>
+<label>Business name<input id="business" maxlength="56" autocomplete="off"></label>
+<label>Business contact line<input id="shop" maxlength="80" autocomplete="off"></label>
+<div class="pair"><label>Currency<select id="currency"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>BDT</option><option>INR</option></select></label>
+<label>Paper<select id="paper"><option>US Letter</option><option>A4</option></select></label>
+<label>Style<select id="style"><option>Forest</option><option>Ink</option><option>Plum</option></select></label>
+<label id="blanks" hidden>Writing rows<select id="count"><option>4</option><option selected>6</option><option>8</option></select></label></div>
+<small>Currency changes the label only. Prices are never converted.</small></fieldset>
+<div id="details">
+<fieldset><legend>02 &nbsp; Customer &amp; delivery</legend>
+<div class="pair"><label>Order number<input id="ref" maxlength="24" autocomplete="off"></label><label>Order date<input type="date" id="date"></label></div>
+<label>Customer name<input id="buyer" maxlength="50" autocomplete="off"></label>
+<label>Email or phone<input id="contact" maxlength="60" autocomplete="off"></label>
+<div class="pair"><label>Fulfillment<select id="method"><option>Pickup</option><option>Shipping</option><option>Local delivery</option></select></label><label>Due date<input id="due" type="date"></label></div>
+<label><span id="where">Pickup location</span><textarea rows="2" id="address" maxlength="145" autocomplete="off"></textarea></label></fieldset>
+<fieldset><legend>03 &nbsp; Items</legend>
+<div id="items"></div><button id="add">+ Add item</button>
+<small>Up to eight lines. Include size, color or a SKU with the product. Use whole quantities and amounts such as 12.50.</small></fieldset>
+<fieldset><legend>04 &nbsp; Payment &amp; notes</legend>
+<div class="pair"><label>Discount amount<input inputmode="decimal" id="discount"></label><label>Shipping / delivery<input inputmode="decimal" id="fee"></label>
+<label>Tax amount<input inputmode="decimal" id="tax"></label><label>Deposit paid<input inputmode="decimal" id="paid"></label></div>
+<small>Enter amounts, not percentages. Use your own tax calculation. Leave unused fields empty.</small>
+<label>Order notes<textarea rows="3" id="notes" maxlength="180"></textarea></label><small>Keep card details and payment credentials off this form.</small></fieldset></div></div>
+<div class="result"><div id="proof">
+<div class="summary"><strong>Print preview</strong><span id="size"></span></div>
+<div role="status" id="error"></div>
+<div id="screen"><canvas id="preview" aria-label="Order form preview"></canvas></div>
+<div id="totals" aria-live="polite"></div>
+<button id="pdf" disabled>Download printable PDF</button>
+<button id="zoom" disabled>View larger</button>
+<small>Print the PDF at actual size on matching paper. This maker does not send orders or take payments.</small><a class="quick" href="#generator">Edit form ↑</a></div></div></div>
+<dialog id="large" aria-label="Enlarged order form"><button id="close">Close preview</button><canvas id="big"></canvas></dialog></section>
+<div class="story">
+<h2 id="example">Example order form for a craft fair</h2>
+<p>A customer orders two sage mugs and one linen towel for pickup on Saturday. They pay $15 at the stall. The maker above starts with this example so you can follow the numbers as you change them.</p>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead><tbody>
+<tr><td>Sage mug, 12 oz</td><td>2</td><td>$18.50</td><td>$37.00</td></tr>
+<tr><td>Oat linen towel</td><td>1</td><td>$12.00</td><td>$12.00</td></tr></tbody></table>
+<p>The items come to $49.00. Subtract a $4.00 discount and add the example tax amount of $3.60. Pickup is free. The order total is <strong>$48.60</strong>. The $15.00 deposit leaves <strong>$33.60 due</strong> at pickup.</p>
+<p>A deposit is money already received. Recording it as another discount would understate the sale. Try changing the mug quantity to three. With the other amounts held fixed, the balance becomes $52.10. Review the tax amount whenever an order changes.</p>
+<h2 id="steps">What should a small business order form include?</h2>
+<ol><li><strong>Assign a unique reference.</strong> Use a short code such as FAIR-042 on both copies and on the pickup bag. Keep a running list between events because the maker does not reserve order numbers.</li>
+<li><strong>Ask for one reliable contact.</strong> A name and phone number may be enough for local pickup. For shipping, record the recipient, street, unit, city, region and postal code. Confirm the address before printing a shipping label.</li>
+<li><strong>Separate variants.</strong> Write “Sage mug, 12 oz” and “Clay mug, 8 oz” on different lines. Add a <a href="/how-to-create-sku-numbers-for-small-business/">product SKU</a> if two finishes have similar names. State whether the price covers one item or a set.</li>
+<li><strong>Agree on delivery.</strong> Write the collection point or destination and the date the customer should expect the order. Use the notes area for a pickup window, personalization or an agreed substitution.</li>
+<li><strong>Review the amount due together.</strong> Read back quantities, spelling, deadline and balance. Let the customer check the form before signing. Give the customer a copy and keep the working copy with the batch.</li></ol>
+<h2>Blank paper forms or completed PDFs?</h2>
+<p><strong>At a market,</strong> switch to Blank form, enter your business details and choose four rows for extra writing space or eight for a longer list. Print one test copy. Check that you can write a complete phone number, a long variant and the pickup details before printing a stack.</p>
+<p><strong>For a custom order,</strong> select Filled order and choose Start fresh. Enter one order at a time. If a buyer requests “Mia” on a mug, include the exact spelling and letter case. Save the PDF before clearing the page. The PDF is a printable snapshot. To change an order, edit it in the open tab and download a new copy.</p>
+<h2>From order to packed parcel</h2>
+<p>The order form records what the customer requested and what they still owe. For several orders, copy the confirmed lines into a <a href="/how-to-create-a-warehouse-pick-list/">warehouse pick list</a> with shelf locations. Check the items you actually packed against a <a href="/how-to-create-a-packing-slip/">packing slip</a> before sealing the box.</p>
+<p>If one item is unavailable, confirm a substitution or a revised collection date with the customer. Recalculate any changed charges and keep the same order reference with a revision note. For a split shipment, list only the contents of each parcel on its packing slip.</p>
+<a href="#generator">Back to the order form maker ↑</a></div></article></main>
+<footer class="bar"><div class="wrap foot"><a class="brand" href="/">Paper &amp; Batch</a><a href="/privacy-policy/">Privacy</a></div></footer></body></html>
