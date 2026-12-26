@@ -1,0 +1,17 @@
+#decode-test{max-width:960px;margin:44px auto;padding:clamp(16px,3vw,34px);border:1px solid #cad9cc;border-radius:20px;background:#eef3ea;color:#173d31;scroll-margin-top:6rem;overflow-wrap:anywhere}
+#decode-test>small{color:#884025;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+#decode-test h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:10px 0 18px}
+#decode-test p{font-size:1rem;color:#28493f;line-height:1.65;margin:12px 0}
+#decode-test .scan-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+#decode-test .scan-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(14px,2vw,22px);border:1px solid #cfdbce;border-radius:14px;background:white;min-width:0}
+#decode-test h3{font-size:1.45rem;line-height:1.25;margin:0 0 16px}
+#decode-test img{display:block;width:100%;height:auto;margin:0 0 12px;border:1px solid #e2e8df}
+#decode-test code{color:#153c31;font-size:.97em;background:#f7f3e8;padding:2px 4px;white-space:normal;max-width:100%}
+#decode-test .readout{font-weight:700}
+#decode-test .scan-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+#decode-test a{font-weight:600;text-decoration:underline;color:#18523d}
+#decode-test .scan-files a{background:#184c39;color:#fff;padding:10px 14px;border-radius:7px;text-decoration:none;font-size:.94rem}
+#decode-test .scan-files a:hover{background:#0f3429}
+#decode-test details{margin:18px 0;border-block:1px solid #c5d1c7;padding:14px 0}
+#decode-test summary{cursor:pointer;font-weight:700}
+@media(max-width:740px){#decode-test .scan-pair{grid-template-columns:100%}}
