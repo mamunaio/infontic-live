@@ -1,0 +1,31 @@
+#designer{--ink:#104c3d;scroll-margin-top:90px;margin:2rem 0}
+#designer fieldset{min-width:0;margin:0;padding:clamp(12px,2vw,23px);background:#eef3ed;border:1px solid #cbdacb;border-radius:18px}
+#designer .ls-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+#designer .ls-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#designer label,#designer small{display:block;font:600 14px/1.45 system-ui;color:#174536;margin:0 0 12px}
+#designer :is(input,select,button){box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;padding:10px 9px;border:1px solid #9aafa3;border-radius:8px;background:white;font:400 16px/1.35 system-ui;color:#162c26;margin:5px 0 0;min-height:44px}
+#designer button{cursor:pointer;font-size:14px;font-weight:650}
+#designer button[hidden]{display:none}
+#designer button:hover{border-color:#104c3d;box-shadow:0 0 0 1px #104c3d}
+#designer #ls-pdf{background:var(--ink);color:white;font-size:16px}
+#designer button:disabled{opacity:.6;cursor:wait}
+#designer #ls-inherit{margin:0 0 15px}
+#designer #ls-status{font:500 15px/1.5 system-ui;margin:12px 0}
+#designer .invalid{color:#942a13}
+#designer .ls-proof{text-align:center;background:#e2e7df;padding:14px;border-radius:12px;min-width:0}
+#designer canvas{display:block;width:100%;height:auto;margin:0 auto;background:white;box-shadow:0 4px 12px #112d241a}
+#designer #ls-sheet{max-width:178px}
+#designer #ls-zoom canvas{max-width:248px}
+#designer #ls-zoom.round canvas{border-radius:50%;max-width:202px}
+#designer[data-stock="5168"] #ls-zoom canvas{max-width:164px}
+#designer .ls-proof small{margin:9px 0 14px;font-weight:500;font-size:13px}
+#designer .ls-proof small:last-child{margin-bottom:0}
+#designer #ls-controls{display:flex;flex-direction:column;min-width:0}
+#designer .ls-note{font-size:15px;line-height:1.6}
+@media(max-width:650px){
+#designer .ls-grid{display:flex;flex-direction:column;gap:12px}
+#designer .ls-grid>*{width:100%;box-sizing:border-box}
+#designer .ls-proof{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:center;padding:10px}
+#designer .ls-proof small{margin-bottom:0}
+#designer .ls-actions{display:flex;flex-direction:column;gap:4px}
+}
