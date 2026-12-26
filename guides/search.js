@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const input=$('query'),category=$('category');
-const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const clean=s=>s.toLowerCase().replace(/(\d)\s*[x×]\s*(?=\d)/g,'$1x').replace(/[^a-z0-9]+/g,' ').trim();
 const sections=[...document.querySelectorAll('[data-topic]')].map(section=>{
  const topic=section.dataset.topic;
  const rows=[...section.querySelectorAll('li')].map(el=>{

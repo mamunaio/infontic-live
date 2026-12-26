@@ -1,0 +1,28 @@
+main[data-pb] [hidden]{display:none!important}
+#browse,.catalog-section{scroll-margin-top:6rem}
+#filters,.tpl,#proof{background:white;border:1px solid #d5ded3;border-radius:16px;padding:clamp(16px,2vw,26px);color:#194638}
+#filters{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr;gap:14px}
+#filters label{font-size:.9rem;font-weight:700;min-width:0}
+#filters :is(input,select){display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #98ac9f;border-radius:7px;font-weight:400;font-family:inherit;font-size:16px;color:inherit;background:#fbfaf5;min-height:46px}
+#filters>div,.tpl-top,.actions,#proof form{display:flex;align-items:center;justify-content:space-between;gap:10px;grid-column:1/-1}
+#filters button,.tpl button,#proof button{cursor:pointer;background:#eef4ec;color:#194638;border:0;border-radius:8px;font:inherit;font-weight:700;padding:9px 13px}
+#browse>p{font-size:.96rem;margin:18px 0}
+main[data-pb] .catalog-section .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:18px}
+.tpl{display:flex;flex-direction:column;gap:16px;min-width:0;max-width:540px}
+.tpl small{color:#934227;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.76rem}
+.tpl h3{margin:6px 0;font-size:1.65rem;line-height:1.14}
+.tpl h3 a{text-decoration:none}
+.tpl-top p,#proof p{font-size:.95rem;margin:6px 0}
+.tpl button{font-size:.8rem;padding:8px}
+.tpl img{display:block;background:white;border:1px solid #cad6ce;margin:0 auto 4px;width:68px}
+.packs,.files{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem}
+.packs span{background:#faf5e9;padding:4px 8px;border-radius:4px}
+.files{margin-bottom:auto}
+.tpl .files a{border:1px solid #bad0c2;border-radius:6px;padding:9px;text-decoration:none}
+.tpl .files a:hover,#filters button:hover,.tpl button:hover,#proof button:hover{color:white;background:#194638}
+.actions{border-top:1px solid #d5ded3;padding-top:14px;font-size:.9rem;flex-wrap:wrap}
+#proof{margin:auto;width:min(94vw,660px);max-height:92dvh;text-align:center}
+#proof::backdrop{background:#0c241fbb}
+#proof img{display:block;max-width:100%;max-height:61dvh;margin:12px auto;border:1px solid #cad6ce}
+@media(max-width:900px){#filters{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#filters{grid-template-columns:100%}.tpl h3{font-size:1.4rem}}
