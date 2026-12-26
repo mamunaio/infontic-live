@@ -7,7 +7,7 @@ const sections=[...document.querySelectorAll('[data-topic]')].map(section=>{
  const topic=section.dataset.topic;
  const rows=[...section.querySelectorAll('li')].map(el=>{
   const link=el.querySelector('a');
-  return {el,terms:clean(link.textContent+' '+link.pathname+' '+section.querySelector('h2').textContent)};
+  return {el,terms:clean(link.textContent+' '+link.pathname+' '+(link.pathname==='/how-to-calculate-shipping-cost-per-product/'?'postage shipping cost calculator ':'')+section.querySelector('h2').textContent)};
  });
  return {section,topic,rows};
 });
