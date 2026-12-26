@@ -1,0 +1,23 @@
+#helper{scroll-margin-top:5rem;border:1px solid #c8d6c7;border-radius:20px;padding:clamp(16px,3vw,36px);background:#edf3e9;color:#193f33;margin:0 0 38px}
+#helper small{display:block;font-weight:700;color:#914327;letter-spacing:.1em;text-transform:uppercase;font-size:.77rem}
+#helper h2{font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.1;margin:6px 0 12px}
+#helper h3{font-size:clamp(1.45rem,2.65vw,2rem);line-height:1.15;margin:6px 0 10px}
+#helper p{margin:6px 0 14px;line-height:1.6}
+#helper .picks{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+#helper button{border-radius:24px;min-height:44px}
+#helper button[aria-pressed=true],#helper .go{background:#184c39;color:white}
+#helper .go{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+#helper .go:hover{background:#0c3526;text-decoration:underline}
+#helper .decision{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(20px,3vw,40px);background:#fffefa;border-radius:14px;padding:clamp(16px,2.5vw,30px);margin-top:16px}
+#helper .decision>div{min-width:0}
+#helper .mini-tag{border:1px dashed #778b79;box-shadow:0 5px 0 #e8e5db;padding:20px 10px;border-radius:10px;text-align:center;align-self:center}
+#helper .mini-tag b{display:block;font:700 clamp(1.55rem,4vw,3.1rem)/1.4 monospace;color:#143729}
+#helper .compare{margin:20px 0 0;font-size:.95rem}
+#helper .plan-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#helper label{font-weight:700;font-size:.92rem}
+#helper select{display:block;width:100%;background:white;border:1px solid #93aa94;border-radius:8px;padding:10px 6px;min-height:44px;font:inherit;font-weight:400;font-size:16px;color:#193f33;margin-top:5px}
+#helper :focus-visible{outline:3px solid #a34b27;outline-offset:3px}
+@media(max-width:1020px){#helper .plan-inputs{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){#helper .decision{grid-template-columns:100%}}
+@media(max-width:530px){#helper .plan-inputs{grid-template-columns:100%}.lead .more{display:inline-block;margin:8px 8px 0 0}}
+#helper #project-tip{border-left:3px solid #aa5b34;padding-left:14px;margin-bottom:20px}
