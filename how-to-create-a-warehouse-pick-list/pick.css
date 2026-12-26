@@ -1,0 +1,21 @@
+#tool{margin:0;font-size:clamp(32px,4vw,48px)}
+#generator{max-width:1080px;margin:auto;scroll-margin-top:82px;line-height:1.5}
+.setup{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:26px}
+.setup>*{min-width:0}
+#generator #data{font:14px/1.6 monospace;white-space:pre;overflow:auto}
+#generator #apply{background:#214d39;color:white}
+#metrics,#tip{font-size:15px;color:#244834}
+#metrics{font-weight:bold}
+#progress{accent-color:#245542;width:100%;margin:10px auto 17px}
+#generator .summary h3{font-size:26px;margin:0}
+#generator .tick{display:flex;align-items:center;gap:8px;margin:0}
+.stop{background:#fffefa;border:1px solid #c3d3c6;border-radius:12px;overflow:hidden;margin-bottom:14px;overflow-wrap:anywhere}
+.stop h4{margin:0;background:#214d39;color:white;display:flex;justify-content:space-between;gap:10px;padding:13px 17px;font:600 16px/1.4 "DM Sans",sans-serif}
+.stop h4 span{font-size:14px;flex:none;color:#f8e3bd}
+.pick{display:grid;grid-template-columns:24px minmax(0,1fr) 95px 72px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #dce4db;font-size:16px}
+#generator .pick input{margin:0}
+#generator .pick input[type=checkbox]{width:21px;height:21px;min-height:0;accent-color:#214d39}
+.pick.done{background:#e0eddf}
+#feedback:not(:empty){background:#fff0d6;padding:10px;overflow-wrap:anywhere}
+@media(max-width:820px){.setup{grid-template-columns:100%;gap:0}}
+@media(max-width:540px){.pick{grid-template-columns:21px minmax(0,1fr) 62px 46px;gap:6px;padding:8px;font-size:14px}.stop h4{flex-wrap:wrap;padding:10px}#generator .pick input[type=number]{padding:4px}.story table{font-size:13px}.story td,.story th{padding:4px}}
