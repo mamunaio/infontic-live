@@ -1,0 +1,11 @@
+.post .pb-example{scroll-margin-top:92px;margin:2.25rem 0;padding:clamp(14px,3vw,30px);background:#fff;border:1px solid #cddbd0;border-radius:18px}
+.post .pb-example>small{font-size:.76rem;font-weight:750;letter-spacing:.09em;color:#904125}
+.post .pb-example h2{margin:.4rem 0 1rem}
+.post .pb-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1.3rem 0}
+.post .pb-comparison figure{margin:0;min-width:0;display:flex;flex-direction:column}
+.post .pb-comparison figure>a{display:grid;place-items:center;padding:10px;background:#eef2ed;border-radius:10px;flex:1;cursor:zoom-in}
+.post .pb-comparison img{display:block;width:100%;height:auto;box-shadow:0 2px 9px #14332516}
+.post .pb-comparison figcaption,.post .pb-method{font-size:.92rem;line-height:1.55;color:#374f45;margin:.65rem 0 0}
+.post .pb-example a.pb-sample{display:inline-block;background:#134e3e;color:white;text-decoration:none;font-weight:650;border-radius:9px;padding:11px 15px;margin:0 8px 6px 0}
+.post .pb-example a.pb-sample:hover{background:#09392a}
+@media(max-width:600px){.post .pb-comparison{grid-template-columns:1fr}.post .pb-example p small{display:block}}
