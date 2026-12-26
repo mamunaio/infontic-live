@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://infontic.com/downloads/avery-5160-excel-example.png">
 <link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.png" type="image/png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Split a Full Address into Separate Columns in Excel","description":"Split US addresses into street, apartment, city, state and ZIP. Try the free address splitter, copy columns to Excel or download a CSV for mailing labels.","mainEntityOfPage":"https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-excel/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en-US"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Split a Full Address into Separate Columns in Excel","description":"Split US addresses into street, apartment, city, state and ZIP. Try the free address splitter, copy columns to Excel or download a CSV for mailing labels.","mainEntityOfPage":"https://infontic.com/how-to-split-a-full-address-into-separate-columns-in-excel/","image":"https://infontic.com/downloads/avery-5160-excel-example.png","author":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/about/"},"publisher":{"@type":"Organization","name":"Paper & Batch","url":"https://infontic.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-27","inLanguage":"en-US"}
 </script>
 <style>
 .post table{table-layout:fixed;overflow-wrap:anywhere}.post th:first-child{width:40%}
@@ -36,13 +36,14 @@ figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
 @media(max-width:470px){.fields{grid-template-columns:1fr}#results fieldset{padding:10px}.post .formulas th:first-child{width:32%}}
 @media(max-width:590px){.bar .nav{flex-wrap:wrap;gap:6px 14px}.bar nav{font-size:.94rem}}
 @media(max-width:480px){td,th{padding:7px 4px;font-size:.89rem}}
-</style><link rel="stylesheet" href="/pb-interior.css"><script src="/pb-interior.js" defer></script></head>
+</style><link rel="stylesheet" href="/pb-interior.css"><script src="/pb-interior.js" defer></script><script defer src="/pb-practice.js"></script><link rel="stylesheet" href="/pb-practice.css">
+</head>
 <body><header id="pb2-header"><div class="pb2-wrap pb2-bar"><a class="pb2-brand" href="/"><svg width="39" height="40" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-12 20 20)"><rect width="25" height="30" x="3" y="6" rx="5" fill="#87ac94"/></g><g transform="rotate(9 22 20)"><rect width="26" height="32" x="11" y="3" rx="5" fill="#154c3c" stroke="var(--bg)" stroke-width="2"/><path stroke="white" stroke-width="2" stroke-linecap="round" d="M18 12h12m-12 5h12m-12 5h7"/><path fill="#d9e7d7" d="M35 25h-5q-3 0-3 3v5z"/></g></svg>Paper &amp; Batch</a><nav aria-label="Main" id="pb2-nav"><details><summary>Label makers <svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pb2-drop"><a href="/avery-5160-canva-template/#bulk-maker">Address labels</a><a href="/avery-5167-canva-template/#address-preview">Return addresses</a><a href="/avery-5163-8163-canva-template/#shipping-preview">Shipping labels</a><a href="/avery-22807-canva-template/#round-designer">Round stickers</a><a href="/how-to-make-product-labels-for-small-business/#designer">Product labels</a><a href="/avery-5395-canva-template/#badge-maker">Name badges</a><a href="/avery-5161-canva-template/#address-preview">Business addresses</a><a href="/label-maker/">All label makers</a></div></details><a href="/templates/">Templates</a><details><summary>Tools <svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pb2-drop"><a href="/free-label-size-calculator/">Label size calculator</a><a href="/barcode-qr-code-label-generator/">Barcode & QR generator</a><a href="/shipping-label-tools/">Shipping PDF tools</a><a href="/canva-tools/">Canva tools</a><a href="/excel-tools/">Excel tools</a><a href="/google-sheets-tools/">Google Sheets tools</a><a href="/how-to-make-candle-labels-at-home/#calculator">Candle label sizes</a><a href="/how-to-print-multiple-copies-of-one-canva-design-on-avery-labels/#generator">Repeat a design</a></div></details><details><summary>Guides <svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="pb2-drop"><a href="/word-printing-guides/">Word</a><a href="/google-docs-printing-guides/">Google Docs</a><a href="/excel-printing-guides/">Excel</a><a href="/google-sheets-printing-guides/">Google Sheets</a><a href="/canva-printing-guides/">Canva</a><a href="/barcode-printing-guides/">Barcode & QR</a><a href="/shipping-label-printing-guides/">Shipping</a><a href="/inventory-label-guides/">Inventory</a><a href="/product-label-guides/">Product packaging</a><a href="/thermal-printer-guides/">Thermal printers</a><a href="/sticker-printing-guides/">Sticker making</a><a href="/guides/">All printing guides</a></div></details><a href="/about/">About</a></nav>
 <div class="pb2-acts"><button id="pb2-search" aria-label="Search site"><svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="M17 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15.5 15.5 21 21"/></svg></button><a class="pb2-btn pb2-small" href="/label-maker/">Create labels <svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button id="pb2-mobile" aria-controls="pb2-nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="pb2-i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
 <main data-pb="guide" class="wrap"><article class="post">
 <a href="/#guides">All printing guides</a> <span aria-hidden="true">/</span> <a href="/excel-printing-guides/">Excel Printing Guides</a> <span aria-hidden="true">/</span> <a href="/excel-tools/">Free Excel Tools</a>
 <h1>How to Split a Full Address into Separate Columns in Excel</h1>
-<small class="pb2-by">By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time> · 4 min read</small>
+<small class="pb2-by">By <a href="/about/">Paper &amp; Batch</a> · Published <time datetime="2026-12-16">Dec 16, 2026</time> · Updated <time datetime="2026-12-27">Dec 27, 2026</time> · 5 min read</small>
 <p class="intro">For a list with consistent commas, use Excel’s TEXTSPLIT function to separate the address parts. When some rows include an apartment and others don’t, split the city, state and ZIP from the right. That keeps the city in the same column on every row.</p>
 <section class="panel" id="splitter">
 <h2>Address Splitter</h2>
@@ -57,6 +58,23 @@ figcaption{color:var(--muted);font-size:.94rem;margin-top:10px}
 <div class="downloads"><button class="button" id="copy" disabled>Copy to Excel</button><button id="csv" disabled>Download CSV</button><button id="labels" disabled>5160 CSV</button></div>
 <p class="note">Copy and CSV include six columns. For a 5160 sheet, add a name to every row and use up to 30 rows. The 5160 CSV combines the street and apartment.</p>
 <noscript>Enable JavaScript for the splitter or use the Excel formulas below.</noscript>
+<p class="practice-link"><a href="#practice">Try a second example with a downloadable CSV ↓</a></p>
+</section>
+<section id="practice" aria-labelledby="practice-heading">
+<span class="trial">Paper &amp; Batch · Worked example</span>
+<h2 id="practice-heading">Why a suite and a PO box need different rows</h2>
+<p>Import the sample into Excel as comma-delimited text. You should see Name and Address only. Copy A2:B3 without the headings, paste into the splitter and click Split addresses.</p>
+<div class="practice-files"><a download href="/downloads/excel-suite-box.csv">Download practice CSV</a><a href="#splitter">Back to the tool ↑</a></div>
+<details class="practice-cells"><summary>Try without a spreadsheet</summary>
+<p>Copy these sample cells, return to the tool and paste them into the input box. Save your own entries first.</p>
+<textarea readonly aria-label="Sample cells for the tool" rows="2" wrap="off">Dana Yu	8 Test St, Ste 2, St Paul, MN 55101
+Sam King	PO Box 31, St Paul, MN 55101</textarea>
+<button type="button" hidden>Copy sample cells</button> <span role="status"></span>
+</details>
+<dl><div><dt>Before</dt><dd>Dana’s address has a separate Ste 2 segment. Sam’s PO box has no unit.</dd></div><div><dt>After</dt><dd>Ste 2 goes into Apartment on row 1. Row 2 keeps PO Box 31 in Street and leaves Apartment empty.</dd></div></dl>
+<figure><a href="/practice/excel-suite-box.png" aria-label="View full-size tool screenshot"><img src="/practice/excel-suite-box.png" width="1468" height="968" loading="lazy" alt="Both rows put St Paul in City and 55101 in ZIP despite different comma counts."></a>
+<figcaption>Both rows put St Paul in City and 55101 in ZIP despite different comma counts. <a href="/practice/excel-suite-box.png">View full size</a></figcaption></figure>
+<p>Use Download CSV for a separate Apartment column. Choose 5160 CSV to join it to Street for mailing. If you try the formulas below with this two-column file, point the address references at B2 or copy Address to column A on a blank sheet first.</p>
 </section>
 <p>Have first and last names in separate cells? Use the <a href="/how-to-merge-first-and-last-names-in-excel-for-mailing-labels/#combiner">Name Combiner</a> before pasting names beside addresses.</p>
 <section><h2>What happens to an apartment number?</h2>

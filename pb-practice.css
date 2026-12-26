@@ -1,0 +1,24 @@
+.post #practice{scroll-margin-top:110px;background:#fffef9;border:1px solid #cddbcf;border-radius:18px;padding:clamp(16px,3vw,30px);margin:2rem 0;color:#203e35;overflow-wrap:anywhere}
+.post #practice .trial,.post #practice dt{font:bold .79rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#934022}
+.post #practice h2{margin:.45rem 0 1rem;line-height:1.16}
+.post #practice p:last-child{margin-bottom:0}
+.post #practice dl,.post #practice .practice-files{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:1.25rem 0}
+.post #practice dl{align-items:stretch}
+.post #practice dl div{flex:1 1 230px;background:#faf0e6;border-radius:10px;padding:16px}
+.post #practice dl div+div{background:#e7f3eb}
+.post #practice dl div+div dt{color:#155740}
+.post #practice dd{margin:.4rem 0 0;line-height:1.55;font-size:1rem}
+.post #practice figure{margin:1.4rem 0}
+.post #practice img{display:block;width:100%;height:auto;border-radius:7px;outline:1px solid #d5ded8}
+.post #practice figcaption{font-size:.92rem;line-height:1.55;margin:.65rem 0;color:#42564c}
+.post #practice a,.post .practice-link a{color:#13533f;text-underline-offset:3px}
+.post #practice a[download]{background:#174d3c;color:white;border-radius:8px;padding:.68rem 1rem;text-decoration:none;font-weight:700}
+.post #practice a[download]:hover{background:#0b3427}
+.post #practice code{white-space:normal;overflow-wrap:anywhere}
+.post .practice-link{margin:1rem 0 0;font-size:.95rem}
+.post #practice .practice-cells{padding:.85rem 1rem;background:#f4f5f0;border-radius:10px}
+.post #practice summary{cursor:pointer;font-weight:700;color:#174d3c}
+.post #practice textarea{display:block;box-sizing:border-box;width:100%;font:14px/1.55 monospace;white-space:pre;overflow:auto;min-height:7rem;margin:.65rem 0;padding:.6rem}
+.post #practice button{background:#174d3c;color:#fff;padding:.65rem 1rem;border:0;border-radius:8px;cursor:pointer;font-weight:700}
+.post #practice button[hidden]{display:none}
+.post #practice [role=status]{font-size:.93rem}
