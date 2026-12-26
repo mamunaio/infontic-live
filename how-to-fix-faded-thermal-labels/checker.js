@@ -5,9 +5,16 @@ const questions={
  method:['Which supplies are loaded?',{'Direct thermal roll':'roll','Labels plus transfer ribbon':'ribbon','Not sure':'identify'}],
  roll:['Does the same defect appear on known compatible stock?',{'Yes, on both rolls':'speed','No, only on the new roll':'media','I have not compared':'media'}],
  stripe:['Does the defect stay in one place on the printer report?',{'Yes, a narrow line':'line','Yes, one side is lighter':'edge','No, only in my artwork':'file','I have not checked':'test'}],
- later:['What changed after printing?',{'Background turned darker':'exposure','Image rubs away':'rub','Not sure yet':'pair'}]
+ where:['Where does the label spend most of its time?',{'Sunny window or hot vehicle':'shade','Fridge or damp area':'moisture','Inside a sleeve or under tape':'contact','On a frequently handled bin':'rub','Dry indoor shelf or unsure':'pair'}],
+ control:['Which copy lost contrast?',{'Only the exposed copy':'where','Both copies':'stock','Neither copy yet':'stable','Only the protected copy':'pair'}],
+ later:['What changed after printing?',{'Background turned darker':'exposure','Text gets lighter':'where','Image rubs away':'rub','Patch under a cover or spill':'contact','I compared two samples':'control','Not sure yet':'pair'}]
 }
 const results={
+ shade:['Move the staging area','Keep parcels away from windows and heat sources. Leave darkness unchanged.','Compare a shaded sample with the original at pickup.','If the shaded copy holds up, ask for stock rated for the expected light and temperature.'],
+ moisture:['Check the face and adhesive separately','Keep an unused label dry. Inspect a second one after normal refrigerated handling.','Check for loss of contrast, surface damage and lifting corners separately.','Ask for media rated for condensation and the temperature at application.'],
+ contact:['Isolate surface contact','Check if the changed area follows the edge of a sleeve, tape or oily patch.','Compare a clean control with a copy in the usual packaging for the same period.','If only the covered area changes, test a supplier-approved alternative and scan through it.'],
+ stock:['Check the roll and storage history','Confirm both samples were sharp when printed. Check how the unused roll was stored.','Repeat with a compatible roll from a different lot at the same settings.','If both lots fade in protected storage, share the dates and samples with your supplier.'],
+ stable:['Repeat at the real handling interval','Keep the two samples marked and dated.','Scan again when the problem normally appears and after routine handling.','If the code stays sharp but misreads, check dimensions and scanner compatibility.'],
  file:['Check the source and driver','Compare the original PDF with a second viewer. Check for gray artwork, scaling and saved darkness overrides.','Print the same page at actual size.','If only one application prints pale, compare its preset with the working one.'],
  test:['Print an internal quality report','Find the test procedure for your exact printer model. A plain feed is not a print test.','Compare the report with your file on the same roll.','Go back and choose the report result.'],
  ribbon:['Match the transfer ribbon','Check the ribbon path and confirm compatibility with the label face.','Compare a known matched ribbon and stock pair.','If both are pale, run the model’s quality report before changing darkness.'],
@@ -50,6 +57,12 @@ function render(focus=true){
  const p=document.createElement('p'),b=document.createElement('strong')
  b.textContent=['Try this. ','Verify. ','Next. '][i];p.append(b,line);node.append(p)
  })
+ }
+ if(history.some(x=>x.key==='later')){
+  const link=document.createElement('a')
+  link.href='#test-pair'
+  link.textContent='See the two-label test and example'
+  node.append(link)
  }
  if(focus)heading.focus()
 }
