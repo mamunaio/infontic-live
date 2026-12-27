@@ -354,6 +354,10 @@ const pages=[
   "/how-to-fix-barcode-scanning-problems/"
  ],
  [
+  "How to Create an Invoice for Small Business",
+  "/how-to-create-an-invoice-for-small-business/"
+ ],
+ [
   "How to Create an Order Form for Small Business · Printable Order Form Maker",
   "/how-to-create-an-order-form-for-small-business/"
  ],

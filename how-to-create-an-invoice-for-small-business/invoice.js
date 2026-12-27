@@ -1,0 +1,211 @@
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim()
+const preview=$('preview'),money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+let logo=null,revision=0,busy=false,loading=false
+const check=(test,msg)=>{if(!test)throw Error(msg)}
+function value(s,label,limit=99999999){
+ check(/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s),label+' needs a nonnegative number with up to two decimals.')
+ const [a,b='']=s.split('.'),n=Number(a)*100+Number(b.padEnd(2,'0'))
+ check(n<=limit,label+' cannot exceed '+money(limit)+'.')
+ return n
+}
+function add(data=['','1','']){
+ const row=document.createElement('div')
+ row.className='item'
+ row.innerHTML='<div class="row"><strong></strong><button>Remove</button></div><label>Description<input maxlength="95"></label><div class="pair"><label>Quantity<input inputmode="decimal" maxlength="8"></label><label>Unit price<input inputmode="decimal" maxlength="9"></label></div>'
+ row.querySelectorAll('input').forEach((el,i)=>el.value=data[i])
+ row.querySelector('button').onclick=()=>{row.remove();render()}
+ $('items').append(row)
+}
+function calculate(){
+ const rows=[...$('items').children]
+ $('add').disabled=rows.length>=50
+ rows.forEach((el,i)=>{
+  el.querySelector('strong').textContent='Item '+(i+1)
+  el.querySelector('button').disabled=rows.length===1
+ })
+ const items=rows.map((el,i)=>{
+  const [name,qty,price]=[...el.querySelectorAll('input')].map(x=>x.value.trim())
+  const q=value(qty,'Item '+(i+1)+' quantity',999999)
+  check(q>0,'Enter a quantity above zero for item '+(i+1)+'.')
+  const rate=value(price||'0','Item '+(i+1)+' price')
+  return {name,qty:q/100,rate,total:Math.round(q*rate/100),complete:!!(name&&price)}
+ })
+ const subtotal=items.reduce((sum,r)=>sum+r.total,0)
+ const adjustment=(id,label,limit)=>{
+  check(!$(id).validity.badInput,'Check '+label+'.')
+  return value(v(id)||'0',label,limit)
+ }
+ const percent=v('mode')==='Percent'
+ const d=adjustment('discount','Discount',percent?10000:subtotal)
+ const discount=percent?Math.round(subtotal*d/10000):d
+ const shipping=adjustment('shipping','Shipping')
+ const rate=adjustment('tax','Tax rate',10000)
+ const tax=Math.round((subtotal-discount+($('taxShip').checked?shipping:0))*rate/10000)
+ const total=subtotal-discount+tax+shipping
+ const paid=adjustment('paid','Amount paid',99999999999999)
+ check(paid<=total,'Payment exceeds the invoice total of '+money(total)+'. Check the payment or item prices.')
+ const due=total-paid,status=due===0?'Paid':paid?'Partially paid':'Unpaid'
+ const currency=v('currency')
+ const sums=[['Subtotal',subtotal],['Discount'+(percent?' ('+(d/100)+'%)':''),-discount],['Shipping',shipping],['Tax ('+(rate/100)+'%)',tax],['Total',total],['Paid',paid],['Balance due',due]]
+ const pages=Math.ceil(items.length/7)
+ const error=!v('business')||!v('buyer')||!v('ref')?'Add business name, customer name and invoice number.':
+ !v('date')||!v('due')||v('date')>v('due')?'Enter both dates. The due date must be on or after the issue date.':
+ items.some(x=>!x.complete)?'Complete the description and price for every item.':''
+ return {items,sums,pages,currency,status,total,due,error}
+}
+function draw(model,index,c){
+ const {items,sums,pages,currency,status}=model
+ const [w,h]=v('paper')==='A4'?[595.276,841.89]:[612,792]
+ c.width=Math.round(w*3);c.height=Math.round(h*3)
+ const g=c.getContext('2d');g.scale(c.width/w,c.height/h)
+ const ink='#192932',muted='#445863',accent=v('color'),font=v('font'),theme=v('theme')
+ const rgb=accent.match(/\w\w/g).map(n=>parseInt(n,16))
+ const dark=rgb.reduce((s,x,i)=>s+x*[.299,.587,.114][i],0)>145?ink:accent
+ const contrast=dark===ink?ink:'#fff'
+ const m=38,r=w-m
+ function box(x,y,b,a,col){g.fillStyle=col;g.fillRect(x,y,b,a)}
+ function set(size,bold){g.font=(bold?'bold ':'')+size+'px "'+font+'",sans-serif'}
+ function text(t,x,y,width,size=11,col=ink,bold=false,right=false){
+  t=String(t);set(size,bold)
+  while(g.measureText(t).width>width&&size>8){size-=.5;set(size,bold)}
+  check(g.measureText(t).width<=width,'Text too wide on page '+(index+1)+'. Shorten “'+t.slice(0,20)+'…” or change font.')
+  g.textAlign=right?'right':'left';g.fillStyle=col;g.fillText(t,x,y)
+ }
+ function block(t,x,y,width,lines,size=10){
+  if(!t)return
+  const result=[]
+  set(size,false)
+  for(const part of t.split(/\r?\n/)){
+   let line=''
+   for(const word of part.trim().split(/\s+/)){
+    const next=line?line+' '+word:word
+    if(line&&g.measureText(next).width>width){result.push(line);line=word}
+    else line=next
+   }
+   result.push(line)
+  }
+  check(result.length<=lines,'Shorten the block starting “'+t.slice(0,18)+'…” to '+lines+' lines.')
+  result.forEach((line,i)=>text(line,x,y+i*(size+4),width,size,muted))
+ }
+ box(0,0,w,h,'white')
+ const banner=theme==='Banner',studio=theme==='Studio',ledger=theme==='Ledger',mini=theme==='Minimal'
+ if(banner)box(0,0,w,108,accent)
+ else if(studio){box(0,0,14,h,accent);box(24,20,w-48,84,accent+'18')}
+ else if(ledger){box(m,26,r-m,2,accent);box(m,102,r-m,2,accent)}
+ else if(!mini)box(0,0,w,9,accent)
+ const mark=banner?contrast:dark
+ let start=m
+ if(logo){
+  const scale=Math.min(74/logo.width,52/logo.height)
+  box(m,36,82,60,'white')
+  g.drawImage(logo,m+41-logo.width*scale/2,66-logo.height*scale/2,logo.width*scale,logo.height*scale)
+  start+=92
+ }
+ text(mini?'Invoice':'INVOICE',start,60,w-2*m-185-(start-m),mini?24:30,mark,!mini)
+ text(v('ref')||'Draft',start,84,w-2*m-185-(start-m),12,mark,true)
+ text('Issued  '+(v('date')||'—'),r,50,178,11,mark,false,true)
+ text('Due  '+(v('due')||'—'),r,67,178,11,mark,true,true)
+ text(status.toUpperCase()+'  /  '+currency,r,87,178,10,mark,true,true)
+ const span=(w-2*m-20)/2
+ for(const [i,label,name,detail] of [[0,'FROM','business','shop'],[1,'BILL TO','buyer','contact']]){
+  const x=m+i*(span+20)
+  text(label,x,132,span,9,dark,true)
+  text(v(name)||'—',x,151,span,13,ink,true)
+  block(v(detail),x,168,span,5)
+ }
+ const filled=!mini&&!ledger
+ if(filled)box(m,239,r-m,26,accent)
+ else box(m,264,r-m,1,accent)
+ const desc=w-2*m-271
+ for(const [t,x,width,right] of [['DESCRIPTION',m+7,desc,false],['QTY',r-196,50,true],['RATE',r-113,76,true],['AMOUNT',r-6,103,true]])
+  text(t,x,256,width,9,filled?contrast:dark,true,right)
+ items.slice(index*7,index*7+7).forEach((row,i)=>{
+  const y=265+i*34
+  if((ledger||studio)&&i%2===0)box(m,y,r-m,34,accent+'10')
+  block(row.name||'—',m+7,y+13,desc,2,9.5)
+  text(row.qty,r-196,y+20,50,10,ink,false,true)
+  text(money(row.rate),r-113,y+20,76,10,ink,false,true)
+  text(money(row.total),r-6,y+20,103,10,ink,true,true)
+  box(m,y+33,r-m,.6,'#cdd8d4')
+ })
+ if(index===pages-1){
+  if(v('notes')){text('PAYMENT & NOTES',m,533,200,10,dark,true);block(v('notes'),m,554,w-2*m-264,10)}
+  sums.forEach(([label,n],i)=>{
+   const y=534+26*i,final=i===6
+   if(final)box(r-246,y-18,246,29,accent)
+   const col=final?contrast:ink
+   text(label,r-239,y,110,10,col,final||i===4)
+   text((final?currency+' ':'')+money(n||0),r-6,y,121,11,col,final||i===4,true)
+  })
+ }else text('Continued on the next page. Totals appear on the final page.',m,540,w-2*m,10,muted)
+ box(m,h-53,r-m,1,accent)
+ text(v('ref')||'Draft',m,h-32,300,9,muted)
+ text('Page '+(index+1)+' of '+pages,r,h-32,150,9,muted,false,true)
+ return [w,h]
+}
+function message(t){$('message').textContent=t}
+function render(){
+ $('download').disabled=true;$('totals').textContent=''
+ try{
+  const data=calculate()
+  const i=Math.min(Number(v('page')),data.pages-1)
+  $('page').replaceChildren(...Array.from({length:data.pages},(_,j)=>new Option('Page '+(j+1)+' of '+data.pages,j)))
+  $('page').value=i
+  draw(data,i,preview)
+  $('totals').textContent=data.error?'Draft · '+data.currency+' '+money(data.total):data.status+' · '+data.currency+' '+money(data.total)+' total\nBalance due  '+data.currency+' '+money(data.due)
+  message(data.error|| (loading?'Reading logo…':''))
+  $('download').disabled=!!data.error||busy||loading
+ }catch(e){preview.width=preview.width;message(e.message)}
+}
+function reset(sample){
+ revision++;logo=null;loading=false;$('logo').value='';$('logoInfo').textContent='';$('removeLogo').hidden=true
+ const now=new Date(),date=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ const defaults={business:'',shop:'',buyer:'',contact:'',ref:'',date,due:date,notes:'',mode:'Percent',discount:0,paid:0,tax:0,shipping:0,currency:'USD',theme:'Classic',color:'#225743',font:'Arial',paper:'US Letter'}
+ if(sample)Object.assign(defaults,{business:'Cedar Studio',shop:'42 Example Ave\nAustin TX 78701\norders@example.com',buyer:'Maple Candle Co.',contact:'18 Sample St\nBoston MA 02108',ref:'INV-1042',date:'2027-01-05',due:'2027-01-19',discount:10,tax:8,shipping:6,paid:50,notes:'Order SO-218\nPlease use INV-1042 as your transfer reference. Thank you.'})
+ for(const [id,val] of Object.entries(defaults))$(id).value=val
+ $('taxShip').checked=false;$('items').replaceChildren()
+ if(sample){add(['Printed jar labels','200','0.35']);add(['Artwork preparation (hours)','1.5','40'])}else add()
+ render()
+}
+$('generator').oninput=e=>{if(e.target.id!=='logo')render()}
+$('add').onclick=()=>{if($('items').children.length>=50)return;add();render();$('page').selectedIndex=$('page').options.length-1;render();$('items').lastChild.querySelector('input').focus()}
+$('sample').onclick=()=>{if((!v('business')&&!v('buyer')&&!v('ref')&&!logo&&![...$('items').querySelectorAll('input')].some((x,i)=>i%3!==1&&x.value))||confirm('Replace this draft with the sample?'))reset(true)}
+$('clear').onclick=()=>{if(confirm('Clear the invoice and logo? Save a PDF first if needed.'))reset(false)}
+$('removeLogo').onclick=()=>{revision++;loading=false;logo=null;$('logoInfo').textContent='';$('removeLogo').hidden=true;render()}
+$('logo').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ e.target.value='';const id=++revision;loading=true;$('logoInfo').textContent='';render()
+ try{
+  check(['image/png','image/jpeg'].includes(file.type)&&file.size<=3*1024*1024,'Choose a PNG or JPG up to 3 MB.')
+  const bitmap=await createImageBitmap(file)
+  if(id!==revision){bitmap.close();return}
+  logo=bitmap;$('removeLogo').hidden=false
+ }catch(err){if(id===revision)$('logoInfo').textContent='Could not load logo. Choose a valid PNG or JPG up to 3 MB.'}
+ finally{if(id===revision){loading=false;render()}}
+}
+$('download').onclick=async()=>{
+ if(busy||loading)return
+ busy=true
+ const controls=[...$('generator').querySelectorAll('input,select,textarea,button')].filter(el=>!el.disabled)
+ controls.forEach(el=>el.disabled=true)
+ try{
+  const model=calculate();check(!model.error,model.error)
+  const doc=await window.PBCode.PDFDocument.create(),canvas=document.createElement('canvas')
+  for(let i=0;i<model.pages;i++){
+   const size=draw(model,i,canvas)
+   const png=await new Promise(done=>canvas.toBlob(done,'image/png'))
+   const img=await doc.embedPng(await png.arrayBuffer())
+   doc.addPage(size).drawImage(img,{x:0,y:0,width:size[0],height:size[1]})
+  }
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}))
+  a.download='invoice-'+v('ref').replace(/[^a-z0-9_-]/gi,'-')+'.pdf';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  message('PDF prepared. Review all pages before sharing.')
+ }catch(e){message(e.message||'Unable to create the PDF.')}
+ finally{busy=false;controls.forEach(el=>el.disabled=false)}
+}
+reset(false)
+})()
