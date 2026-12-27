@@ -1,0 +1,19 @@
+#season{border-radius:20px;background:#154534;color:#fff;padding:24px;margin:20px 0}
+#tallies{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:clamp(16px,2vw,22px)}
+#bar{width:100%;accent-color:#eac47f;height:14px;margin:14px 0}
+#time{align-self:center;font-weight:bold}
+#directory #season .hint{color:#e0efdf;margin:0}
+#contacts .person{border-left:4px solid #a14d40}
+#contacts .person select{font-size:14px;min-height:34px;padding:6px}
+#contacts .person strong{display:inline-block}
+#labelPreview{white-space:pre-line;background:white;padding:14px;border:1px dashed #95a899;border-radius:10px}
+#budget,#warning{color:#793426;font-weight:600}
+#printList{display:none}
+@media(max-width:680px){#tallies{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ body>*:not(main),#directory>*:not(#printList),main>*:not(#directory){display:none!important}
+ body,main,#directory{display:block!important;margin:0!important;padding:0!important;background:white!important;width:auto!important}
+ #printList{display:block!important;color:#111;font:11pt/1.5 Arial}
+ #printList div{padding:10pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+}
+@page{margin:15mm}

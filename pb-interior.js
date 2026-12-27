@@ -210,6 +210,10 @@ const pages=[
   "/excel-tools/"
  ],
  [
+  "How to Create a Christmas Card Address List",
+  "/how-to-create-a-christmas-card-address-list/"
+ ],
+ [
   "Free Google Sheets Mailing List Template",
   "/google-sheets-mailing-list-template/"
  ],
