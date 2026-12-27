@@ -147,11 +147,13 @@ function draw(model,index,c){
 }
 function message(t){$('message').textContent=t}
 const excel=$('xlsx')
+const sheets=window.setupInvoiceSheets?.({$,v,add,render,calculate,value,check})
 const sheetPreview=$('sheetPreview')
 if(sheetPreview)sheetPreview.ontoggle=render
 function render(){
  if(sheetPreview)$('sheetGrid').replaceChildren()
  if(excel)excel.disabled=true
+ if(sheets)sheets.copy.disabled=true
  $('download').disabled=true;$('totals').textContent=''
  try{
   const data=calculate()
@@ -164,6 +166,7 @@ function render(){
   message(data.error|| (loading?'Reading logo…':''))
   $('download').disabled=!!data.error||busy||loading
   if(excel)excel.disabled=$('download').disabled
+  if(sheets)sheets.copy.disabled=$('download').disabled
  }catch(e){preview.width=preview.width;message(e.message)}
 }
 function reset(sample){
@@ -173,7 +176,8 @@ function reset(sample){
  if(sample)Object.assign(defaults,{business:'Cedar Studio',shop:'42 Example Ave\nAustin TX 78701\norders@example.com',buyer:'Maple Candle Co.',contact:'18 Sample St\nBoston MA 02108',ref:'INV-1042',date:'2027-01-05',due:'2027-01-19',discount:10,tax:8,shipping:6,paid:50,notes:'Order SO-218\nPlease use INV-1042 as your transfer reference. Thank you.'})
  for(const [id,val] of Object.entries(defaults))$(id).value=val
  $('taxShip').checked=false;$('items').replaceChildren()
- if(sample){add(['Printed jar labels','200','0.35']);add(['Artwork preparation (hours)','1.5','40'])}else add()
+ if(sheets)sheets.reset(sample)
+ else if(sample){add(['Printed jar labels','200','0.35']);add(['Artwork preparation (hours)','1.5','40'])}else add()
  render()
 }
 $('generator').oninput=e=>{if(e.target.id!=='logo')render()}

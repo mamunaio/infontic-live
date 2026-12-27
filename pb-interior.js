@@ -354,6 +354,10 @@ const pages=[
   "/how-to-fix-barcode-scanning-problems/"
  ],
  [
+  "How to Create an Invoice in Google Sheets",
+  "/how-to-create-an-invoice-in-google-sheets/"
+ ],
+ [
   "How to Create an Invoice in Excel",
   "/how-to-create-an-invoice-in-excel/"
  ],
