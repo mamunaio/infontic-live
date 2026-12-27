@@ -1,0 +1,8 @@
+#generator textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;padding:10px;border:1px solid #9fb4a6;border-radius:9px;margin:6px 0;font:16px/1.45 Arial;color:#173f32}
+#generator [hidden]{display:none}
+#preview{display:block;width:100%;height:auto;box-shadow:0 4px 16px #16382426;background:#fff}
+#status{font-weight:600;font-size:15px}
+#status.problem{color:#872a18}
+#directory .buttons a.solid{color:#fff}
+#generator textarea:focus-visible{outline:2px solid #b66c20}
+#generator .tint{align-self:start}

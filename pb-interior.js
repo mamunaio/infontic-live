@@ -214,6 +214,10 @@ const pages=[
   "/how-to-create-a-christmas-card-address-list/"
  ],
  [
+  "How to Print Envelope Addresses at Home",
+  "/how-to-print-envelope-addresses-at-home/"
+ ],
+ [
   "How to Format US Mailing Addresses",
   "/how-to-format-us-mailing-addresses/"
  ],
