@@ -3,12 +3,54 @@
 const $=id=>document.getElementById(id),val=id=>$(id).value;
 let image,job,page=0;
 const fail=s=>{throw Error(s)};
+function layout(d){
+ const [w,h]=$('paper').selectedIndex?[210/25.4,297/25.4]:[8.5,11];
+ // The last circle needs no trailing gap.
+ const count=length=>Math.floor((length-.5+.125+1e-8)/(d+.125));
+ const cols=count(w),rows=count(h);
+ return {w,h,cols,rows,cap:cols*rows};
+}
+const choices=[1,1.5,2,2.5,3].map(d=>{
+ const make=id=>{
+  const b=document.createElement('button');
+  b.type='button';b.textContent=d+'″';
+  b.onclick=()=>{$('diameter').value=d;refresh()};
+  $(id).append(b);return b;
+ };
+ const preset=make('presets'),card=make('compare');
+ const box=document.createElement('span'),canvas=document.createElement('canvas'),info=document.createElement('small');
+ canvas.width=canvas.height=d*100;canvas.style.width=(d/3*100)+'%';
+ canvas.setAttribute('aria-hidden','true');box.append(canvas);card.prepend(box);card.append(info);
+ return {d,preset,card,canvas,info};
+});
+function plan(){
+ const d=$('diameter').valueAsNumber,q=$('qty').valueAsNumber,paper=val('paper');
+ const valid=d>=1&&d<=5&&Math.abs(d*100-Math.round(d*100))<1e-6;
+ $('fill').disabled=!valid;
+ $('stock').textContent=paper+' · '+(job?'Preview uses the same artwork at each diameter. Select a size to recheck text and image detail.':'Set up your design above to see the artwork.');
+ for(const item of choices){
+  const {preset,card,canvas,info}=item;
+  for(const b of [preset,card])b.setAttribute('aria-pressed',String(d===item.d));
+  info.textContent=item.d*300+' px · '+layout(item.d).cap+' per sheet';
+  const g=canvas.getContext('2d');g.clearRect(0,0,canvas.width,canvas.height);
+  if(job)g.drawImage(job.c,0,0,canvas.width,canvas.height);
+  else {g.beginPath();g.arc(canvas.width/2,canvas.height/2,canvas.width/2-2,0,Math.PI*2);g.strokeStyle='#729984';g.lineWidth=3;g.stroke()}
+ }
+ if(!valid){$('plan').textContent='Enter a valid diameter.';return}
+ const {cols,rows,cap}=layout(d);
+ let msg=paper+' · '+cols+' across × '+rows+' down = '+cap+' per sheet.';
+ if(Number.isInteger(q)&&q>0&&q<=120){
+  const pages=Math.ceil(q/cap);
+  msg+=' '+pages+' sheet'+(pages===1?'':'s')+' · '+((q-1)%cap+1)+' on the last · '+(pages*cap-q)+' unused spots.';
+ }
+ $('plan').textContent=msg;
+}
+$('fill').onclick=()=>{$('qty').value=layout($('diameter').valueAsNumber).cap;refresh()};
 function build(){
  const d=$('diameter').valueAsNumber,q=$('qty').valueAsNumber;
  if(!(d>=1&&d<=5&&Math.abs(d*100-Math.round(d*100))<1e-6))fail('Choose a diameter from 1 to 5 inches with up to two decimals.');
  if(!Number.isInteger(q)||q<1||q>120)fail('Enter 1–120 whole copies.');
- const [w,h]=$('paper').selectedIndex?[210/25.4,297/25.4]:[8.5,11];
- const cols=Math.floor((w-.375+1e-8)/(d+.125)),rows=Math.floor((h-.375+1e-8)/(d+.125)),cap=cols*rows;
+ const {w,h,cols,cap}=layout(d);
  const n=Math.round(d*300),c=document.createElement('canvas');c.width=c.height=n;
  const g=c.getContext('2d'),ink=val('ink'),bg=val('paperColor'),style=$('style').selectedIndex,warnings=[];
  g.translate(n/2,n/2);g.scale(n/1000,n/1000);
@@ -111,7 +153,7 @@ function refresh(){
   $('summary').textContent=d+' in · '+n+' × '+n+' px · '+cap+' per sheet · '+pages+' PDF '+(pages===1?'page':'pages');
   $('warning').textContent=[...new Set(warnings)].join(' ');sheet();
  }catch(e){job=null;$('error').textContent=e.message}
- $('valid').hidden=!job;$('error').hidden=!!job;
+ plan();$('valid').hidden=!job;$('error').hidden=!!job;
 }
 function clearImage(){
  image?.close();image=null;$('file').value='';
@@ -125,7 +167,7 @@ $('file').onchange=async e=>{
   const bitmap=await createImageBitmap(file).catch(()=>fail('Unable to open the image. Try another PNG or JPG.'));
   if(bitmap.width*bitmap.height>24000000){bitmap.close();fail('Choose an image up to 24 megapixels.')}
   image=bitmap;refresh();
- }catch(e){job=null;$('valid').hidden=true;$('error').hidden=false;$('error').textContent=e.message}
+ }catch(e){job=null;plan();$('valid').hidden=true;$('error').hidden=false;$('error').textContent=e.message}
  finally{$('work').inert=false}
 };
 $('settings').oninput=e=>{if(e.target.id!=='file')refresh()};
