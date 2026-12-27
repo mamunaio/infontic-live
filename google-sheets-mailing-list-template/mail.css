@@ -1,0 +1,9 @@
+#generator textarea{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid #9fb4a6;font:15px/1.5 monospace;resize:vertical;margin-top:5px}
+#generator .person{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#contacts .person label{margin:0 0 5px;cursor:pointer}
+#preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;max-height:265px;overflow:auto}
+#preview .labelSample{white-space:pre-line;background:white;padding:12px;border-radius:8px;line-height:1.35;font:14px/1.35 Arial,sans-serif;align-content:center;border:1px solid #b8c7b9}
+#preview .stock5167{font-size:12px;padding:7px}
+#preview .stock5162{min-height:95px}
+#preview .stock5161{min-height:72px}
+#directory .buttons a.solid{color:white}

@@ -210,6 +210,10 @@ const pages=[
   "/excel-tools/"
  ],
  [
+  "Free Google Sheets Mailing List Template",
+  "/google-sheets-mailing-list-template/"
+ ],
+ [
   "Free Google Sheets Address Book Template",
   "/google-sheets-address-book-template/"
  ],
