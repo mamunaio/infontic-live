@@ -1,0 +1,23 @@
+#season{border-radius:20px;background:#154534;color:#fff;padding:24px;margin:20px 0}
+#tallies{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:clamp(16px,2vw,22px)}
+#bar{width:100%;accent-color:#eac47f;height:14px;margin:14px 0}
+#contacts .person{border-left:4px solid #a14d40}
+#contacts .person strong{display:inline-block}
+#labelPreview{white-space:pre-line;background:white;padding:14px;border:1px dashed #95a899;border-radius:10px}
+#warning{color:#793426;font-weight:600}
+#printList{display:none}
+@media(max-width:680px){#tallies{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ body>*:not(main),#directory>*:not(#printList),main>*:not(#directory){display:none!important}
+ body,main,#directory{display:block!important;margin:0!important;padding:0!important;background:white!important;width:auto!important}
+ #printList{display:block!important;color:#111;font:11pt/1.5 Arial}
+ #printList div{padding:10pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+}
+@page{margin:15mm}
+
+#season #totals{margin-top:6px;color:white;font-size:16px}
+#tallies strong{color:white}
+#contacts .person{border-left-color:#95596c}
+#contacts .person div{margin-top:4px}
+#contacts .person strong{margin-right:5px}
+#directory #season{background:#24483c}

@@ -214,6 +214,10 @@ const pages=[
   "/how-to-create-a-christmas-card-address-list/"
  ],
  [
+  "Free Wedding Guest Address Spreadsheet",
+  "/free-wedding-guest-address-spreadsheet/"
+ ],
+ [
   "Free Google Sheets Mailing List Template",
   "/google-sheets-mailing-list-template/"
  ],
