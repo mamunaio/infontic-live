@@ -58,7 +58,7 @@ function duplicates(){
  for(const r of rows){
   const keys=['a'+JSON.stringify(r.slice(0,5).map(normalize))]
   if(r[6])keys.push('e'+normalize(r[6]))
-  const phone=r[5].replace(/\D/g,'')
+  const phone=r[5].replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'')
   if(phone.length>=7)keys.push('p'+phone)
   for(const k of keys){
    if(seen.has(k)){matches.add(r);matches.add(seen.get(k))}
