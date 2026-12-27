@@ -1,0 +1,5 @@
+﻿"Name","Street","City","State","ZIP","Phone","Email","Category"
+"Maya Chen","18 Sample St, Apt 4B","Boston","MA","02108","617-555-0102","maya@example.com","Family"
+"Alex Chen","18 Sample St, Apt 4B","Boston","MA","02108","","alex@example.com","Family"
+"Noah Patel","PO Box 217","Portland","ME","04101","","noah@example.com","Friends"
+"Cedar Studio","42 Example Ave","Austin","TX","78701","","studio@example.com","Business"

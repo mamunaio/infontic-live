@@ -210,6 +210,10 @@ const pages=[
   "/excel-tools/"
  ],
  [
+  "Free Google Sheets Address Book Template",
+  "/google-sheets-address-book-template/"
+ ],
+ [
   "How to Print Address Labels from Google Sheets",
   "/how-to-print-address-labels-from-google-sheets/"
  ],

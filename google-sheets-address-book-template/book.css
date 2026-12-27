@@ -1,0 +1,36 @@
+#directory{max-width:1110px;margin:40px auto 64px;color:#193f34;overflow-wrap:anywhere}
+#directory .prose{max-width:750px;margin:36px auto;font-size:18px;line-height:1.7}
+#directory h1,#directory h2,#directory h3{font:normal clamp(33px,4vw,48px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:38px 0 15px}
+#directory h1{font-size:clamp(42px,5vw,68px);margin:15px 0}
+#directory h3{font-size:30px;margin:24px 0 12px}
+#directory li{margin-bottom:12px}
+#directory .hint,#directory figcaption{font-size:15px;color:#41594e;line-height:1.55}
+#directory figure{margin:24px 0}
+#directory img{display:block;width:100%;border-radius:14px;margin-bottom:10px}
+#generator{scroll-margin-top:85px;line-height:1.5}
+#generator .desk,#generator .pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+#generator .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#generator .panel{border:1px solid #cbd9ca;border-radius:20px;padding:clamp(14px,2vw,26px);background:#fffef9;min-width:0}
+#generator .panel h3:first-child{margin-top:0}
+#generator .tint{background:#eaf1e8}
+#generator label{display:block;margin:10px 0;font-size:14px;font-weight:600;min-width:0}
+#directory .buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}
+#generator input:not([type=checkbox]),#generator select,#generator button,#directory .buttons a{box-sizing:border-box;display:block;font:inherit;font-size:16px;border-radius:9px;border:1px solid #9fb4a6;padding:10px 12px;background:white;color:#173f32;max-width:100%;min-height:44px}
+#generator label select,#generator input:not([type=checkbox]){width:100%;margin-top:4px;font-weight:400}
+#generator input[type=checkbox]{accent-color:#184433;width:17px;height:17px;vertical-align:middle}
+#generator button,#directory .buttons a{cursor:pointer;font-weight:600;text-decoration:none}
+#directory .buttons .solid{background:#154936;color:white;border-color:#154936}
+#generator button:disabled{opacity:.55;cursor:default}
+#generator button[hidden]{display:none}
+#directory :is(button,a,input,select):focus-visible,#directory .buttons :is(a,button):hover{outline:2px solid #b66c20;outline-offset:2px}
+#contacts{max-height:400px;overflow:auto}
+#contacts .person{padding:14px;background:white;border-radius:10px;border:1px solid #d1dfd3;font-size:15px;margin-bottom:8px}
+#contacts strong{font-size:17px}
+#contacts small,#contacts mark{background:#e6f0e8;color:#234b3c;display:inline-block;margin:0 5px 4px;padding:2px 7px;border-radius:6px}
+#contacts mark{background:#ffe4b6;color:#673b0c}
+#contacts .buttons{margin:8px 0 0}
+#contacts button{min-height:34px;font-size:14px;padding:5px 12px}
+#stats,#notice{font-size:15px;font-weight:bold}
+#notice:not(:empty){padding:12px;background:#fff2d5;color:#694010;border-radius:10px}
+@media(max-width:830px){#generator .desk{grid-template-columns:100%}}
+@media(max-width:440px){#generator .pair{grid-template-columns:100%;gap:0}#directory .prose{font-size:16px}}
