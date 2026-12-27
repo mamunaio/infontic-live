@@ -222,6 +222,10 @@ const pages=[
   "/how-to-format-us-mailing-addresses/"
  ],
  [
+  "How to Create a Customer Contact List in Google Sheets",
+  "/how-to-create-a-customer-contact-list-in-google-sheets/"
+ ],
+ [
   "Free Wedding Guest Address Spreadsheet",
   "/free-wedding-guest-address-spreadsheet/"
  ],

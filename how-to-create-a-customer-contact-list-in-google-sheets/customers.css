@@ -1,0 +1,19 @@
+#contacts .person{border-left:4px solid #a14d40}
+#contacts .person strong{display:inline-block}
+#printList{display:none}
+@media print{
+ body>*:not(main),#directory>*:not(#printList),main>*:not(#directory){display:none!important}
+ body,main,#directory{display:block!important;margin:0!important;padding:0!important;background:white!important;width:auto!important}
+ #printList{display:block!important;color:#111;font:11pt/1.5 Arial}
+ #printList div{padding:10pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+}
+@page{margin:15mm}
+
+
+#counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;background:#174735;padding:20px;border-radius:15px;margin:18px 0}
+#counts strong{color:#fff;font-size:18px}
+#contacts .person{border-left-color:#618b72}
+#contacts .person div{margin-top:5px}
+#directory code{display:block;padding:16px;background:#eaf1e8;white-space:normal;overflow-wrap:anywhere;font-size:15px}
+#contacts .person strong{margin-right:6px}
+#contacts .person .task{font-weight:600}
