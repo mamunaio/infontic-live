@@ -1,0 +1,10 @@
+#directory .sample,#result{white-space:pre-wrap;font:600 16px/1.6 "Courier New",monospace;overflow-wrap:anywhere;color:#192e27}
+#directory .sample{background:#fff;border-left:4px solid #9b5a41;padding:18px;border-radius:5px}
+#generator #units[hidden]{display:none}
+#envelope{background:#fffefa;border:1px solid #cccfbf;box-shadow:0 7px 12px #2a482514;border-radius:6px;padding:16px;min-height:205px;margin:16px 0 24px}
+#result{margin:28px 0 30px 12%}
+#message{font-size:15px;font-weight:600}
+#message.problem{color:#863916}
+#envelope .stamp{width:82px;white-space:nowrap;line-height:50px;border:2px dashed #a67d62;text-align:center;font:bold 12px/50px Georgia;letter-spacing:1px;color:#8a5540;margin-left:auto;background:#faf2de}
+#directory .buttons a.solid{color:white}
+@media(max-width:520px){#result{margin-left:0}#result,#directory .sample{font-size:14px}#envelope{padding:10px}}

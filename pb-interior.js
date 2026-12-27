@@ -214,6 +214,10 @@ const pages=[
   "/how-to-create-a-christmas-card-address-list/"
  ],
  [
+  "How to Format US Mailing Addresses",
+  "/how-to-format-us-mailing-addresses/"
+ ],
+ [
   "Free Wedding Guest Address Spreadsheet",
   "/free-wedding-guest-address-spreadsheet/"
  ],
