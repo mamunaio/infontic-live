@@ -146,7 +146,12 @@ function draw(model,index,c){
  return [w,h]
 }
 function message(t){$('message').textContent=t}
+const excel=$('xlsx')
+const sheetPreview=$('sheetPreview')
+if(sheetPreview)sheetPreview.ontoggle=render
 function render(){
+ if(sheetPreview)$('sheetGrid').replaceChildren()
+ if(excel)excel.disabled=true
  $('download').disabled=true;$('totals').textContent=''
  try{
   const data=calculate()
@@ -154,9 +159,11 @@ function render(){
   $('page').replaceChildren(...Array.from({length:data.pages},(_,j)=>new Option('Page '+(j+1)+' of '+data.pages,j)))
   $('page').value=i
   draw(data,i,preview)
+  if(sheetPreview?.open&&window.previewInvoiceSheet)window.previewInvoiceSheet(data,logo,v)
   $('totals').textContent=data.error?'Draft · '+data.currency+' '+money(data.total):data.status+' · '+data.currency+' '+money(data.total)+' total\nBalance due  '+data.currency+' '+money(data.due)
   message(data.error|| (loading?'Reading logo…':''))
   $('download').disabled=!!data.error||busy||loading
+  if(excel)excel.disabled=$('download').disabled
  }catch(e){preview.width=preview.width;message(e.message)}
 }
 function reset(sample){
@@ -185,13 +192,21 @@ $('logo').onchange=async e=>{
  }catch(err){if(id===revision)$('logoInfo').textContent='Could not load logo. Choose a valid PNG or JPG up to 3 MB.'}
  finally{if(id===revision){loading=false;render()}}
 }
-$('download').onclick=async()=>{
+$('download').onclick=()=>save(false)
+if(excel)excel.onclick=()=>save(true)
+async function save(sheet){
  if(busy||loading)return
  busy=true
  const controls=[...$('generator').querySelectorAll('input,select,textarea,button')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  try{
   const model=calculate();check(!model.error,model.error)
+  if(sheet){
+   check(window.ExcelJS&&window.exportInvoiceSheet,'Excel export did not load. Save your PDF before refreshing.')
+   await window.exportInvoiceSheet(model,logo,v)
+   message('Workbook prepared. Review the blue inputs in Excel.')
+   return
+  }
   const doc=await window.PBCode.PDFDocument.create(),canvas=document.createElement('canvas')
   for(let i=0;i<model.pages;i++){
    const size=draw(model,i,canvas)
@@ -205,7 +220,7 @@ $('download').onclick=async()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   message('PDF prepared. Review all pages before sharing.')
  }catch(e){message(e.message||'Unable to create the PDF.')}
- finally{busy=false;controls.forEach(el=>el.disabled=false)}
+ finally{busy=false;controls.forEach(el=>el.disabled=false);calculate()}
 }
 reset(false)
 })()

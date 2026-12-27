@@ -354,6 +354,10 @@ const pages=[
   "/how-to-fix-barcode-scanning-problems/"
  ],
  [
+  "How to Create an Invoice in Excel",
+  "/how-to-create-an-invoice-in-excel/"
+ ],
+ [
   "How to Create an Invoice for Small Business",
   "/how-to-create-an-invoice-for-small-business/"
  ],
