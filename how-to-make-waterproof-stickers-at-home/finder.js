@@ -19,7 +19,17 @@ const surfaces={
 };
 function update(){
  const [use,surface,printer,stock,material]=inputs.map(choice);
- const outside=$('sun').checked,verified=$('rating').checked;
+ const outside=$('sun').checked,strict=use==='dish'||use==='soak';
+ $('itemRow').hidden=!strict;
+ const missing=[];
+ if(!$('rating').checked)missing.push('finished print');
+ if(!$('bond').checked)missing.push('adhesive on this surface');
+ if(strict&&!$('item').checked)missing.push('container care limits');
+ const verified=!missing.length;
+ for(const b of buttons){
+  const [wet,shape,sun]=projects[b.dataset.job];
+  b.setAttribute('aria-pressed',String(wet===use&&shape===surface&&sun===outside));
+ }
  const [base,need,trial]=uses[use];
  let status='wait',title='Check the product rating',reason='Confirm the finished sticker rating before exposing a sample to water.';
  const mismatch=stock==='craft'||(printer!=='unknown'&&['ink','laser'].includes(stock)&&printer!==stock);
@@ -31,7 +41,9 @@ function update(){
   reason='A top layer can leave paper edges exposed. Choose a rated film instead.';
  }else if(printer==='unknown'||stock==='unknown'||material==='choose'){
   title='What to look for';reason='Confirm the printer, pack and material before printing.';
- }else if(verified){
+ }else if(!verified){
+  reason='Still to confirm — '+missing.join(', ')+'.';
+ }else{
   status='proof';title='Plan a sample within the rating';reason='Based on the rating you confirmed. Follow the exact product instructions and care limits.';
  }
  const light=use==='splash'&&!outside;
@@ -42,18 +54,39 @@ function update(){
  ['Protection',material==='kit'?'Print the base first. Apply its matching overlay as directed after drying.':material==='film'?'Verify the exposed print is rated without laminate. If it requires an overlay, use the specified one.':light?'Check whether the coating alone covers splashes.':'Look for a rated printed film or a matched print-and-laminate kit.'],
  ['Adhesive',surfaces[surface]]
  ];
- const next=status==='stop'?'Resolve the material conflict before printing a sample.':trial+(outside?' Keep a dry indoor reference for later color comparison.':'');
+ const next=status==='wait'?'Keep the sample dry until compatibility and all required ratings are confirmed.':status==='stop'?'Resolve the material conflict before printing a sample.':trial+(outside?' Keep a dry indoor reference for later color comparison.':'');
  $('result').dataset.state=status;$('state').textContent=title;$('reason').textContent=reason;$('next').textContent=next;
  $('details').replaceChildren();
  for(const [key,body] of rows){
   const dt=document.createElement('dt'),dd=document.createElement('dd');
   dt.textContent=key;dd.textContent=body;$('details').append(dt,dd);
  }
+ const advice={
+  none:'Keep a dry reference. Record the product code and maker’s bonding time before the trial.',
+  ink:'Check the print coating, ink and drying interval. Compare a fresh print with a dry control before adding an overlay.',
+  lift:'Check the contact surface and bonding time. Try a smaller rounded sticker on a flatter area with the same adhesive.',
+  fog:'Inspect a dry laminate sample for bubbles. Apply the overlay gradually after the specified drying time.',
+  fade:'Compare with the indoor reference. Check UV coverage for the ink and film as well as the overlay.',
+  clear:'Record the conditions and number of cycles. A single trial cannot establish long-term durability.'
+ }[choice('symptom')];
+ $('advice').textContent=advice;
  $('note').textContent='';
- text=['Paper & Batch — Waterproof sticker material plan',location.origin+location.pathname,'',...inputs.map(id=>$(id).selectedOptions[0].textContent),outside?'Outdoor exposure':'Indoor use',verified?'Rating confirmed by user':'Rating unconfirmed','',title,reason,...rows.map(r=>r.join(' — ')),'',next,'','Stock code:','Bonding time:','Test conditions:','Edge lift:','Color transfer:'].join('\r\n');
+ text=['Paper & Batch — Waterproof sticker material plan',location.origin+location.pathname,'',...inputs.map(id=>$(id).selectedOptions[0].textContent),outside?'Outdoor exposure':'Indoor use',verified?'Ratings confirmed by user':'Unconfirmed — '+missing.join(', '),'',title,reason,...rows.map(r=>r.join(' — ')),'',next,'','Stock code:','Bonding time:','Test conditions:','Observation — '+$('symptom').selectedOptions[0].textContent,advice,'Notes — '+$('notes').value].join('\r\n');
 }
+const projects={cold:['cold','bottle',false],wash:['wash','bottle',false],rain:['splash','plastic',true],dish:['dish','bottle',false]};
+const buttons=document.querySelectorAll('#projects button');
+function changed(){
+ for(const id of ['rating','bond','item'])$(id).checked=false;
+ $('symptom').value='none';$('notes').value='';
+ update();
+}
+for(const b of buttons)b.onclick=()=>{
+ const [wet,shape,sun]=projects[b.dataset.job];
+ $('use').value=wet;$('surface').value=shape;$('sun').checked=sun;
+ changed();
+};
 let text='';
-$('settings').oninput=e=>{if(e.target.id!=='rating')$('rating').checked=false;update()};
+$('settings').oninput=e=>{if(inputs.includes(e.target.id)||e.target.id==='sun')changed();else update()};
 $('settings').onreset=()=>setTimeout(update,0);
 $('settings').onsubmit=e=>e.preventDefault();
 $('download').onclick=()=>{
@@ -61,6 +94,8 @@ $('download').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('note').textContent='Checklist prepared.';
 };
+for(const id of ['symptom','notes'])$(id).oninput=update;
+$('printPlan').onclick=()=>{$('paperPlan').textContent=text;window.print()};
 window.addEventListener('pageshow',update);
 update();
 })();
