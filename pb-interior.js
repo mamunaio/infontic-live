@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Create a Proforma Invoice · Free Proforma Invoice Generator",
+  "/how-to-create-a-proforma-invoice/"
+ ],
+ [
   "How to Create a Price Quote for Small Business · Free Quotation Generator",
   "/how-to-create-a-price-quote-for-small-business/"
  ],
