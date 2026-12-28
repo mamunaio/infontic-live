@@ -366,6 +366,10 @@ const pages=[
   "/how-to-make-a-receipt-for-small-business/"
  ],
  [
+  "How to Make a Delivery Note · Free Delivery Note Maker",
+  "/how-to-make-a-delivery-note/"
+ ],
+ [
   "How to Create a Purchase Order · Free Purchase Order Generator",
   "/how-to-create-a-purchase-order/"
  ],
