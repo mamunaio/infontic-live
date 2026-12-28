@@ -362,6 +362,10 @@ const pages=[
   "/how-to-create-an-invoice-in-excel/"
  ],
  [
+  "How to Make a Receipt for Small Business",
+  "/how-to-make-a-receipt-for-small-business/"
+ ],
+ [
   "How to Create an Invoice for Small Business",
   "/how-to-create-an-invoice-for-small-business/"
  ],
