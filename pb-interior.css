@@ -156,3 +156,5 @@ main[data-pb] .pb2-related h2{font-size:1.8rem}
 .pb2-round .pb2-sheet i{border-radius:50%;background:#f6dec8;border-color:#d5b090}
 .pb2-round .pb2-stamp{background:#21553f}
 .pb2-round .pb2-envelope{text-align:center}
+
+@media(min-width:951px) and (any-hover:hover){#pb2-nav details[open] .pb2-drop::before{content:'';position:absolute;inset:-17px 0 auto;height:17px}}

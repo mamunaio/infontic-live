@@ -714,6 +714,50 @@ const pages=[
   "/contact/"
  ]
 ]
+// Both headers use native details for touch and keyboard navigation.
+function enableMenuHover(nav){
+  if(!nav)return
+  const desktop=matchMedia('(min-width:951px) and (any-hover:hover)')
+  const groups=[...nav.querySelectorAll('details')]
+  for(const group of groups){
+    const trigger=group.querySelector('summary')
+    let timer,openedByHover=false
+    function close(){
+      clearTimeout(timer)
+      openedByHover=false
+      group.open=false
+    }
+    group.addEventListener('pointerenter',event=>{
+      if(event.pointerType!=='mouse'||!desktop.matches)return
+      clearTimeout(timer)
+      if(group.open)return
+      for(const other of groups)if(other!==group)other.open=false
+      openedByHover=true
+      group.open=true
+    })
+    group.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='mouse'||!desktop.matches)return
+      clearTimeout(timer)
+      timer=setTimeout(()=>{
+        if(!group.contains(document.activeElement)||document.activeElement===trigger)close()
+      },220)
+    })
+    // A click immediately after hovering should keep the menu available.
+    trigger.addEventListener('click',event=>{
+      if(event.detail&&openedByHover&&group.open&&desktop.matches)event.preventDefault()
+      openedByHover=false
+    })
+    group.addEventListener('focusout',event=>{
+      if(desktop.matches&&event.relatedTarget&&!group.contains(event.relatedTarget))close()
+    })
+    group.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&group.open)trigger.focus()
+    })
+    group.addEventListener('toggle',()=>{if(!group.open)openedByHover=false})
+    desktop.addEventListener('change',close)
+  }
+}
+enableMenuHover(document.querySelector('#pb2-nav, #nav'))
 // The homepage has a different header but uses the same search index.
 if(document.currentScript?.hasAttribute('data-search-only')){
   window.pbSearchPages=pages

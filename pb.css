@@ -10,3 +10,5 @@ dialog{padding:20px;border:0;border-radius:18px;color:var(--ink);width:min(600px
 @media(max-width:390px){.btn{font-size:13px;padding:0 10px}.benefits{gap:6px;font-size:11px}.sectionhead a .i{display:none}.sectionhead h2{font-size:21px}.cards{gap:10px}.art{height:126px}.art>div{scale:.66}.envelope{width:131px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:760px){.ctas .btn{white-space:nowrap}}@media(max-width:360px){.ctas .btn{padding:0 8px;font-size:12px;gap:4px}.ctas .i{width:15px}}
+
+@media(min-width:951px) and (any-hover:hover){#nav details[open] .drop::before{content:'';position:absolute;inset:-17px 0 auto;height:17px}}
