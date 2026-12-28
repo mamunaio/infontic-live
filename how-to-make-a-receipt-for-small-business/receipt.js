@@ -252,12 +252,8 @@ $('download').onclick=async()=>{
  controls.forEach(el=>el.disabled=true)
  try{
   const pdf=await window.PBCode.PDFDocument.create(),c=document.createElement('canvas')
-  for(const p of pages){
-   paint(c,p)
-   const png=await new Promise(done=>c.toBlob(done))
-   const img=await pdf.embedPng(await png.arrayBuffer())
-   pdf.addPage([p.w,p.h]).drawImage(img,{x:0,y:0,width:p.w,height:p.h})
-  }
+  const append=await window.billingPDF(pdf)
+  for(const p of pages)await append(c,()=>{paint(c,p);return [p.w,p.h]})
   save(new Blob([await pdf.save()],{type:'application/pdf'}),filename()+'.pdf')
  }catch{$('message').textContent='PDF export failed. Save the PNG or try fewer items.'}
  finally{controls.forEach(el=>el.disabled=false)}

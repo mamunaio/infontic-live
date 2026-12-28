@@ -34,7 +34,7 @@
 <p class="hint">Your first upload replaces the samples. Add up to 12 designs, 10 MB each and 40 megapixels combined.</p>
 <p id="status" role="status"></p>
 <div id="thumbs" aria-label="Select a design"></div>
-<div id="edit"><div class="titleline"><strong id="name"></strong><button type="button" id="remove">Remove</button></div>
+<div id="edit"><div class="titleline"><strong id="name"></strong><button type="button" id="remove" aria-label="Remove selected sticker design">Remove</button></div>
 <div class="pair"><label>Shape<select id="shape"><option>Circle</option><option>Square</option><option>Rectangle</option></select></label><label>Copies<input type="number" id="qty" min="1" max="500" step="1"></label></div>
 <div class="pair"><label><span id="dimension">Diameter</span> (in)<input id="width" type="number" min=".25" step="any"></label><label>Height (in)<input id="height" type="number" min=".25" step="any"></label></div>
 <label>Image placement<select id="fit"><option>Fit whole image</option><option>Fill shape and crop edges</option></select></label>
@@ -50,7 +50,7 @@
 <div class="output" id="preview"><h2>Live sheet preview</h2><p id="error" role="alert" hidden></p>
 <div id="valid"><div id="summary" role="status"></div>
 <canvas id="sheet" aria-label="Arranged sticker sheet"></canvas>
-<div class="paging"><button id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button id="next" aria-label="Next sheet">→</button></div>
+<div class="paging"><button type="button" id="prev" aria-label="Previous sheet">←</button><strong id="page"></strong><button type="button" id="next" aria-label="Next sheet">→</button></div>
 <div class="downloads"><button class="primary" id="pdf">Download PDF</button><button id="png">Save PNG</button></div>
 <p id="note" role="status"></p><p class="hint">PDF includes all sheets. PNG saves the sheet in view. Both use a 300 dpi layout. Print the PDF at Actual size.</p></div></div></div>
 <noscript>Enable JavaScript to arrange stickers and download your sheet.</noscript></section>

@@ -9,7 +9,7 @@ function buildInvoiceSheet(model,logo,v){
  const contrast=r*.299+g*.587+b*.114>145?ink:white
  const end=9+Math.max(10,items.length),t=end+1
  const ws=book.addWorksheet('Invoice',{views:[{showGridLines:false}],pageSetup:{
-  paperSize:v('paper')==='A4'?9:1,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:items.length>10?0:1,
+  paperSize:v('paper')==='A4'?9:1,orientation:'portrait',fitToPage:items.length<=10,fitToWidth:1,fitToHeight:1,scale:70,
   printTitlesRow:'1:9',printArea:'A1:E'+(t+7),horizontalCentered:true,
   margins:{left:.3,right:.3,top:.4,bottom:.4,header:.15,footer:.15}
  }})
@@ -85,6 +85,19 @@ function buildInvoiceSheet(model,logo,v){
   const image=book.addImage({base64:canvas.toDataURL(),extension:'png'})
   ws.addImage(image,{tl:{col:0,row:0},br:{nativeCol:0,nativeRow:0,nativeColOff:Math.round(canvas.width*9525/2),nativeRowOff:Math.round(canvas.height*9525/2)},editAs:'oneCell'})
   ws.getCell('A1').alignment={horizontal:'right',vertical:'middle'}
+ }
+ // Excel may ignore manual breaks in Fit To mode. Reserve the full
+ // summary on the last page, accounting for the repeated header.
+ if(items.length>10){
+  let used=0
+  for(let i=10;i<=end;i++){
+   const height=ws.getRow(i).height
+   if(used+height>620){ws.getRow(i-1).addPageBreak();used=0}
+   used+=height
+  }
+  let summary=0
+  for(let i=t;i<=t+7;i++)summary+=ws.getRow(i).height
+  if(used+summary>620)ws.getRow(end).addPageBreak()
  }
  return book
 }

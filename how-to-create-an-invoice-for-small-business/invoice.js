@@ -161,9 +161,24 @@ function draw(model,index,c){
   const x=m+i*(span+20)
   text(label,x,132,span,9,dark,true)
   target=$(name)
-  text(v(name)||'—',x,151,span,13,ink,true)
+  const value=v(name)||'—'
+  set(13,true)
+  let lines=[value],size=13
+  if(g.measureText(value).width>span){
+   const chars=typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter().segment(value),part=>part.segment):Array.from(value)
+   for(size=12;size>=8;size-=.5){
+    set(size,true)
+    const fits=t=>g.measureText(t).width<=span
+    const cuts=chars.map((_,j)=>j).slice(1).sort((a,b)=>Math.abs(a-chars.length/2)-Math.abs(b-chars.length/2))
+    const cut=cuts.find(j=>/\s/.test(chars[j])&&fits(chars.slice(0,j).join(''))&&fits(chars.slice(j).join('').trim()))
+     ||cuts.find(j=>fits(chars.slice(0,j).join(''))&&fits(chars.slice(j).join('')))
+    if(cut){lines=[chars.slice(0,cut).join('').trim(),chars.slice(cut).join('').trim()];break}
+   }
+   check(lines.length===2,'Shorten the name on page '+(index+1)+' to fit two lines.')
+  }
+  lines.forEach((line,j)=>text(line,x,147+j*14,span,size,ink,true))
   target=$(detail)
-  block(v(detail),x,168,span,5)
+  block(v(detail),x,lines.length===2?175:165,span,5)
  }
  const filled=!mini&&!ledger
  if(filled)box(m,239,r-m,26,accent)
@@ -275,12 +290,8 @@ async function save(sheet){
    return
   }
   const doc=await window.PBCode.PDFDocument.create(),canvas=document.createElement('canvas')
-  for(let i=0;i<model.pages;i++){
-   const size=draw(model,i,canvas)
-   const png=await new Promise(done=>canvas.toBlob(done,'image/png'))
-   const img=await doc.embedPng(await png.arrayBuffer())
-   doc.addPage(size).drawImage(img,{x:0,y:0,width:size[0],height:size[1]})
-  }
+  const append=await window.billingPDF(doc)
+  for(let i=0;i<model.pages;i++)await append(canvas,()=>draw(model,i,canvas))
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}))
   a.download='invoice-'+v('ref').replace(/[^a-z0-9_-]/gi,'-')+'.pdf';a.click()

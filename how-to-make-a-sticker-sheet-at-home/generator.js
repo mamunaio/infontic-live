@@ -40,7 +40,7 @@ function select(i){
   const btn=document.createElement('button'),c=canvas(96,96),s=96/Math.max(d.image.width,d.image.height);
   const w=d.image.width*s,h=d.image.height*s;
   c.getContext('2d').drawImage(d.image,(96-w)/2,(96-h)/2,w,h);
-  btn.type='button';btn.setAttribute('aria-label','Edit '+d.name);btn.setAttribute('aria-pressed',String(i===k));btn.append(c);
+  c.setAttribute('aria-hidden','true');btn.type='button';btn.title='Edit '+d.name;btn.setAttribute('aria-label','Edit '+d.name+' ('+(k+1)+' of '+items.length+')');btn.setAttribute('aria-pressed',String(i===k));btn.append(c);
   btn.onclick=()=>{select(k);$('thumbs').children[k].focus()};return btn;
  }));
  $('edit').hidden=!items.length;
