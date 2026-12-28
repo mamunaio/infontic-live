@@ -820,10 +820,13 @@ document.addEventListener('keydown',e=>{
 const clean=text=>text.toLowerCase().replaceAll('×','x').replace(/[^a-z0-9]+/g,' ').trim()
 function show(){
   results.replaceChildren()
-  const terms=clean(query.value).split(' ')
-  for(const [title,url] of pages){
+  const terms=clean(query.value).split(' '),seen=new Set()
+  // Text with no letters or digits we index (for example Bengali) has no matches.
+  const blank=query.value.trim()&&!terms[0]
+  for(const [title,url] of blank?[]:pages){
     const haystack=clean(title+' '+url)
-    if(!terms.every(term=>haystack.includes(term))) continue
+    if(seen.has(url)||!terms.every(term=>haystack.includes(term))) continue
+    seen.add(url)
     const a=document.createElement('a')
     a.href=url;a.textContent=title
     results.append(a)

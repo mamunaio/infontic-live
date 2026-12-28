@@ -33,7 +33,7 @@ footer{border-top:1px solid var(--line)}
 
 .proof>div{position:absolute;text-align:center;box-shadow:0 10px 22px #3b342222}
 .label{top:15%;left:8%;width:62%;height:65%;display:grid;align-content:center;gap:9px;background:#fff7e4;outline:1px solid #917648;outline-offset:-10px;transform:rotate(-8deg)}
-.label strong,.seal{font:normal clamp(33px,4vw,54px)/1 "Instrument Serif",Georgia,serif;color:#24483a}
+.label strong,.seal{font:normal clamp(33px,4vw,54px)/1 PBDisplay,Georgia,serif;color:#24483a}
 .label small{font-size:11px;letter-spacing:.17em}
 .seal{width:36%;aspect-ratio:1;bottom:9%;right:6%;display:grid;place-items:center;background:#994437;color:white;border-radius:50%;transform:rotate(11deg);outline:1px solid #ffebd5;outline-offset:-8px;font-size:clamp(28px,3.5vw,47px);font-style:italic}
 .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}.links a{color:var(--green)}#directory{scroll-margin-top:96px}

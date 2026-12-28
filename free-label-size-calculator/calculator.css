@@ -15,7 +15,7 @@
 #size-tool :focus-visible{outline:3px solid #ae6725;outline-offset:3px}
 #size-tool .results{background:#e8efe1;text-align:center}
 #mode{font-weight:600;color:#385843;font-size:14px}
-#capacity{font:2.15rem/1.15 "Instrument Serif",Georgia,serif;margin:6px 0}
+#capacity{font:2.15rem/1.15 PBDisplay,Georgia,serif;margin:6px 0}
 #pages,#layout{font-size:14px}
 #pages{font-weight:600}
 #size-tool canvas{display:block;width:min(80%,182px);height:auto;margin:14px auto;box-shadow:0 3px 12px #213e2924}

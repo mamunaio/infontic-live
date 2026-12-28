@@ -106,13 +106,14 @@ function calculate(){
  const total=subtotal-discount+tax+shipping
  const currency=v('currency')
  const sums=[['Subtotal',subtotal],['Discount'+(percent?' ('+(d/100)+'%)':''),-discount],['Shipping',shipping],['Tax ('+(rate/100)+'%)',tax],['Order total',total]]
- const pages=Math.ceil(items.length/5)
+ const groups=window.billingPages(items.length,5,10),pages=groups.length
  target=null
  const error=validateFields()
- return {items,sums,pages,currency,total,error}
+ return {items,sums,groups,pages,currency,total,error}
 }
 function draw(model,index,c){
- const {items,sums,pages,currency}=model
+ const {items,sums,groups,pages,currency}=model
+ const [from,to]=groups[index]
  const [w,h]=v('paper')==='A4'?[595.276,841.89]:[612,792]
  c.width=Math.round(w*3);c.height=Math.round(h*3)
  const g=c.getContext('2d');g.scale(c.width/w,c.height/h)
@@ -201,12 +202,12 @@ function draw(model,index,c){
  const desc=w-2*m-271
  for(const [t,x,width,right] of [['ITEM / SKU / UNIT',m+7,desc,false],['QTY',r-196,50,true],['RATE',r-113,76,true],['AMOUNT',r-6,103,true]])
   text(t,x,319,width,9,filled?contrast:dark,true,right)
- items.slice(index*5,index*5+5).forEach((row,i)=>{
+ items.slice(from,to).forEach((row,i)=>{
   const y=328+i*38
   if((ledger||studio)&&i%2===0)box(m,y,r-m,38,accent+'10')
-  target=$('items').children[index*5+i].querySelector('input')
+  target=$('items').children[from+i].querySelector('input')
   block(row.name||'—',m+7,y+10,desc,2,9)
-  target=$('items').children[index*5+i].querySelectorAll('input')[3]
+  target=$('items').children[from+i].querySelectorAll('input')[3]
   text((row.sku?row.sku+' · ':'')+row.detail,m+7,y+34,desc,9,dark,true)
   text(row.qty,r-196,y+20,50,10,ink,false,true)
   text(money(row.rate),r-113,y+20,76,10,ink,false,true)
@@ -231,7 +232,7 @@ function draw(model,index,c){
    text(label,r-239,y,110,10,col,final||i===4)
    text((final?currency+' ':'')+money(n||0),r-6,y,121,11,col,final||i===4,true)
   })
- }else text('Continued on the next page. Totals appear on the final page.',m,540,w-2*m,10,muted)
+ }else text('Continued on the next page. Totals appear on the final page.',m,h-62,w-2*m,10,muted)
  box(m,h-53,r-m,1,accent)
  text(v('ref')||'Draft',m,h-32,r-m-115,9,muted)
  text('Page '+(index+1)+' of '+pages,r,h-32,150,9,muted,false,true)
@@ -303,6 +304,7 @@ $('download').onclick=save
 async function save(){
  if(busy||loading)return
  busy=true
+ const focused=document.activeElement
  const controls=[...$('generator').querySelectorAll('input,select,textarea,button')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  try{
@@ -322,7 +324,7 @@ async function save(){
   }
   message(e.message||'Unable to create the file.')
  }
- finally{busy=false;controls.forEach(el=>el.disabled=false);$('add').disabled=$('items').children.length>=50}
+ finally{busy=false;controls.forEach(el=>el.disabled=false);$('add').disabled=$('items').children.length>=50;if(document.activeElement===document.body)focused?.focus({preventScroll:true})}
 }
 reset(false)
 })()

@@ -41,7 +41,7 @@ function order(){
  const products=rows.map((el,i)=>validate([...el.querySelectorAll('input')].map(v=>v.value.trim()),i+1,price))
  const total=products.reduce((n,r)=>n+r[2],0)
  show('total',products.length+(products.length===1?' line':' lines')+' · '+total+(total===1?' unit':' units'))
- for(const [id,label] of Object.entries({business:'business name',order:'order number',date:'valid order date',customer:'customer name',address:'shipping address'}))check(val(id),'Enter a '+label+'.')
+ for(const [id,label] of Object.entries({business:'business name',order:'order number',date:'valid order date',customer:'customer name',address:'shipping address'}))check(val(id),'Enter '+(id==='order'?'an ':'a ')+label+'.')
  const thermal=$('paper').selectedIndex===2
  const [w,h]=[[612,792],[210*72/25.4,297*72/25.4],[288,432]][$('paper').selectedIndex]
  const style=val('theme'),minimal=style==='Minimal'

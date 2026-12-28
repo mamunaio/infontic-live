@@ -1,3 +1,14 @@
+// Rows per page. Later pages repeat the header, and the last page keeps room for the summary.
+window.billingPages=function(count,last,full){
+ const groups=[]
+ let start=0
+ while(count-start>last){
+  const open=count-start,size=Math.min(full,Math.max(open-last,Math.ceil(open/2)))
+  groups.push([start,start+size]);start+=size
+ }
+ groups.push([start,count])
+ return groups
+}
 // Paint artwork once, then draw selectable text on top in PDF points.
 // Leave scripts requiring shaping (including Bengali) to the browser renderer.
 window.billingPDF=async function(doc){

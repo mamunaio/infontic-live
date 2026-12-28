@@ -248,6 +248,7 @@ $('png').onclick=()=>{
  canvas.toBlob(blob=>{if(blob)save(blob,name);else $('message').textContent='PNG export failed. Try fewer items.'})
 }
 $('download').onclick=async()=>{
+ const focused=document.activeElement
  const controls=[...$('generator').querySelectorAll('input,select,button,textarea')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  try{
@@ -256,7 +257,7 @@ $('download').onclick=async()=>{
   for(const p of pages)await append(c,()=>{paint(c,p);return [p.w,p.h]})
   save(new Blob([await pdf.save()],{type:'application/pdf'}),filename()+'.pdf')
  }catch{$('message').textContent='PDF export failed. Save the PNG or try fewer items.'}
- finally{controls.forEach(el=>el.disabled=false)}
+ finally{controls.forEach(el=>el.disabled=false);if(document.activeElement===document.body)focused?.focus({preventScroll:true})}
 }
 reset(false)
 })()

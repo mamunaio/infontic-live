@@ -10,9 +10,9 @@
 #maker{background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,32px);scroll-margin-top:12px}
 #studio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:26px;align-items:start}
 #maker fieldset{border:0;padding:0 0 20px;margin:0;min-width:0}
-#maker legend{font:1.9rem "Instrument Serif",Georgia,serif;color:var(--green);padding:0}
+#maker legend{font:1.9rem PBDisplay,Georgia,serif;color:var(--green);padding:0}
 #maker label{display:block;font-size:.92rem;font-weight:600;margin:10px 0;min-width:0}
-#maker :is(input,select,button){display:block;font:400 1rem "DM Sans",sans-serif;min-width:0;width:100%;background:white;border:1px solid #9cae9e;border-radius:8px;padding:9px;min-height:44px;color:var(--ink);margin-top:4px}
+#maker :is(input,select,button){display:block;font:400 1rem PBText,sans-serif;min-width:0;width:100%;background:white;border:1px solid #9cae9e;border-radius:8px;padding:9px;min-height:44px;color:var(--ink);margin-top:4px}
 #maker button{cursor:pointer;font-weight:700;color:var(--green)}
 #maker button:hover{border-color:var(--green);background:var(--mint)}
 #maker button[aria-pressed=true],#maker #pdf{background:var(--green);color:white}

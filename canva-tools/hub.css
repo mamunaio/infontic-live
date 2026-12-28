@@ -8,7 +8,7 @@ main.wrap{padding:44px 0 60px}
 .tiny{font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
 #toolbar{margin:36px 0 20px;border-top:1px solid var(--line);padding-top:24px}
 .choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.choices input,.choices button,#empty button{border:1px solid #98aa99;border-radius:24px;min-height:44px;padding:9px 16px;background:#fffefa;color:var(--green);font:600 15px "DM Sans",system-ui}
+.choices input,.choices button,#empty button{border:1px solid #98aa99;border-radius:24px;min-height:44px;padding:9px 16px;background:#fffefa;color:var(--green);font:600 15px PBText,system-ui}
 .choices button,#empty button{cursor:pointer}
 .choices button[aria-pressed=true],#empty button{background:var(--green);color:white}
 .choices button:hover{border-color:#203d31}

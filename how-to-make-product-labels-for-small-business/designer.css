@@ -9,7 +9,7 @@
 #designer{padding:clamp(14px,3vw,32px);border:1px solid var(--line);background:#fffefa;border-radius:22px;scroll-margin-top:10px}
 #studio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:28px;align-items:start}
 #studio fieldset{padding:0 0 14px;margin:0 0 14px;border:0;border-bottom:1px solid var(--line);min-width:0}
-#studio legend{font:30px "Instrument Serif",Georgia,serif;color:var(--green);padding:0}
+#studio legend{font:30px PBDisplay,Georgia,serif;color:var(--green);padding:0}
 .fields label{display:block;font-size:14px;font-weight:600;margin-top:10px;min-width:0}
 .pair,.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #studio :is(input,select,button){font:inherit;font-size:16px;padding:8px 10px;border:1px solid #96a89c;border-radius:8px;background:white;color:var(--ink);width:100%;min-height:45px;min-width:0}

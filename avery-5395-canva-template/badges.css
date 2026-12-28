@@ -32,7 +32,7 @@
 .badge-shortcuts #many-names:hover{background:var(--mint)}
 #style-samples:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--mint);padding:14px;border-radius:14px}
 #style-samples>*{grid-column:1/-1}
-#style-samples button{font:600 .9rem/1.4 "DM Sans",sans-serif;color:var(--green);background:white;border:1px solid #9cb3a2;border-radius:8px;cursor:pointer;padding:5px 5px 8px;min-width:0}
+#style-samples button{font:600 .9rem/1.4 PBText,sans-serif;color:var(--green);background:white;border:1px solid #9cb3a2;border-radius:8px;cursor:pointer;padding:5px 5px 8px;min-width:0}
 #style-samples canvas{display:block;width:100%;height:auto;margin:auto;max-width:205px}
 #style-samples button:hover,#style-samples button:focus-visible{outline:2px solid var(--green)}
 #style-samples small{line-height:1.4}

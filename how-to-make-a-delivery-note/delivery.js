@@ -71,10 +71,12 @@ function calculate(){
   items.push({name:desc.value.trim(),sku:sku.value.trim(),unit:unit.value,counts:[ordered,prior,now,left]})
  })
  if(!sent)error||='Include at least one unit in this delivery.'
- return {items,pages:Math.ceil(items.length/5),error,status:open?('Outstanding lines  '+open+' of '+items.length):'All quantities dispatched'}
+ const groups=window.billingPages(items.length,5,10)
+ return {items,groups,pages:groups.length,error,status:open?('Outstanding lines  '+open+' of '+items.length):'All quantities dispatched'}
 }
 function draw(model,index,c){
- const {items,pages,status}=model
+ const {items,groups,pages,status}=model
+ const [from,to]=groups[index]
  const [w,h]=v('paper')==='A4'?[595.276,841.89]:[612,792]
  c.width=Math.round(w*3);c.height=Math.round(h*3)
  const g=c.getContext('2d');g.scale(c.width/w,c.height/h)
@@ -164,10 +166,10 @@ function draw(model,index,c){
  const columns=['ORDERED','PRIOR','THIS NOTE','LEFT']
  text('PRODUCT / SKU / UNIT',m+7,319,desc,9,filled?contrast:dark,true)
  columns.forEach((label,j)=>text(label,r-216+j*70,319,65,9,filled?contrast:dark,true,true))
- items.slice(index*5,index*5+5).forEach((row,i)=>{
+ items.slice(from,to).forEach((row,i)=>{
   const y=328+i*38
   if((ledger||studio)&&i%2===0)box(m,y,r-m,38,accent+'10')
-  const inputs=$('items').children[index*5+i].querySelectorAll('input')
+  const inputs=$('items').children[from+i].querySelectorAll('input')
   target=inputs[0];block(row.name||'—',m+7,y+10,desc,2,9)
   target=inputs[1];text((row.sku?row.sku+' · ':'')+row.unit,m+7,y+34,desc,9,dark,true)
   row.counts.forEach((n,j)=>text(fmt(n),r-216+j*70,y+20,65,10,j===2?dark:ink,j===2,true))
@@ -186,7 +188,7 @@ function draw(model,index,c){
    text('Received by (name and signature)',m,721,310,9,muted)
    text('Date and time',r-145,721,140,9,muted)
   }
- }else text('Continued on next page. Record exceptions on the last page.',m,540,r-m,10,muted)
+ }else text('Continued on next page. Record exceptions on the last page.',m,h-62,r-m,10,muted)
  box(m,h-53,r-m,1,accent)
  text(v('ref')||'Draft',m,h-32,r-m-115,9,muted)
  text('Page '+(index+1)+' of '+pages,r,h-32,150,9,muted,false,true)
@@ -269,6 +271,7 @@ $('download').onclick=save
 async function save(){
  if(busy||loading)return
  busy=true
+ const focused=document.activeElement
  const controls=[...$('generator').querySelectorAll('input,select,textarea,button')].filter(el=>!el.disabled)
  controls.forEach(el=>el.disabled=true)
  try{
@@ -288,7 +291,7 @@ async function save(){
   }
   message(e.message||'Unable to create the file.')
  }
- finally{busy=false;controls.forEach(el=>el.disabled=false);$('add').disabled=$('items').children.length>=50}
+ finally{busy=false;controls.forEach(el=>el.disabled=false);$('add').disabled=$('items').children.length>=50;if(document.activeElement===document.body)focused?.focus({preventScroll:true})}
 }
 reset(false)
 })()

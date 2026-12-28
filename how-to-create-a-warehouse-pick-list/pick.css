@@ -10,7 +10,7 @@
 #generator .summary h3{font-size:26px;margin:0}
 #generator .tick{display:flex;align-items:center;gap:8px;margin:0}
 .stop{background:#fffefa;border:1px solid #c3d3c6;border-radius:12px;overflow:hidden;margin-bottom:14px;overflow-wrap:anywhere}
-.stop h4{margin:0;background:#214d39;color:white;display:flex;justify-content:space-between;gap:10px;padding:13px 17px;font:600 16px/1.4 "DM Sans",sans-serif}
+.stop h4{margin:0;background:#214d39;color:white;display:flex;justify-content:space-between;gap:10px;padding:13px 17px;font:600 16px/1.4 PBText,sans-serif}
 .stop h4 span{font-size:14px;flex:none;color:#f8e3bd}
 .pick{display:grid;grid-template-columns:24px minmax(0,1fr) 95px 72px;gap:12px;align-items:center;padding:9px 16px;border-top:1px solid #dce4db;font-size:16px}
 #generator .pick input{margin:0}
