@@ -710,6 +710,14 @@ const pages=[
   "/templates/"
  ],
  [
+  "Author profile · Paper & Batch",
+  "/author/"
+ ],
+ [
+  "Editorial policy and corrections",
+  "/editorial-policy/"
+ ],
+ [
   "About Paper & Batch",
   "/about/"
  ],
