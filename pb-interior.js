@@ -366,6 +366,10 @@ const pages=[
   "/how-to-make-a-receipt-for-small-business/"
  ],
  [
+  "How to Create a Price Quote for Small Business · Free Quotation Generator",
+  "/how-to-create-a-price-quote-for-small-business/"
+ ],
+ [
   "How to Create an Invoice for Small Business",
   "/how-to-create-an-invoice-for-small-business/"
  ],
