@@ -34,9 +34,9 @@
 <p role="alert" id="error"></p>
 <div class="stage"><canvas id="tile" aria-label="Single label with the selected crop"></canvas></div>
 <label>Image fit<select id="fit"><option value="contain">Fit inside the box</option><option value="cover">Fill the box and crop</option></select></label>
-<label>Zoom <output id="zoom-value" for="zoom"></output><input id="zoom" type="range" min="25" max="250" value="100"></label>
-<label>Left / right <output id="horizontal-value" for="horizontal"></output><input id="horizontal" type="range" min="-45" max="45" value="0"></label>
-<label>Up / down <output id="vertical-value" for="vertical"></output><input id="vertical" type="range" min="-45" max="45" value="0"></label>
+<label for="zoom">Zoom <output id="zoom-value" for="zoom"></output><input id="zoom" type="range" min="25" max="250" value="100"></label>
+<label for="horizontal">Left / right <output id="horizontal-value" for="horizontal"></output><input id="horizontal" type="range" min="-45" max="45" value="0"></label>
+<label for="vertical">Up / down <output id="vertical-value" for="vertical"></output><input id="vertical" type="range" min="-45" max="45" value="0"></label>
 <div class="pair"><button id="center-art" type="button">Reset crop</button><button id="sample-art" type="button">Use sample</button></div>
 <p id="quality" role="status"></p><p id="cut-note"></p>
 </div>

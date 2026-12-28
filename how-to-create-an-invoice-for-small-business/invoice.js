@@ -3,7 +3,51 @@
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim()
 const preview=$('preview'),money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 let logo=null,revision=0,busy=false,loading=false
+let target=null,fieldNumber=0
 const check=(test,msg)=>{if(!test)throw Error(msg)}
+function clearFeedback(){
+ target=null
+ for(const note of $('generator').querySelectorAll('.invoice-feedback')){
+  const input=note.previousElementSibling
+  input.removeAttribute('aria-invalid')
+  input.removeAttribute('aria-describedby')
+  note.remove()
+ }
+}
+function feedback(input,text){
+ if(!input||input.getAttribute('aria-invalid'))return
+ const note=document.createElement('span')
+ note.className='invoice-feedback'
+ note.id='invoice-warning-'+(++fieldNumber)
+ note.textContent=text
+ input.after(note)
+ input.setAttribute('aria-invalid','true')
+ input.setAttribute('aria-describedby',note.id)
+}
+function required(input,msg){
+ if(input.value.trim())return
+ if(input.dataset.review)feedback(input,msg)
+ return msg
+}
+function validateFields(){
+ let first=''
+ for(const [id,name] of [['business','business name'],['buyer','customer name'],['ref','invoice number'],['date','issue date'],['due','due date']]){
+  const issue=required($(id),'Enter the '+name+'.')
+  if(issue&&!first)first=issue
+ }
+ if(v('date')&&v('due')&&v('date')>v('due')){
+  const msg='Use the issue date or a later due date.'
+  feedback($('due'),msg)
+  first=first||msg
+ }
+ for(const row of $('items').children){
+  const [description,,price]=row.querySelectorAll('input')
+  const missingName=required(description,'Enter a description.')
+  const missingPrice=required(price,'Enter a unit price. Use 0 for a free item.')
+  if(!first&&(missingName||missingPrice))first=row.querySelector('strong').textContent+' · '+(missingName||missingPrice)
+ }
+ return first
+}
 function value(s,label,limit=99999999){
  check(/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(s),label+' needs a nonnegative number with up to two decimals.')
  const [a,b='']=s.split('.'),n=Number(a)*100+Number(b.padEnd(2,'0'))
@@ -26,14 +70,18 @@ function calculate(){
   el.querySelector('button').disabled=rows.length===1
  })
  const items=rows.map((el,i)=>{
-  const [name,qty,price]=[...el.querySelectorAll('input')].map(x=>x.value.trim())
+  const fields=el.querySelectorAll('input')
+  const [name,qty,price]=[...fields].map(x=>x.value.trim())
+  target=fields[1]
   const q=value(qty,'Item '+(i+1)+' quantity',999999)
   check(q>0,'Enter a quantity above zero for item '+(i+1)+'.')
+  target=fields[2]
   const rate=value(price||'0','Item '+(i+1)+' price')
-  return {name,qty:q/100,rate,total:Math.round(q*rate/100),complete:!!(name&&price)}
+  return {name,qty:q/100,rate,total:Math.round(q*rate/100)}
  })
  const subtotal=items.reduce((sum,r)=>sum+r.total,0)
  const adjustment=(id,label,limit)=>{
+  target=$(id)
   check(!$(id).validity.badInput,'Check '+label+'.')
   return value(v(id)||'0',label,limit)
  }
@@ -50,9 +98,8 @@ function calculate(){
  const currency=v('currency')
  const sums=[['Subtotal',subtotal],['Discount'+(percent?' ('+(d/100)+'%)':''),-discount],['Shipping',shipping],['Tax ('+(rate/100)+'%)',tax],['Total',total],['Paid',paid],['Balance due',due]]
  const pages=Math.ceil(items.length/7)
- const error=!v('business')||!v('buyer')||!v('ref')?'Add business name, customer name and invoice number.':
- !v('date')||!v('due')||v('date')>v('due')?'Enter both dates. The due date must be on or after the issue date.':
- items.some(x=>!x.complete)?'Complete the description and price for every item.':''
+ target=null
+ const error=validateFields()
  return {items,sums,pages,currency,status,total,due,error}
 }
 function draw(model,index,c){
@@ -104,6 +151,7 @@ function draw(model,index,c){
   start+=92
  }
  text(mini?'Invoice':'INVOICE',start,60,w-2*m-185-(start-m),mini?24:30,mark,!mini)
+ target=$('ref')
  text(v('ref')||'Draft',start,84,w-2*m-185-(start-m),12,mark,true)
  text('Issued  '+(v('date')||'—'),r,50,178,11,mark,false,true)
  text('Due  '+(v('due')||'—'),r,67,178,11,mark,true,true)
@@ -112,7 +160,9 @@ function draw(model,index,c){
  for(const [i,label,name,detail] of [[0,'FROM','business','shop'],[1,'BILL TO','buyer','contact']]){
   const x=m+i*(span+20)
   text(label,x,132,span,9,dark,true)
+  target=$(name)
   text(v(name)||'—',x,151,span,13,ink,true)
+  target=$(detail)
   block(v(detail),x,168,span,5)
  }
  const filled=!mini&&!ledger
@@ -124,12 +174,14 @@ function draw(model,index,c){
  items.slice(index*7,index*7+7).forEach((row,i)=>{
   const y=265+i*34
   if((ledger||studio)&&i%2===0)box(m,y,r-m,34,accent+'10')
+  target=$('items').children[index*7+i].querySelector('input')
   block(row.name||'—',m+7,y+13,desc,2,9.5)
   text(row.qty,r-196,y+20,50,10,ink,false,true)
   text(money(row.rate),r-113,y+20,76,10,ink,false,true)
   text(money(row.total),r-6,y+20,103,10,ink,true,true)
   box(m,y+33,r-m,.6,'#cdd8d4')
  })
+ target=$('notes')
  if(index===pages-1){
   if(v('notes')){text('PAYMENT & NOTES',m,533,200,10,dark,true);block(v('notes'),m,554,w-2*m-264,10)}
   sums.forEach(([label,n],i)=>{
@@ -151,6 +203,7 @@ const sheets=window.setupInvoiceSheets?.({$,v,add,render,calculate,value,check})
 const sheetPreview=$('sheetPreview')
 if(sheetPreview)sheetPreview.ontoggle=render
 function render(){
+ clearFeedback()
  if(sheetPreview)$('sheetGrid').replaceChildren()
  if(excel)excel.disabled=true
  if(sheets)sheets.copy.disabled=true
@@ -167,9 +220,10 @@ function render(){
   $('download').disabled=!!data.error||busy||loading
   if(excel)excel.disabled=$('download').disabled
   if(sheets)sheets.copy.disabled=$('download').disabled
- }catch(e){preview.width=preview.width;message(e.message)}
+ }catch(e){preview.width=preview.width;feedback(target,e.message);message(e.message)}
 }
 function reset(sample){
+ for(const el of $('generator').querySelectorAll('[data-review]'))delete el.dataset.review
  revision++;logo=null;loading=false;$('logo').value='';$('logoInfo').textContent='';$('removeLogo').hidden=true
  const now=new Date(),date=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
  const defaults={business:'',shop:'',buyer:'',contact:'',ref:'',date,due:date,notes:'',mode:'Percent',discount:0,paid:0,tax:0,shipping:0,currency:'USD',theme:'Classic',color:'#225743',font:'Arial',paper:'US Letter'}
@@ -180,8 +234,17 @@ function reset(sample){
  else if(sample){add(['Printed jar labels','200','0.35']);add(['Artwork preparation (hours)','1.5','40'])}else add()
  render()
 }
-$('generator').oninput=e=>{if(e.target.id!=='logo')render()}
-$('add').onclick=()=>{if($('items').children.length>=50)return;add();render();$('page').selectedIndex=$('page').options.length-1;render();$('items').lastChild.querySelector('input').focus()}
+$('generator').oninput=e=>{if(e.target.id!=='logo'){e.target.dataset.review='1';render()}}
+$('add').onclick=()=>{
+ if($('items').children.length>=50)return
+ add()
+ const fields=$('items').lastChild.querySelectorAll('input')
+ for(const input of fields)input.dataset.review='1'
+ render()
+ $('page').selectedIndex=$('page').options.length-1
+ render()
+ fields[0].focus()
+}
 $('sample').onclick=()=>{if((!v('business')&&!v('buyer')&&!v('ref')&&!logo&&![...$('items').querySelectorAll('input')].some((x,i)=>i%3!==1&&x.value))||confirm('Replace this draft with the sample?'))reset(true)}
 $('clear').onclick=()=>{if(confirm('Clear the invoice and logo? Save a PDF first if needed.'))reset(false)}
 $('removeLogo').onclick=()=>{revision++;loading=false;logo=null;$('logoInfo').textContent='';$('removeLogo').hidden=true;render()}
@@ -223,8 +286,14 @@ async function save(sheet){
   a.download='invoice-'+v('ref').replace(/[^a-z0-9_-]/gi,'-')+'.pdf';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   message('PDF prepared. Review all pages before sharing.')
- }catch(e){message(e.message||'Unable to create the PDF.')}
- finally{busy=false;controls.forEach(el=>el.disabled=false);calculate()}
+ }catch(e){
+  if(!sheet&&target&&e.message.includes('page ')){
+   feedback(target,e.message)
+   target.scrollIntoView({block:'center'})
+  }
+  message(e.message||'Unable to create the file.')
+ }
+ finally{busy=false;controls.forEach(el=>el.disabled=false);$('add').disabled=$('items').children.length>=50}
 }
 reset(false)
 })()

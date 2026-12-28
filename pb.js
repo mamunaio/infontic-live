@@ -9,7 +9,7 @@ function show(){
 const result=$('#results');result.replaceChildren()
 const words=norm(q.value).split(' ')
 const seen=new Set()
-for(const [title,url] of pages){
+for(const [title,url] of window.pbSearchPages || []){
 if(seen.has(url)||!words.every(w=>norm(title+' '+url).includes(w)))continue
 seen.add(url)
 const a=document.createElement('a');a.href=url;a.textContent=title;result.append(a)

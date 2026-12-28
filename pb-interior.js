@@ -714,6 +714,11 @@ const pages=[
   "/contact/"
  ]
 ]
+// The homepage has a different header but uses the same search index.
+if(document.currentScript?.hasAttribute('data-search-only')){
+  window.pbSearchPages=pages
+  return
+}
 const get = id => document.getElementById('pb2-'+id)
 const header=get('header'), nav=get('nav'), toggle=get('mobile'), search=get('dialog'), query=get('q'), results=get('results')
 const menus=[...nav.querySelectorAll('details')]

@@ -30,7 +30,7 @@
 <label class="upload">Choose artwork<input type="file" id="file" accept="image/png,image/jpeg"></label>
 <p class="hint">Up to 10 MB and 24 megapixels. Long edges above 2,400 pixels are reduced for processing.</p>
 <label>Background<select id="bg"><option>Use existing transparency</option><option>Remove white from the edges</option></select></label>
-<label id="tol" hidden>White tolerance <output id="level">25</output><input id="tolerance" type="range" min="0" max="120" value="25"></label>
+<label for="tolerance" id="tol" hidden>White tolerance <output id="level">25</output><input id="tolerance" type="range" min="0" max="120" value="25"></label>
 <p class="hint">White removal starts at the image edges. Check light artwork carefully. For a colored or busy background, use a transparent PNG.</p>
 <h2>2. Size the sticker</h2>
 <div class="pair"><label>Finished width (in)<input id="width" type="number" min="0.5" max="5" step="0.01" value="2.5"></label><label>Border (in)<input id="border" type="number" min="0.01" max="0.3" step="0.01" value="0.12"></label></div>

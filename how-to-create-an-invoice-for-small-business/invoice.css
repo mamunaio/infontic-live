@@ -12,3 +12,6 @@
 #message:empty,#logoInfo:empty{display:none}
 @media(min-width:901px){#generator .tint{position:sticky;top:12px;max-height:calc(100vh - 32px);overflow:auto}}
 @media(max-width:900px){#generator .desk{grid-template-columns:100%}}
+
+#generator .invoice-feedback{display:block;color:#8b2816;font:600 14px/1.45 Arial,sans-serif;overflow-wrap:anywhere;margin:4px 0 8px}
+#generator [aria-invalid=true]{border-color:#a23723;box-shadow:0 0 0 1px #a23723}
