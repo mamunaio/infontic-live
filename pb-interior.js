@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "Free 3×5 Index Card Template & Printable Card Maker",
+  "/free-index-card-template/"
+ ],
+ [
   "How to Create a Proforma Invoice · Free Proforma Invoice Generator",
   "/how-to-create-a-proforma-invoice/"
  ],
