@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print Double-Sided Flashcards (Free PDF Maker)",
+  "/how-to-print-double-sided-flashcards/"
+ ],
+ [
   "How to Align Double-Sided Business Cards (Free Calculator)",
   "/how-to-align-double-sided-business-cards/"
  ],
