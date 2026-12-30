@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print a PDF as a Booklet (Free Booklet Maker)",
+  "/how-to-print-a-pdf-as-a-booklet/"
+ ],
+ [
   "How to Print Double-Sided Flashcards (Free PDF Maker)",
   "/how-to-print-double-sided-flashcards/"
  ],
