@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Align Double-Sided Business Cards (Free Calculator)",
+  "/how-to-align-double-sided-business-cards/"
+ ],
+ [
   "Free 3×5 Index Card Template & Printable Card Maker",
   "/free-index-card-template/"
  ],
