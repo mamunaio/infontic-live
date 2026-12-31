@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print Multiple Photos on One Page (Free Layout Maker)",
+  "/how-to-print-multiple-photos-on-one-page/"
+ ],
+ [
   "How to Print a PDF at Actual Size (Free Scale Calculator)",
   "/how-to-print-a-pdf-at-actual-size/"
  ],
