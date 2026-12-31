@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print Multiple PDF Pages on One Sheet (Free Tool)",
+  "/how-to-print-multiple-pdf-pages-on-one-sheet/"
+ ],
+ [
   "How to Print a Large Poster on Multiple Pages (Free Tool)",
   "/how-to-print-a-large-poster-on-multiple-pages/"
  ],
