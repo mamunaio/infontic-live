@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print a Foldable Greeting Card (Free Card Maker)",
+  "/how-to-print-a-foldable-greeting-card/"
+ ],
+ [
   "How to Print Multiple Photos on One Page (Free Layout Maker)",
   "/how-to-print-multiple-photos-on-one-page/"
  ],
