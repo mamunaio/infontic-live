@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print a Large Poster on Multiple Pages (Free Tool)",
+  "/how-to-print-a-large-poster-on-multiple-pages/"
+ ],
+ [
   "How to Print a PDF as a Booklet (Free Booklet Maker)",
   "/how-to-print-a-pdf-as-a-booklet/"
  ],
