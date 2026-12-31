@@ -1,0 +1,24 @@
+#tc{display:grid;grid-template-columns:1fr 1fr;background:#edf2ea;border:1px solid #c9d8cf;border-radius:16px;overflow:hidden;font:15px/1.5 PBText,Arial,sans-serif;color:#153d33}
+#tc *{box-sizing:border-box;min-width:0}
+#tc [hidden]{display:none!important}
+#tc .edit,#tc .view{padding:18px;overflow-wrap:anywhere}
+#tc .edit{background:#fff}
+#tc .pair{display:flex;gap:8px}
+#tc .pair>*{flex:1}
+#tc label,#tc summary,#tc #count{display:block;font-weight:650;margin:8px 0}
+#tc select,#tc input,#tc button{display:block;width:100%;font:inherit;font-weight:400;color:#153d33;background:white;border:1px solid #94a79c;border-radius:7px;padding:8px;min-height:43px;margin:5px 0}
+#tc input[type=color]{height:43px;padding:3px}
+#tc input[type=checkbox]{width:auto;display:inline;min-height:auto;accent-color:#235744}
+#tc button,#tc summary{cursor:pointer;font-weight:bold}
+#tc details{margin:14px 0;padding:6px 10px;background:#faf3e7;border-radius:8px}
+#tc summary{display:list-item}
+#tc p{font-size:14px;line-height:1.5;margin:10px 0;color:#21453b}
+#tc .primary,#tc button:hover{background:#164b39;color:white}
+#tc button:disabled{background:#dae2dc;color:#52625b;cursor:default}
+#tc canvas{display:block;width:100%;max-width:310px;margin:18px auto;box-shadow:0 5px 15px #183b3426}
+#tc #msg,#tc #report{color:#893414}
+#tc #count{font-size:17px}
+#bulk figure{margin:20px 0}
+#bulk figcaption{font-size:14px}
+#downloads a.button{color:white;background:#164b39}
+@media(max-width:720px){#tc{display:block}#tc input,#tc select{font-size:16px}}
