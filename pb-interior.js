@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print a PDF at Actual Size (Free Scale Calculator)",
+  "/how-to-print-a-pdf-at-actual-size/"
+ ],
+ [
   "How to Print Double-Sided on a Single-Sided Printer",
   "/how-to-print-double-sided-on-a-single-sided-printer/"
  ],
