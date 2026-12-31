@@ -374,6 +374,10 @@ const pages=[
   "/how-to-create-a-purchase-order/"
  ],
  [
+  "How to Print Double-Sided on a Single-Sided Printer",
+  "/how-to-print-double-sided-on-a-single-sided-printer/"
+ ],
+ [
   "How to Print Multiple PDF Pages on One Sheet (Free Tool)",
   "/how-to-print-multiple-pdf-pages-on-one-sheet/"
  ],
