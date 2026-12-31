@@ -1,0 +1,12 @@
+.fast{display:flex;flex-wrap:wrap;gap:12px}
+.post .fast a,.post #downloads a.button{display:inline-block;background:#164b39;color:#fff;text-decoration:none;border-radius:8px;padding:12px 15px;font-weight:650}
+.post .fast a:hover,.post #downloads a.button:hover{background:#103528;color:#fff;text-decoration:underline}
+#designer [hidden]{display:none!important}
+#designer input[type=checkbox]{display:inline;width:auto;min-height:0;accent-color:#164b39;vertical-align:middle;margin:0}
+#designer textarea{display:block;width:100%;box-sizing:border-box;font:16px/1.35 system-ui;resize:vertical;border:1px solid #9aafa3;background:white;color:#162c26;border-radius:8px;padding:8px}
+#designer #ls-controls small{font-weight:400}
+#designer button:disabled{cursor:default;opacity:.55}
+#designer .ls-proof small{margin:9px 0;overflow-wrap:anywhere}
+#designer .ls-proof{position:sticky;top:88px}
+#designer .pb-comparison img{width:100%;height:auto}
+@media(max-width:650px){#designer .ls-proof{position:static}#designer .ls-proof .ls-pair,#designer .ls-proof>small{grid-column:1/-1}}
