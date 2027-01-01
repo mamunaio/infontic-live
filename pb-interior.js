@@ -434,6 +434,10 @@ const pages=[
   "/how-to-create-a-warehouse-pick-list/"
  ],
  [
+  "How to Create a Return Form for Online Orders · Free Return Form Generator",
+  "/how-to-create-a-return-form-for-online-orders/"
+ ],
+ [
   "How to Create a Packing Slip · Free Packing Slip Generator",
   "/how-to-create-a-packing-slip/"
  ],
